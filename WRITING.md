@@ -29,7 +29,7 @@ page on 2026-10-12. A page that breaks any rule here goes back before she sees i
 
 - Never "problem", "issue" or "error" in a page title or menu (Joanna, 2026-10-13). The help page for
   questions is **Common questions**; its list of links at the top must match its questions.
-- No long dashes. Use a colon, a short dash or a new sentence.
+- Never a long dash (em dash or en dash) in anything a customer reads: use a full stop, a colon, a comma or brackets. 'Anymore' is one word.
 - Short sentences, everyday words. Contractions are fine (don't, can't, it's).
 - Talk to the reader ("you"). No sales lines, no "simply", no "just".
 - A limit that can stop someone goes before step 1, not at the end.
