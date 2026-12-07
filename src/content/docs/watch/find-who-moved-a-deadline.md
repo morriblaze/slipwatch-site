@@ -2,32 +2,62 @@
 # The screens this page shows. Readers never see this list. When a screen changes,
 # search the help for its name to find the pages to update. Screenshot files use
 # the same names, for example report-empty.png.
-screens: [report-filter-row, report-picker-open]
+screens: [panel-all, report-filter-menu, report-filter-chips]
 title: "Find who moved a deadline"
-# Written S19 part 10 (2026-10-16), from the rebuilt report's filter row.
+# Rewritten 7 Dec 2026 (step 9): the Filter button and chips, ticks that apply at once, a report's own filters.
 ---
 
-1. Open your project's **Slipwatch** tab.
+## For one work item
 
-2. In the row of pickers under **Due-date changes**, select the one you need:
+1. Open the work item.
+2. On the right, select **Slipwatch** to open its panel.
+3. Select **All**. Each row is one change to the due date: **When** (with the name of the person who changed it under the day), **Old → new**, **Days** and **Reason**.
 
-   <img src="/screenshots/report-filter-row.png" width="784" height="86" alt="The report's row of pickers, outlined: Assignee, Changed by, Work type, Parent, Changed on, Days moved, Reason and Work items.">
+   <img src="/screenshots/panel-all.png" width="390" height="300" alt="The Slipwatch panel on a work item: All selected, each change with its day, who made it, the old and new dates, the days and the reason.">
 
-   - **Parent**, to find an epic: type its name or key.
-   - **Changed by**, for one person's changes.
-   - **Assignee**, for the work assigned to someone when the date changed.
-   - **Changed on**, for a period: **Last 7 days**, **Last 30 days**, **This month**, **Last month**, or your own dates under **Custom**.
-   - **Days moved**, for kinds of change: **Later**, **Later by 7 days or more**, **Earlier**, **Last-minute**, **For someone else** or **First due dates**.
-   - **Work type**, **Reason** and **Work items** (**All**, **Open** or **Done**).
+The panel opens on **No reason yet** when some changes have no reason. **All** shows every change.
 
-3. Tick what you want and select **Apply**, or press Enter. The picker shows how many you chose, for example **Changed by: 2**.
+## For a whole space
 
-   <img src="/screenshots/report-picker-open.png" width="784" height="234" alt="The Changed by picker open: a search box, a ticked list of people with their counts, and Clear and Apply.">
+1. Open the space and select the **Slipwatch** tab.
+2. Select **Filter**, then choose a filter from the list. For example, choose **Changed on**, then **Last 30 days**.
 
-Every block on the page now counts only the matching changes. The line under the pickers says how many, for example **12 of 64 changes · 9 work items**. To start again, select **Clear all**.
+   <img src="/screenshots/report-filter-menu.png" width="420" height="300" alt="The Filter button open, listing the filters: Assignee, Changed by, Work type, Parent, Changed on, Days moved, Reason and Work items.">
 
-To see one work item's whole story, select its key in any table. Its Slipwatch panel lists every change to its due date.
+3. Add more filters the same way. For example, choose **Days moved**, then **Later**.
+4. Scroll to **All due-date changes**. **Changed by** shows who moved each date. To count who moved most, see **People**.
 
-**Good to know:** **Changes with no reason** ignores these pickers on purpose: it's the project's to-do list. It has its own **Changed by** and **Assignee**.
+A tick applies at once: there is no Apply button. Each filter you set shows as a chip above the reports, for example **Changed on: Last 30 days**.
 
-**Next:** [Share the report](/watch/share-the-report/)
+<img src="/screenshots/report-filter-chips.png" width="784" height="60" alt="Two filters set, each as a chip with an ×, and Clear filters at the end.">
+
+- To take one filter off, select **×** on its chip.
+- To take them all off, select **Clear filters**.
+
+## What each filter keeps
+
+| Filter | What it keeps |
+|---|---|
+| **Assignee** | Work assigned to these people. In the reports about changes, it means who had the work item when its date changed. |
+| **Changed by** | Changes these people made. |
+| **Work type** | Work items of these types, for example Task or Bug. |
+| **Parent** | Work items under these parents, for example an epic. Type a name or key to find one. |
+| **Changed on** | Changes made in **Last 7 days**, **Last 30 days**, **This month** or **Last month**, or between two days you choose. |
+| **Days moved** | **Later**, **Later by 7 days or more**, **Earlier**, **For someone else** (someone moved the date of another person's work item) or **First due dates** (a work item got its first due date). |
+| **Reason** | Changes with these reason types. |
+| **Work items** | **All**, **Open** or **Completed** work items. |
+
+Not every report follows every filter. See [Which filters each report follows](/watch/what-the-numbers-mean/#which-filters-each-report-follows).
+
+With team-level data, **Assignee** and **Changed by** are not offered, because they would show numbers for one person. See [Who can see the reports](/settings/who-can-see-the-reports/).
+
+## Filter one report only
+
+1. On the report, select **⋯**, then **Filter this report**.
+2. A row marked **This report** opens under its title. Choose its filters there. **More filters** holds **Days moved** and **Reason**.
+
+The report's own filters win over the page's. The page then says, for example, **1 report uses its own filters:** and names the report. To go back to the page's filters, select **Use page filters** in the report's row.
+
+## Keep your filters for next time
+
+Save them as a view. See [Arrange the report page](/watch/arrange-the-report-page/).

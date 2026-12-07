@@ -2,33 +2,44 @@
 # The screens this page shows. Readers never see this list. When a screen changes,
 # search the help for its name to find the pages to update. Screenshot files use
 # the same names, for example report-empty.png.
-screens: [project-tab-slipwatch, report-reading-history, report-all-changes]
+screens: [project-tab-slipwatch, project-tabs-add-app, report-reading-history, report-all-changes]
 title: "Get your first report"
-# Rewritten 2026-10-13 on Joanna's review; rewritten again S19 part 10 (2026-10-16) for the rebuilt report.
-#
+# Rewritten 7 Dec 2026 (step 9) for the report as it is today: seven reports, the history read by itself.
 ---
 
-1. Open your project and select the **Slipwatch** tab.
+**Before you begin:** at first, only space admins and Jira admins can open the report. To let others in, see [Who can see the reports](/settings/who-can-see-the-reports/).
 
-   <img src="/screenshots/project-tab-slipwatch.png" width="745" height="116" alt="A Jira project's tabs, with the Slipwatch tab outlined.">
+1. Open your space and select the **Slipwatch** tab. With many tabs, it sits under **More**.
 
-   No tab, or a message saying Slipwatch is switched off? See [Common questions](/help/common-questions/).
+   <img src="/screenshots/project-tab-slipwatch.png" width="745" height="116" alt="A Jira space's tabs, with the Slipwatch tab outlined.">
 
-2. Slipwatch records due-date changes from the day it's installed. To add the older ones from Jira's history, select **Read this project's history**. You only need to do this once for each project.
+   No tab? Select **+** at the end of the space's tabs. Under **Apps**, select **Slipwatch**, then **Add to navigation**.
 
-   <img src="/screenshots/report-reading-history.png" width="784" height="80" alt="The Read this project's history button, outlined. Below it, a blue message: Reading history: 50 of about 72 work items.">
+   <img src="/screenshots/project-tabs-add-app.png" width="268" height="161" alt="The bottom of Jira's + menu: Slipwatch, outlined, under Apps.">
 
-   The blue message counts the work items read so far, for example **Reading history: 50 of about 72 work items.** You can leave the page; reading carries on without you.
+2. The first time the report opens in a space, Slipwatch reads the space's older due-date changes from Jira's history. A blue message shows how far it has got.
 
-3. Wait for the message to go. The report now holds every due-date change in the project.
+   <img src="/screenshots/report-reading-history.png" width="784" height="138" alt="The top of the report with a blue message: Reading from Jira: 50 of about 72 work items.">
 
-The page is a column of blocks, starting with **Summary**. Each block has its own table. [What the numbers mean](/watch/what-the-numbers-mean/) explains every block.
+   You can leave the page: reading carries on without you. When it's done, the message goes and the report fills in by itself.
+
+3. Scroll down the page. It holds seven reports, one under the other:
+
+   - **Trend**: where the end date of the work stands against the first plan.
+   - **Delivery**: whether finished work finished early, on the date or late.
+   - **All due-date changes**: every change, one per row.
+   - **Overdue**: open work items past their due date.
+   - **Changes by reason**: why dates moved.
+   - **Most moved**: the work items, epics or work types whose dates moved most.
+   - **People**: who moved dates, and whose work it was.
+
+   Each report starts with one big number that sums it up, then its table. [What the numbers mean](/watch/what-the-numbers-mean/) explains each one.
 
 ## What each column shows in All due-date changes
 
 Each row is one due-date change, newest first.
 
-<img src="/screenshots/report-all-changes.png" width="784" height="398" alt="The All due-date changes table: work item, summary, who changed it, assignee, when, old and new date, days moved, last-minute and reason.">
+<img src="/screenshots/report-all-changes.png" width="784" height="300" alt="The All due-date changes report: its headline, then a table with work item, summary, changed by, assignee, when, old date, new date, days moved and reason.">
 
 | Column | What it shows |
 |---|---|
@@ -39,10 +50,9 @@ Each row is one due-date change, newest first.
 | **When** | The day of the change, in your own time zone and date format. |
 | **Old date** | The due date before the change. A dash means it had none. |
 | **New date** | The due date after the change. |
-| **Days moved** | How far the date moved: **+** later, **−** earlier. **First due date set** means the work item got its first due date. |
-| **Last-minute** | The date moved within 2 days of the old due date. |
-| **Reason** | The reason type and the reason given. **Add** means nobody has given one yet. |
+| **Days moved** | How far the date moved: a plus is later, a minus is earlier. **First due date set** means the work item got its first due date. |
+| **Reason** | The reason type and the reason given. **Add** means nobody has given one yet: select it to add one. With team-level data, you see **Add** only on your own changes, and **No reason** on the rest. **Left out** marks a Correction, which no number counts. |
 
-More columns are a click away: select **+** at the end of the headings to add **Work type**, **Epic**, **Time**, **For someone else** or **Comment**. Select any heading to sort by it or hide it, and drag headings to reorder them. Slipwatch keeps your choices for you.
+More columns are a click away: select **+** at the end of the headings to add **Work type**, **Epic**, **Time**, **For someone else** or **Comment**. To arrange the page your way, see [Arrange the report page](/watch/arrange-the-report-page/).
 
-**Next:** [Find who moved a deadline](/watch/find-who-moved-a-deadline/)
+**Next:** [What the numbers mean](/watch/what-the-numbers-mean/)

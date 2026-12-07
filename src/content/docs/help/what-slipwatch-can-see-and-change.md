@@ -4,26 +4,31 @@
 # the same names, for example report-empty.png.
 screens: []
 title: "What Slipwatch can see and change"
-# Written S19 part 10 (2026-10-16), from the manifest's scopes.
+# Rewritten 7 Dec 2026 (step 9), from the manifest's scopes and what the app does today.
 ---
 
-When Slipwatch is installed, Atlassian lists the permissions it asks for. This is what Slipwatch does with each one, and what it never does.
+When Slipwatch is installed, Atlassian lists the permissions it asks for. This is what Slipwatch does with them, and what it never does.
 
 ## What it reads
 
-- **Work items and their history.** Slipwatch reads the change history of work items in the projects it covers and keeps only the due-date changes, with the work item's key, summary, work type and parent.
-- **People's names** ("View user profiles"). Slipwatch reads the display name of whoever moves a date or gives a reason, once, at that moment. It never reads email addresses, and it keeps no profile pictures.
-- **Your Jira plan** and **permission rules.** Slipwatch reads which plan your site is on, and each project's permission rules, so it can say whether due dates are locked and which projects share the same rules.
+- **Work items and their history.** Slipwatch reads the history of work items in your spaces and keeps the due-date changes: the old and new date, who changed it and when, and the work item's key, summary, work type and parent. It also notes when a work item finishes, and who had it, so it can tell whether it finished late.
+- **People's names** ("View user profiles"). Slipwatch reads the name of whoever moves a date, gives a reason or has the work item. It never reads email addresses.
+- **Your Jira plan and permission schemes.** Slipwatch reads which plan your site is on, and each space's permission scheme, so it can say whether due dates can be locked and whether they are.
 
 ## What it changes
 
-- **Due dates, under Enforce only.** When someone changes a date through Slipwatch's reason box, Slipwatch writes the new date to the work item. It changes no other field.
-- **Permission rules, only when an admin asks** ("Manage Jira global settings", and the permission to manage project settings). When a Jira admin selects **Lock due dates**, Slipwatch copies the project's permission rules if other projects share them, points the project at the copy and takes **Schedule Issues** away from people. Every step runs as that admin, and **Undo** puts it back. Slipwatch never changes a permission rule on its own. See [Set up Enforce](/enforce/set-up-enforce/).
+- **Due dates, only under Enforce.** When someone selects **Change due date** in the Slipwatch panel and gives a reason, Slipwatch writes the new date to the work item. It changes no other field.
+- **Permission schemes, when a Jira admin asks** ("Manage Jira global settings" and the permission to manage spaces). When a Jira admin selects **Lock due dates**, Slipwatch gives the space its own copy of its permission scheme if it shares one, and takes the permission to change due dates away from people. **Unlock due dates** gives it back. Both run as that admin. See [Set up Enforce](/enforce/set-up-enforce/).
+- **Permission schemes, by itself, in two cases.** If your subscription ends, or Slipwatch is removed, Slipwatch unlocks the due dates it locked, so people can change them again.
+
+Slipwatch never changes anything else in your Jira.
 
 ## What it keeps
 
-Everything Slipwatch keeps stays in your Jira site's Slipwatch installation, inside Atlassian's cloud. That includes each person's own layout of the report page.
+Everything Slipwatch keeps stays in your site's Slipwatch installation, inside Atlassian's cloud: the due-date changes and their reasons, each space's settings, and each person's own setup of the report page.
 
-Once a week, Slipwatch asks Atlassian whether any of the people it names have closed their account. If so, it replaces that person's name with "Former user" everywhere. See the [privacy policy](/privacy/).
+Once a week, Slipwatch asks Atlassian whether any of the people it names have closed their account. If so, it replaces that person's name with **Former user** everywhere. See the [privacy policy](/privacy/).
 
-**Next:** [Common questions](/help/common-questions/)
+Jira also shares Slipwatch's logs with us, to help with support. A site admin can turn this off: see [Support](/help/support/#logs).
+
+**Next:** [FAQ](/help/faq/)

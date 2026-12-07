@@ -2,37 +2,40 @@
 # The screens this page shows. Readers never see this list. When a screen changes,
 # search the help for its name to find the pages to update. Screenshot files use
 # the same names, for example report-empty.png.
-screens: [panel-no-reason, report-no-reason-list]
+screens: [panel-no-reason, report-add-reason]
 title: "Fill in missing reasons"
-# Written S19 part 10 (2026-10-16), from the rebuilt panel and report.
+# Rewritten 7 Dec 2026 (step 9): Changes with no reason, its pickers and Copy link are gone; Add sits in All due-date changes.
 ---
 
 You can add a missing reason in two places: on the work item, or in the report.
 
 ## On the work item
 
-1. Open the work item. On the right, open the **Slipwatch** panel. Its header says **Why dates moved**.
+1. Open the work item. On the right, open the **Slipwatch** panel. Under its name, it says **Why dates moved**.
 
-   The panel lists the work item's due-date changes. It opens on **No reason yet** when some changes have none; select **All** to see every change.
+   The panel lists the work item's due-date changes. When some have no reason, it says so at the top, for example **4 changes here have no reason yet**, and shows only those under **No reason yet**. Select **All** to see every change.
 
-   <img src="/screenshots/panel-no-reason.png" width="477" height="330" alt="The Slipwatch panel on a work item: 4 changes here have no reason yet, each row with an Add reason button. The first one is outlined.">
+   <img src="/screenshots/panel-no-reason.png" width="390" height="330" alt="The Slipwatch panel on a work item: 4 changes here have no reason yet, each row with an Add reason button.">
 
 2. On the change you want to explain, select **Add reason**. The reason box opens.
+3. Choose a reason, add a comment if it helps, and select **Save reason**. See [When Slipwatch asks you for a reason](/ask/when-slipwatch-asks-you-for-a-reason/) for each part of the box.
 
-3. Choose a reason, add a comment if it helps, and select **Save reason**. See [When Slipwatch asks you for a reason](/ask/when-slipwatch-asks-you-for-a-reason/) for what each part of the box does.
+If the work item finished late, the panel shows that too, with its own **Add reason**.
 
-To change a reason that was already given, select **Correct** under it. The new reason is saved as a new version; the old one stays.
+To change a reason that was already given, select **Correct** beside it. The new reason is saved as a new version. The old one stays.
+
+When every change has a reason, the panel says **Every change here has a reason.**
 
 ## In the report
 
-1. Open your project's **Slipwatch** tab and go to **Changes with no reason**. This list is the project's to-do list: the filters at the top of the page don't change it.
+1. Open the space's **Slipwatch** tab.
+2. To list only the changes with no reason, select **Filter**, then **Reason**, then tick **No reason given**.
+3. In **All due-date changes**, select **Add** in a row's **Reason** column. The reason box opens. Save the reason, and **Add** turns into the reason.
 
-2. To see only some people's changes, use the list's own **Changed by** and **Assignee** pickers.
+   <img src="/screenshots/report-add-reason.png" width="784" height="200" alt="All due-date changes, filtered to No reason given: each row has an Add button in its Reason column.">
 
-3. Select **Add** on a row. The reason box opens. Save the reason, and the row leaves the list.
+Late finishes with no reason are in **Delivery**: select **Add reason** in its **Reason** column.
 
-   <img src="/screenshots/report-no-reason-list.png" width="784" height="239" alt="The report's Changes with no reason list, with its Changed by and Assignee pickers and Copy link. The first row's Add button is outlined.">
-
-To send someone their own list, set **Changed by** to them and select **Copy link**. The link opens the report with the list already filtered.
+**Who sees Add:** with user-level data, you see it on every change with no reason. With team-level data, only on your own changes, and **No reason** on the rest. See [Who can see the reports](/settings/who-can-see-the-reports/).
 
 **Next:** [Find who moved a deadline](/watch/find-who-moved-a-deadline/)

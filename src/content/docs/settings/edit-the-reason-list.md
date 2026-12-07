@@ -4,34 +4,46 @@
 # the same names, for example report-empty.png.
 screens: [settings-reasons, settings-comment]
 title: "Edit the reason list"
-# Written S19 part 10 (2026-10-16), from the rebuilt settings page (types and reasons, and the comment switch).
+# Rewritten 7 Dec 2026 (step 9): Hide (was Retire), the new-space list, space admins can edit it.
 ---
 
-**Before you begin:** only Jira admins can change Slipwatch's settings. Each project has its own list.
+People choose one reason from this list when a due date moves. Reasons are grouped by type. Every space has its own list.
 
-People pick one reason from this list when a date moves. Reasons are grouped by type: **Internal**, **Dependency**, **External**, **Correction** and **Other** to start with.
+**Before you begin:** you need to be a space admin of the space, or a Jira admin.
 
-1. In the project, go to **Space settings** > **Apps** > **Slipwatch** and scroll to **Reasons**.
-
+1. In the space, go to **Space settings** > **Apps** > **Slipwatch** and scroll to **Reasons**.
 2. Change the list:
-   - To add a reason, type it in **New reason** under its type and select **Add**.
-   - To add a type, type it in **New type** under the list and select **Add type**. Then add its reasons.
-   - To rename a type or a reason, select **Rename**, type the new words and select **Save**.
-   - To take one off the list, select **Retire**. Select **Restore** to bring it back.
-   - To change the order, drag a type or a reason by its **⠿** handle.
+   - **Add a reason**: type it in **New reason** under its type, and select **Add**.
+   - **Add a type**: type it in **New type** under the list, and select **Add type**. Then add its reasons.
+   - **Rename** a type or a reason: select **Rename**, type the new words, and select **Save**.
+   - **Hide** a type or a reason: select **Hide**. It isn't offered anymore. To bring it back, select **Hidden**, then **Restore**.
+   - **Change the order**: drag a type, or a reason within its type, by **⠿**.
 
-   <img src="/screenshots/settings-reasons.png" width="630" height="313" alt="The Reasons list: types with their reasons, each with Rename and Retire, a New reason box under each type, and the New type box and Add type button outlined.">
+   <img src="/screenshots/settings-reasons.png" width="784" height="420" alt="The Reasons list: types with their reasons, each with Rename and Hide, a New reason box under each type, and the New type box with Add type.">
 
-Each change is saved straight away. The reason box shows the new list the next time it opens.
+Each change saves at once, and Jira shows **Saved**. The reason box shows the new list the next time it opens.
 
-Renaming or retiring never changes a reason already given: it keeps the words it was saved with.
+Renaming or hiding never changes a reason already given: it keeps the words it was saved with.
 
-**Correction** can be renamed but not retired. It's how people mark a date that was wrong rather than moved, and the report leaves those changes out of the numbers.
+**Correction** can be renamed, but not hidden. It marks a date that was typed by mistake, and the report leaves those changes out of every number. Its type shows **Not counted**.
+
+## The list a new space starts with
+
+| Type | What it means | Reasons |
+|---|---|---|
+| **Scope** | The work itself changed. | Scope added, Scope changed, Scope reduced |
+| **Planning** | The plan changed, not the work. | Revised estimate, Priority change, Late start, Replanning |
+| **Capacity** | People were not available. | Leave or sickness, Reassigned to other work, Understaffed |
+| **Delivery** | Problems while doing the work. | Technical issue, Rework |
+| **Dependency** | Waiting on someone else in the company. | Waiting on another team, Blocked by another work item, Pending decision or approval, Waiting for information |
+| **External** | Outside the company. | Customer rescheduled, Customer delay, Vendor or partner delay, Legal or regulatory requirement |
+| **Correction** | Date entered by mistake. Not counted in the report. | Data entry error |
+| **Other** | Anything else. Comment required. | Other |
 
 ## Require a comment
 
-Under **Comment**, turn the switch on if every reason must come with a written comment, for example in a regulated team. It's off to start with: a reason from the list is enough. **Other** always needs a comment.
+Under **Comment**, turn on **Require a comment with every reason** if every reason must come with a few written words, for example in a regulated team. At first it's off: a reason from the list is enough. **Other** always needs a comment.
 
-<img src="/screenshots/settings-comment.png" width="616" height="87" alt="The Comment switch, off: Optional. A reason from the list is enough.">
+<img src="/screenshots/settings-comment.png" width="784" height="90" alt="The Comment section: the switch Require a comment with every reason, off, and Other always needs one.">
 
 **Next:** [Set up Enforce](/enforce/set-up-enforce/)

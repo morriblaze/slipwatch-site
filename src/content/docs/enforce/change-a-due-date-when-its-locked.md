@@ -4,25 +4,41 @@
 # the same names, for example report-empty.png.
 screens: [panel-change-due-date, reason-box-date]
 title: "Change a due date when it's locked"
-# Written S19 part 10 (2026-10-16), from the rebuilt panel and reason box.
+# Rewritten 7 Dec 2026 (step 9). The app and the message for the team link here: keep this address.
 ---
 
-In a project that uses **Enforce**, Jira's own due date field is locked. Clicking it does nothing, and Jira shows no message. You change the date in Slipwatch instead, with a reason.
+In a space that uses **Enforce**, due dates are locked. You can't change a due date in the usual places: the work item, the list, the timeline, bulk edit. Dates stay visible. You change the date in Slipwatch instead, with a reason.
 
-1. Open the work item. On the right, open the **Slipwatch** panel and select **Change due date**.
+Anyone who can edit the work item can do this.
 
-   <img src="/screenshots/panel-change-due-date.png" width="483" height="125" alt="The top of the Slipwatch panel, with the Change due date button outlined.">
+1. Open the work item.
+2. On the right, open the **Slipwatch** panel and select **Change due date**.
 
-2. Under **New due date**, choose the date. The line under it shows today's due date.
+   <img src="/screenshots/panel-change-due-date.png" width="390" height="120" alt="The top of the Slipwatch panel, with the Change due date button.">
 
-3. Under **Reason**, choose why the date is moving. Add a few words under **Comment** if they help. A comment is optional, unless your project requires one or you chose **Other**.
+3. Under **New due date**, choose the date. The line under it shows the current due date, or **No due date yet**.
+4. Under **Reason**, choose why the date is moving. Add a few words under **Comment** if they help. A comment is optional, unless your space requires one or you chose **Other**.
 
-   <img src="/screenshots/reason-box-date.png" width="568" height="499" alt="The box for changing FLT-48's due date: New due date, Reason, Comment, and the Change due date button.">
+   <img src="/screenshots/reason-box-date.png" width="560" height="480" alt="The box Change FLT-18's due date: New due date, Reason, Comment, and the Cancel and Change due date buttons.">
 
-4. Select **Change due date**. The panel says **Due date changed. Your reason is saved.**
+5. Select **Change due date**. The panel says **Due date changed. Your reason is saved.**
 
-If the box says the reason wasn't saved, don't change the date again: the date did move. The change is now listed with no reason, so add the reason there. See [Fill in missing reasons](/ask/fill-in-missing-reasons/).
+## What you see in other places
 
-**Good to know:** the lock also stops people ranking the board or backlog, dragging bars on the timeline and bulk editing due dates.
+- **On the work item**, the **Due date** field can't be changed. If the work item has no due date yet, Jira hides the field: set the first date from the Slipwatch panel.
+- **On the timeline**, a bar you drag springs back.
+- **In bulk edit**, **Due date** is greyed out, and Jira says **You don't have permission to bulk edit this field**.
+- **On the Board and Backlog**, you can't drag work items up or down. The same permission controls their order and their due dates. Moving a work item to another column still works.
+
+## If the date doesn't change
+
+| The box says | What to do |
+|---|---|
+| **Add a reason. In this space, due dates can only change with a reason.** | Choose a reason, then select **Change due date** again. |
+| **The change wasn't accepted. The due date hasn't moved and nothing was saved. Try again.** | Try again. If it keeps happening, tell a Jira admin. |
+| **The due date changed, but your reason wasn't saved.** | Don't change the date again: it did move. Add your reason to the change. See [Fill in missing reasons](/ask/fill-in-missing-reasons/). |
+| **You don't have permission to edit this work item.** | Ask someone who can edit it, or a Jira admin. |
+| **Slipwatch can't change due dates in FLT either, so nobody can.** | Slipwatch has lost its own permission to change due dates. Ask a Jira admin to give it back. The box says where. |
+| **Enforce isn't on for this space. Change due dates as usual.** | The lock is off. Change the date the usual way. |
 
 **Next:** [Find who moved a deadline](/watch/find-who-moved-a-deadline/)

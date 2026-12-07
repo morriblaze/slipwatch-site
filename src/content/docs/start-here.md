@@ -2,20 +2,41 @@
 # The screens this page shows. Readers never see this list. When a screen changes,
 # search the help for its name to find the pages to update. Screenshot files use
 # the same names, for example report-empty.png.
-screens: []
+screens: [project-tab-slipwatch]
 title: "Start here"
-# First version written at Sitting 1 (2026-10-12). Finished after Sitting 4. Delete the next line when the page is ready to go public.
-draft: true
+# Rewritten 7 Dec 2026 (step 9): the same steps as the app's own Get started page (src/get-started/words.js).
 ---
 
-Slipwatch is a Jira Cloud app for due dates. It records every due-date change in a project: who changed it, when, and by how many days. It can also ask people why they changed a date, or make sure a date changes only with a reason.
+Slipwatch is already recording. Since it was installed, it records every due-date change in every space: who changed the date, when, and by how many days. Nobody is asked anything yet.
+
+## 1. Open the report
+
+Open a space and select the **Slipwatch** tab. With many tabs, it sits under **More**.
+
+<img src="/screenshots/project-tab-slipwatch.png" width="745" height="116" alt="A Jira space's tabs: Summary, Timeline, Kanban board, Calendar, List, Forms and Slipwatch. The Slipwatch tab is outlined.">
+
+Still no tab? Select **+** at the end of the space's tabs, then **Slipwatch** under **Apps**, then **Add to navigation**.
+
+The first time the report opens in a space, Slipwatch reads that space's older due-date changes from its history. See [Get your first report](/watch/get-your-first-report/).
+
+## 2. Set up the space
+
+In the space, go to **Space settings** > **Apps** > **Slipwatch**. Space admins can do this too.
+
+- **When a due date changes**: **Watch** only records. **Ask** also asks the person for a reason. **Enforce** locks due dates, so they change only with a reason. See [Turn on Ask](/ask/turn-on-ask/) and [Set up Enforce](/enforce/set-up-enforce/).
+- **Access**: who can see the reports. At first, only space admins and Jira admins can. See [Who can see the reports](/settings/who-can-see-the-reports/).
+- **Reasons**: the list people choose from. See [Edit the reason list](/settings/edit-the-reason-list/).
+
+## 3. Repeat in each space that should ask or lock
+
+Every space has its own settings.
 
 ## What brings you here?
 
-- **"I want to see who moved our deadlines"**: [Get your first report](/watch/get-your-first-report/)
-- **"I want people to say why when they move a date"**: [Turn on Ask](/ask/turn-on-ask/)
+- **"I want to see who moved our deadlines"**: [Find who moved a deadline](/watch/find-who-moved-a-deadline/)
+- **"I want people to say why they moved a date"**: [Turn on Ask](/ask/turn-on-ask/)
 - **"No date may change without a reason"**: [Set up Enforce](/enforce/set-up-enforce/)
 - **"Slipwatch asked me for a reason"**: [When Slipwatch asks you for a reason](/ask/when-slipwatch-asks-you-for-a-reason/)
 - **"I can't change a due date"**: [Change a due date when it's locked](/enforce/change-a-due-date-when-its-locked/)
 
-Have a question? See [Common questions](/help/common-questions/).
+Have a question? See the [FAQ](/help/faq/). Still stuck? See [Support](/help/support/).

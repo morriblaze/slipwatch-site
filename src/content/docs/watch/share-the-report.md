@@ -2,36 +2,29 @@
 # The screens this page shows. Readers never see this list. When a screen changes,
 # search the help for its name to find the pages to update. Screenshot files use
 # the same names, for example report-empty.png.
-screens: [report-export-menu, report-pdf-blocks]
-title: "Share the report"
-# Written S19 part 10 (2026-10-16), from the rebuilt report's exports.
+screens: [report-block-menu]
+title: "Download and share the report"
+# Rewritten 7 Dec 2026 (step 9): Download CSV and Download all (CSV). Export, PDF and Copy link are gone.
 ---
 
-Anyone who can open the project can open its Slipwatch tab, so the simplest way to share is to send the project. To send the numbers themselves, download them.
+You can download the report's tables as CSV files. A CSV file opens in Excel, Google Sheets or any other spreadsheet.
 
-## One table
+## Download one report
 
-On any block, select **Download CSV**. The file holds that table as you see it, filtered and sorted, with the hidden columns too. Open it in Excel or Google Sheets.
+1. On the report, select **⋯**.
+2. Select **Download CSV**.
 
-## Every table
+   <img src="/screenshots/report-block-menu.png" width="300" height="160" alt="A report's ⋯ menu: Filter this report, Download CSV and Hide this report.">
 
-Select **Export** > **Download all tables (ZIP)**. You get one CSV file per block on your page.
+The file holds the report's table, with the filters you set. The rows under each arrow are in the file too, whether you opened them on screen or not.
 
-<img src="/screenshots/report-export-menu.png" width="784" height="102" alt="The Export menu open: Download all tables (ZIP) and Download PDF.">
+## Download every report at once
 
-## A PDF for a manager
+At the top of the page, select **Download all (CSV)**. You get one ZIP file (a file that holds several files) with a CSV file for each report the page shows.
 
-1. Select **Export** > **Download PDF**.
-2. Under **Blocks in the PDF**, tick the blocks you want.
+## Share the report
 
-   <img src="/screenshots/report-pdf-blocks.png" width="336" height="387" alt="The Download PDF box: a ticked list of blocks and the Download PDF button.">
+- **With people who have access**: send them the address of the page. Each person sees their own setup and filters, and only what their access lets them see.
+- **With people who don't have access**: send them the files, or ask a space admin to let them in. See [Who can see the reports](/settings/who-can-see-the-reports/).
 
-3. Select **Download PDF**.
-
-The PDF is a summary, not a print of the page. Long lists show their first 10 rows and say how many more there are. Every page carries the project, the period and the filters. For the full list of changes, send the CSV.
-
-## A link to someone's missing reasons
-
-In **Changes with no reason**, set **Changed by** to the person, then select **Copy link**. The link opens the report with their list already filtered. See [Fill in missing reasons](/ask/fill-in-missing-reasons/).
-
-**Next:** [What the numbers mean](/watch/what-the-numbers-mean/)
+A downloaded file holds whatever you could see when you downloaded it. With user-level data, that includes people's names. Think about who gets it before you send it.

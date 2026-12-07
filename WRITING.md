@@ -20,7 +20,7 @@ page on 2026-10-12. A page that breaks any rule here goes back before she sees i
    it.
 7. **Steps follow the order the customer meets things.** Never show a finished result before the
    step that produces it (2026-10-13: the full report was shown in step 1, before reading history).
-8. **Problems go to Common questions, not to the top of a task page.** The step where a reader
+8. **Problems go to the FAQ, not to the top of a task page.** The step where a reader
    could hit one links there in one line. Notes (`:::note`) hold text only, never a picture.
 9. **The title must match what the page delivers.** "Get your first report" ends with the report and
    what its columns mean, not just with a button pressed.
@@ -28,7 +28,8 @@ page on 2026-10-12. A page that breaks any rule here goes back before she sees i
 ## How it is written
 
 - Never "problem", "issue" or "error" in a page title or menu (Joanna, 2026-10-13). The help page for
-  questions is **Common questions**; its list of links at the top must match its questions.
+  questions is the **FAQ** (/help/faq/; it was Common questions until 7 Dec 2026); its list of links at the top must
+  match its questions.
 - Never a long dash (em dash or en dash) in anything a customer reads: use a full stop, a colon, a comma or brackets. 'Anymore' is one word.
 - Short sentences, everyday words. Contractions are fine (don't, can't, it's).
 - Talk to the reader ("you"). No sales lines, no "simply", no "just".

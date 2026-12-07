@@ -4,14 +4,17 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 // The help menu, in order. Each entry is a page file in src/content/docs (without ".md").
+// Step 9 (7 Dec 2026): the report's pages are grouped as "Reports" (their addresses keep /watch/, which the app
+// and old links use); Settings follows the settings page's own order; Support is last in Help.
 const menu = [
 	'start-here',
 	{
-		label: 'Watch',
+		label: 'Reports',
 		items: [
 			'watch/get-your-first-report',
-			'watch/find-who-moved-a-deadline',
 			'watch/what-the-numbers-mean',
+			'watch/find-who-moved-a-deadline',
+			'watch/arrange-the-report-page',
 			'watch/share-the-report',
 		],
 	},
@@ -29,13 +32,24 @@ const menu = [
 	},
 	{
 		label: 'Settings',
-		items: ['settings/choose-which-projects-slipwatch-covers', 'settings/edit-the-reason-list'],
+		items: [
+			'settings/pause-slipwatch',
+			'settings/what-the-reports-count',
+			'settings/who-can-see-the-reports',
+			'settings/edit-the-reason-list',
+		],
 	},
 	{
 		label: 'Help',
-		items: ['help/common-questions', 'help/what-slipwatch-can-see-and-change'],
+		items: ['help/faq', 'help/what-slipwatch-can-see-and-change', 'help/support'],
 	},
 ];
+
+// Old addresses that moved: each one forwards to its new page, so old links keep working.
+const redirects = {
+	'/help/common-questions': '/help/faq/',
+	'/settings/choose-which-projects-slipwatch-covers': '/settings/pause-slipwatch/',
+};
 
 // A page marked "draft: true" is left out of the public site by Starlight, and a menu
 // entry pointing at a missing page breaks the build. So the public menu lists only
@@ -60,6 +74,7 @@ const sidebar = menu.flatMap((entry) => {
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://slipwatch.app',
+	redirects,
 	integrations: [
 		starlight({
 			title: 'Slipwatch',

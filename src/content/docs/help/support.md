@@ -1,0 +1,59 @@
+---
+# The screens this page shows. Readers never see this list. When a screen changes,
+# search the help for its name to find the pages to update. Screenshot files use
+# the same names, for example report-empty.png.
+screens: [help-menu]
+title: "Support"
+# New 7 Dec 2026 (step 9), from the Support Build Brief, Part C, and the portal as it is (vault: Claude Operations/Support.md).
+---
+
+The help pages and the [FAQ](/help/faq/) answer most questions. If yours isn't there, contact us.
+
+## Contact us
+
+1. In Slipwatch, select **Help** (the **?** at the top right of the report page or the settings page), then **Contact support**. Or go straight to the [Slipwatch Support portal](https://morriblaze.atlassian.net/servicedesk/customer/portal/1).
+
+   <img src="/screenshots/help-menu.png" width="260" height="150" alt="Slipwatch's Help menu: Documentation, Contact support, and the version line.">
+
+2. Choose what you need: **Report a bug**, **Ask a question** or **Suggest an improvement**.
+3. Fill in the form and send it. The first time, the portal asks for your email address, to sign you in or sign you up.
+
+You can follow your request, and our replies, on the portal.
+
+## When you report a bug
+
+The form asks for:
+
+- **Summary**: one line, like a headline.
+- **Description**: what you did, and what Slipwatch showed.
+- **Steps to reproduce**: step by step, from the first click, so we can see the same thing.
+- **Expected result**: what should have happened instead.
+- **Impact**: how badly it affects you.
+- **Jira site**: your Jira address, like yourcompany.atlassian.net.
+
+Add a screenshot under **Attachments** if you can. The more exact you are, the faster we find the cause.
+
+## How fast we reply
+
+We work Monday to Friday, UK time.
+
+| Your request | First reply |
+|---|---|
+| **Critical**: Slipwatch can't be used, shows wrong numbers or has lost data | Within 1 working day. After that, a note every working day on where it stands. |
+| Everything else: other bugs, questions and ideas | Within 3 working days. |
+
+A reply is not a fix. A bug with a way round it goes into the next fix. Smaller things are collected for a later version.
+
+## Logs
+
+When an app like Slipwatch is installed, Atlassian lets the app's maker see the app's logs from your site: Slipwatch's own notes on what it did, and where something failed. They help us find the cause of a bug.
+
+A site admin can turn this off. In Atlassian Administration, go to **Apps**, then **Connected apps**, open Slipwatch's details, and turn off its log access.
+
+## Billing and licences
+
+Atlassian bills for every app in its Marketplace. For invoices, plans and licences, use [Atlassian's own help](https://support.atlassian.com/).
+
+## Your data
+
+What Slipwatch reads, changes and keeps: [What Slipwatch can see and change](/help/what-slipwatch-can-see-and-change/) and the [privacy policy](/privacy/).
