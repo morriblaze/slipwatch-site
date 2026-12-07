@@ -12,7 +12,7 @@ title: "Turn on Ask"
 1. In the space, go to **Space settings** > **Apps** > **Slipwatch**.
 2. Under **When a due date changes**, select **Ask**. It saves at once, and Jira shows **Saved**.
 
-   <img src="/screenshots/settings-mode-cards.png" width="784" height="250" alt="The three cards under When a due date changes: Watch, Ask (chosen) and Enforce.">
+   <img src="/screenshots/settings-mode-cards.png" width="652" height="255" alt="The three cards under When a due date changes: Watch, Ask (chosen, outlined) and Enforce.">
 
 From now on, when people change a due date in this space, Slipwatch asks them why. See [When Slipwatch asks you for a reason](/ask/when-slipwatch-asks-you-for-a-reason/), and below for the times it can't ask.
 

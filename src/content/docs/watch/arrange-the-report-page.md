@@ -18,11 +18,11 @@ Drag the report by **⠿**, at the left of its title. Or select **⠿** and pres
 1. On the report, select **⋯**.
 2. Select **Hide this report**.
 
-   <img src="/screenshots/report-block-menu.png" width="300" height="160" alt="A report's ⋯ menu: Filter this report, Download CSV and Hide this report.">
+   <img src="/screenshots/report-block-menu.png" width="244" height="182" alt="A report's ⋯ menu: Filter this report, Download CSV, and Hide this report, outlined.">
 
 To bring it back, select the **Reports** button at the top of the page and tick the report.
 
-<img src="/screenshots/report-reports-menu.png" width="300" height="300" alt="The Reports menu: a tick for each of the seven reports.">
+<img src="/screenshots/report-reports-menu.png" width="251" height="296" alt="The Reports button, outlined, open on its list: a tick for each of the seven reports.">
 
 If every report is hidden, the page says **Every report is hidden. Turn them back on with Reports.**
 
@@ -35,7 +35,7 @@ If every report is hidden, the page says **Every report is hidden. Turn them bac
 - **Make a column wider**: drag the edge of its heading.
 - **More rows**: under the table, choose **Rows per page**: 5, 10, 20, 50 or 100. **Previous** and **Next** turn the pages.
 
-<img src="/screenshots/report-column-menu.png" width="300" height="160" alt="A column's menu: Sort ascending, Sort descending and Hide column.">
+<img src="/screenshots/report-column-menu.png" width="244" height="184" alt="A column's menu: Sort ascending, Sort descending and Hide column.">
 
 ## Save your setup as a view
 
@@ -45,7 +45,7 @@ A view keeps everything on the page: the filters, which reports show and in what
 2. At the top, select **View**.
 3. Select **Save as new view…**, type a name and save it.
 
-<img src="/screenshots/report-views-menu.png" width="300" height="260" alt="The View menu: Default with Every report, no filters, a saved view, then Save as new view, Rename and Delete.">
+<img src="/screenshots/report-views-menu.png" width="343" height="242" alt="The View menu: Default (Every report, no filters), a saved view called Last 30 days, and Save as new view, outlined.">
 
 To open a view, select **View**, then its name. **Default** is always there: **Every report, no filters**.
 

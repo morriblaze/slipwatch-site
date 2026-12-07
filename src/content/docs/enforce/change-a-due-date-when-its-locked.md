@@ -14,12 +14,12 @@ Anyone who can edit the work item can do this.
 1. Open the work item.
 2. On the right, open the **Slipwatch** panel and select **Change due date**.
 
-   <img src="/screenshots/panel-change-due-date.png" width="390" height="120" alt="The top of the Slipwatch panel, with the Change due date button.">
+   <img src="/screenshots/panel-change-due-date.png" width="171" height="70" alt="The Change due date button from the top of the Slipwatch panel, outlined.">
 
 3. Under **New due date**, choose the date. The line under it shows the current due date, or **No due date yet**.
 4. Under **Reason**, choose why the date is moving. Add a few words under **Comment** if they help. A comment is optional, unless your space requires one or you chose **Other**.
 
-   <img src="/screenshots/reason-box-date.png" width="560" height="480" alt="The box Change FLT-18's due date: New due date, Reason, Comment, and the Cancel and Change due date buttons.">
+   <img src="/screenshots/reason-box-date.png" width="600" height="506" alt="The box Change FLT-18's due date: New due date, Reason, Comment, and the Cancel and Change due date buttons.">
 
 5. Select **Change due date**. The panel says **Due date changed. Your reason is saved.**
 

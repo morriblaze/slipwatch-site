@@ -14,7 +14,7 @@ You can download the report's tables as CSV files. A CSV file opens in Excel, Go
 1. On the report, select **⋯**.
 2. Select **Download CSV**.
 
-   <img src="/screenshots/report-block-menu.png" width="300" height="160" alt="A report's ⋯ menu: Filter this report, Download CSV and Hide this report.">
+   <img src="/screenshots/report-block-menu-download.png" width="244" height="182" alt="A report's ⋯ menu: Filter this report, Download CSV (outlined) and Hide this report.">
 
 The file holds the report's table, with the filters you set. The rows under each arrow are in the file too, whether you opened them on screen or not.
 

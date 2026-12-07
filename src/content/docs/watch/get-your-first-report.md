@@ -11,15 +11,15 @@ title: "Get your first report"
 
 1. Open your space and select the **Slipwatch** tab. With many tabs, it sits under **More**.
 
-   <img src="/screenshots/project-tab-slipwatch.png" width="745" height="116" alt="A Jira space's tabs, with the Slipwatch tab outlined.">
+   <img src="/screenshots/project-tab-slipwatch.png" width="749" height="116" alt="A Jira space's tabs, with the Slipwatch tab outlined.">
 
    No tab? Select **+** at the end of the space's tabs. Under **Apps**, select **Slipwatch**, then **Add to navigation**.
 
-   <img src="/screenshots/project-tabs-add-app.png" width="268" height="161" alt="The bottom of Jira's + menu: Slipwatch, outlined, under Apps.">
+   <img src="/screenshots/project-tabs-add-app.png" width="269" height="162" alt="The bottom of Jira's + menu: Slipwatch, outlined, under Apps.">
 
 2. The first time the report opens in a space, Slipwatch reads the space's older due-date changes from Jira's history. A blue message shows how far it has got.
 
-   <img src="/screenshots/report-reading-history.png" width="784" height="138" alt="The top of the report with a blue message: Reading from Jira: 50 of about 72 work items.">
+   <img src="/screenshots/report-reading-history.png" width="784" height="93" alt="The top of the report with a blue message: Reading from Jira: 50 of about 72 work items.">
 
    You can leave the page: reading carries on without you. When it's done, the message goes and the report fills in by itself.
 
@@ -39,7 +39,7 @@ title: "Get your first report"
 
 Each row is one due-date change, newest first.
 
-<img src="/screenshots/report-all-changes.png" width="784" height="300" alt="The All due-date changes report: its headline, then a table with work item, summary, changed by, assignee, when, old date, new date, days moved and reason.">
+<img src="/screenshots/report-all-changes.png" width="784" height="537" alt="The All due-date changes report: its headline, then a table with work item, summary, changed by, assignee, when, old date, new date, days moved and reason.">
 
 | Column | What it shows |
 |---|---|

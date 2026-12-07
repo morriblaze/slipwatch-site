@@ -11,7 +11,7 @@ When you change a due date in a space that uses **Ask**, a box opens in the midd
 
 1. Read the top of the box. It names the work item and says how the date moved, for example **FLT-18's due date moved 7 days later**. Under **Why did it change?** are the old and new dates, who changed the date, and when.
 
-   <img src="/screenshots/reason-box.png" width="560" height="420" alt="The reason box: FLT-18's due date moved 7 days later, Why did it change?, a Reason list, a Comment box, and the Not now and Save reason buttons.">
+   <img src="/screenshots/reason-box.png" width="600" height="473" alt="The reason box: FLT-18's due date moved 7 days later, Why did it change?, a Reason list, a Comment box, and the Not now and Save reason buttons.">
 
 2. Under **Reason**, select **Choose a reason**, then the reason that fits. Reasons are grouped by type, such as **Scope**, **Capacity** and **External**.
 
@@ -32,7 +32,7 @@ If you change many due dates at once (with Jira's bulk change), Slipwatch asks a
 
 When you finish a work item after its due date, Slipwatch asks why, in the same box. The top says how late, for example **Finished 5 days late**, then the work item, its due date and the day it finished.
 
-<img src="/screenshots/reason-box-finish.png" width="560" height="380" alt="The reason box for a late finish: Finished 5 days late, the work item, its due date and finish day, and the same Reason and Comment fields.">
+<img src="/screenshots/reason-box-finish.png" width="271" height="107" alt="The top of the reason box for a late finish: Finished 5 days late, then FLT-12, due 12 Oct, finished 17 Oct.">
 
 A work item that finishes up to 2 days late counts as on the date, so Slipwatch doesn't ask. A space admin can change those 2 days. See [What the reports count](/settings/what-the-reports-count/).
 

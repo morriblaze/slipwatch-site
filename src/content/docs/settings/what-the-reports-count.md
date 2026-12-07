@@ -14,7 +14,7 @@ These settings decide what the report counts in one space. Every space has its o
 1. In the space, go to **Space settings** > **Apps** > **Slipwatch**.
 2. Find **Reports**. Each change saves at once, and Jira shows **Saved**.
 
-<img src="/screenshots/settings-reports.png" width="784" height="560" alt="The Reports section: Count changes from, Target date, Count as work items, On the date, and Changes from before Slipwatch was installed.">
+<img src="/screenshots/settings-reports.png" width="652" height="597" alt="Under Reports: Count changes from, Target date, Count as work items, On the date, and Changes from before Slipwatch was installed.">
 
 ## Count changes from
 

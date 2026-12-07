@@ -19,7 +19,7 @@ People choose one reason from this list when a due date moves. Reasons are group
    - **Hide** a type or a reason: select **Hide**. It isn't offered anymore. To bring it back, select **Hidden**, then **Restore**.
    - **Change the order**: drag a type, or a reason within its type, by **⠿**.
 
-   <img src="/screenshots/settings-reasons.png" width="784" height="420" alt="The Reasons list: types with their reasons, each with Rename and Hide, a New reason box under each type, and the New type box with Add type.">
+   <img src="/screenshots/settings-reasons.png" width="652" height="423" alt="The top of the Reasons list: the types Scope and Planning, each reason with Rename and Hide, and a New reason box with Add under each type.">
 
 Each change saves at once, and Jira shows **Saved**. The reason box shows the new list the next time it opens.
 
@@ -42,8 +42,8 @@ Renaming or hiding never changes a reason already given: it keeps the words it w
 
 ## Require a comment
 
-Under **Comment**, turn on **Require a comment with every reason** if every reason must come with a few written words, for example in a regulated team. At first it's off: a reason from the list is enough. **Other** always needs a comment.
+Under **Comment**, tick **Require a comment with every reason** if every reason must come with a few written words, for example in a regulated team. At first it's off: a reason from the list is enough. **Other** always needs a comment.
 
-<img src="/screenshots/settings-comment.png" width="784" height="90" alt="The Comment section: the switch Require a comment with every reason, off, and Other always needs one.">
+<img src="/screenshots/settings-comment.png" width="450" height="69" alt="Under Comment: the tick box Require a comment with every reason, not ticked, and the note that Other always needs one.">
 
 **Next:** [Set up Enforce](/enforce/set-up-enforce/)

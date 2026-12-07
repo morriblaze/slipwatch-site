@@ -13,7 +13,7 @@ The help pages and the [FAQ](/help/faq/) answer most questions. If yours isn't t
 
 1. In Slipwatch, select **Help** (the **?** at the top right of the report page or the settings page), then **Contact support**. Or go straight to the [Slipwatch Support portal](https://morriblaze.atlassian.net/servicedesk/customer/portal/1).
 
-   <img src="/screenshots/help-menu.png" width="260" height="150" alt="Slipwatch's Help menu: Documentation, Contact support, and the version line.">
+   <img src="/screenshots/help-menu.png" width="244" height="186" alt="Slipwatch's Help menu: Documentation, Contact support (outlined) and the version line.">
 
 2. Choose what you need: **Report a bug**, **Ask a question** or **Suggest an improvement**.
 3. Fill in the form and send it. The first time, the portal asks for your email address, to sign you in or sign you up.

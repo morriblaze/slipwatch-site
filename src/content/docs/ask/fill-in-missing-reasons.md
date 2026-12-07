@@ -15,7 +15,7 @@ You can add a missing reason in two places: on the work item, or in the report.
 
    The panel lists the work item's due-date changes. When some have no reason, it says so at the top, for example **4 changes here have no reason yet**, and shows only those under **No reason yet**. Select **All** to see every change.
 
-   <img src="/screenshots/panel-no-reason.png" width="390" height="330" alt="The Slipwatch panel on a work item: 4 changes here have no reason yet, each row with an Add reason button.">
+   <img src="/screenshots/panel-no-reason.png" width="488" height="348" alt="The Slipwatch panel on a work item: 4 changes here have no reason yet, each row with an Add reason button.">
 
 2. On the change you want to explain, select **Add reason**. The reason box opens.
 3. Choose a reason, add a comment if it helps, and select **Save reason**. See [When Slipwatch asks you for a reason](/ask/when-slipwatch-asks-you-for-a-reason/) for each part of the box.
@@ -32,7 +32,7 @@ When every change has a reason, the panel says **Every change here has a reason.
 2. To list only the changes with no reason, select **Filter**, then **Reason**, then tick **No reason given**.
 3. In **All due-date changes**, select **Add** in a row's **Reason** column. The reason box opens. Save the reason, and **Add** turns into the reason.
 
-   <img src="/screenshots/report-add-reason.png" width="784" height="200" alt="All due-date changes, filtered to No reason given: each row has an Add button in its Reason column.">
+   <img src="/screenshots/report-add-reason.png" width="784" height="262" alt="The All due-date changes table, filtered to No reason given: each row has an Add button in its Reason column. The first Add is outlined.">
 
 Late finishes with no reason are in **Delivery**: select **Add reason** in its **Reason** column.
 

@@ -27,14 +27,14 @@ Space admins and Jira admins always see user-level data.
 1. In the space, go to **Space settings** > **Apps** > **Slipwatch**.
 2. Under **Access**, select **Manage access**.
 
-   <img src="/screenshots/settings-access.png" width="784" height="140" alt="The Access section: User-level data: space admins, Everyone else: no access, and the Manage access button.">
+   <img src="/screenshots/settings-access.png" width="217" height="117" alt="Under Access: User-level data: space admins, Everyone else: no access, and the Manage access button, outlined.">
 
 3. In **Add people, groups or space roles**, type at least 2 letters of a name, then choose from the list. You can add a single person, a Jira group, or a space role (for example, everyone with the role Member).
 4. Beside each one you added, choose **Can see team-level data** or **Can see user-level data**. New ones start on team-level data.
 5. At **Everyone else who can see this space**, choose **No access**, **Can see team-level data** or **Can see user-level data**.
 6. Select **Save**.
 
-   <img src="/screenshots/access-dialog.png" width="600" height="480" alt="The box Who can see the reports?: a search field, a group with Can see team-level data, Everyone else who can see this space with No access, and Cancel and Save.">
+   <img src="/screenshots/access-dialog.png" width="600" height="405" alt="The box Who can see the reports?: a search field, Priya Raman with Can see user-level data, the group delivery-team with Can see team-level data, Everyone else who can see this space with No access, and Cancel and Save.">
 
 To take someone off the list, select **×** beside them, then **Save**.
 

@@ -13,7 +13,7 @@ title: "Find who moved a deadline"
 2. On the right, select **Slipwatch** to open its panel.
 3. Select **All**. Each row is one change to the due date: **When** (with the name of the person who changed it under the day), **Old → new**, **Days** and **Reason**.
 
-   <img src="/screenshots/panel-all.png" width="390" height="300" alt="The Slipwatch panel on a work item: All selected, each change with its day, who made it, the old and new dates, the days and the reason.">
+   <img src="/screenshots/panel-all.png" width="488" height="464" alt="The Slipwatch panel on a work item with All selected, outlined: each change with its day, who made it, the old and new dates, the days moved and the reason.">
 
 The panel opens on **No reason yet** when some changes have no reason. **All** shows every change.
 
@@ -22,14 +22,14 @@ The panel opens on **No reason yet** when some changes have no reason. **All** s
 1. Open the space and select the **Slipwatch** tab.
 2. Select **Filter**, then choose a filter from the list. For example, choose **Changed on**, then **Last 30 days**.
 
-   <img src="/screenshots/report-filter-menu.png" width="420" height="300" alt="The Filter button open, listing the filters: Assignee, Changed by, Work type, Parent, Changed on, Days moved, Reason and Work items.">
+   <img src="/screenshots/report-filter-menu.png" width="251" height="358" alt="The Filter button, outlined, open on its list of filters: Assignee, Changed by, Work type, Parent, Changed on, Work items, Days moved and Reason.">
 
 3. Add more filters the same way. For example, choose **Days moved**, then **Later**.
 4. Scroll to **All due-date changes**. **Changed by** shows who moved each date. To count who moved most, see **People**.
 
 A tick applies at once: there is no Apply button. Each filter you set shows as a chip above the reports, for example **Changed on: Last 30 days**.
 
-<img src="/screenshots/report-filter-chips.png" width="784" height="60" alt="Two filters set, each as a chip with an ×, and Clear filters at the end.">
+<img src="/screenshots/report-filter-chips.png" width="569" height="50" alt="Two filters set, each as a chip with an ×, and Clear filters at the end.">
 
 - To take one filter off, select **×** on its chip.
 - To take them all off, select **Clear filters**.

@@ -13,7 +13,7 @@ Slipwatch is already recording. Since it was installed, it records every due-dat
 
 Open a space and select the **Slipwatch** tab. With many tabs, it sits under **More**.
 
-<img src="/screenshots/project-tab-slipwatch.png" width="745" height="116" alt="A Jira space's tabs: Summary, Timeline, Kanban board, Calendar, List, Forms and Slipwatch. The Slipwatch tab is outlined.">
+<img src="/screenshots/project-tab-slipwatch.png" width="749" height="116" alt="A Jira space's tabs: Summary, Timeline, Kanban board, Calendar, List, Forms and Slipwatch. The Slipwatch tab is outlined.">
 
 Still no tab? Select **+** at the end of the space's tabs, then **Slipwatch** under **Apps**, then **Add to navigation**.
 

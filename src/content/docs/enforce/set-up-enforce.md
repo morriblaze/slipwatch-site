@@ -33,17 +33,17 @@ Nothing else changes. **Unlock due dates** puts the permission back exactly as i
 1. In the space, go to **Space settings** > **Apps** > **Slipwatch**.
 2. Under **When a due date changes**, on the **Enforce** card, select **Lock due dates**.
 
-   <img src="/screenshots/settings-enforce-card.png" width="784" height="250" alt="The Enforce card, showing Off, with the Lock due dates button.">
+   <img src="/screenshots/settings-enforce-card.png" width="226" height="241" alt="The Enforce card, showing OFF, with the Lock due dates button outlined.">
 
 3. Read what will change. Slipwatch reads the space's permission scheme first, then says exactly what it will do in this space.
 
-   <img src="/screenshots/wizard-review.png" width="600" height="500" alt="Lock due dates in FLT: what the lock changes, in two parts, with Cancel and Lock due dates.">
+   <img src="/screenshots/wizard-review.png" width="624" height="672" alt="Lock due dates in FLT: what the lock changes, in two parts, with Cancel and Lock due dates (outlined).">
 
 4. Select **Lock due dates**. Jira may ask you once to allow Slipwatch to act on your behalf. Choose **Allow**.
 5. Keep the page open. Each step gets a tick as it finishes. It takes a few seconds.
 6. When the box says **Due dates in FLT are locked.**, copy the message under **Tell your team**, and send it to your team. Neither Jira nor Slipwatch tells them.
 
-   <img src="/screenshots/wizard-done.png" width="600" height="500" alt="The last screen: Due dates in FLT are locked, the four steps ticked, and Tell your team with its message and Copy.">
+   <img src="/screenshots/wizard-done.png" width="624" height="766" alt="The last screen, Done: Due dates in FLT are locked, who locked them and when, and Tell your team, with a message to send and the Copy button, outlined.">
 
 7. Select **Done**. The **Enforce** card now says **On**.
 
@@ -82,7 +82,7 @@ To copy it again later: on the **Enforce** card, select **Details**, then **Copy
 1. On the **Enforce** card, select **Unlock due dates**.
 2. Read what will change, then select **Unlock due dates**.
 
-   <img src="/screenshots/wizard-unlock.png" width="600" height="300" alt="Unlock due dates in FLT: people get the permission back, FLT goes back to Ask, with Cancel and Unlock due dates.">
+   <img src="/screenshots/wizard-unlock.png" width="624" height="257" alt="Unlock due dates in FLT: people get the permission back and FLT goes back to Ask, with Cancel and Unlock due dates (outlined).">
 
 People get the permission to change due dates back, exactly as before the lock. The **Due date** field works again everywhere, and the space goes back to **Ask**. The space stays on its own copy of the permission scheme.
 

@@ -13,7 +13,7 @@ The report page holds seven reports, one under the other. Each one starts with a
 
 The line at the top of the page says what the numbers count, for example **Counting work items except epics in Days**.
 
-<img src="/screenshots/report-top-bar.png" width="784" height="60" alt="The top of the report page: Counting work items except epics in Days, the View button, and the page's buttons.">
+<img src="/screenshots/report-top-bar.png" width="784" height="127" alt="The top of the report page: Counting work items except epics in Days, the View button, and the page's buttons.">
 
 - The first part says which work items count. A space admin chooses it in the settings. See [What the reports count](/settings/what-the-reports-count/).
 - Select **Days** to show the numbers in **Days**, **Weeks** or **Months**.
@@ -42,7 +42,7 @@ Two words first:
 - The **end date** is the latest date in the work: the latest due date of the open work items, or the day the last one finished.
 - The **first plan** is what the end date was at the start, before the first change Slipwatch counts.
 
-<img src="/screenshots/report-trend.png" width="784" height="300" alt="The Trend's top: how far the end date moved, its state with two bars, and Likely finish.">
+<img src="/screenshots/report-trend.png" width="784" height="273" alt="The Trend's top: how far the end date moved, its state with two bars, and Likely finish.">
 
 **The big number** says how far the end date has moved from the first plan, for example **+9 days** and **later than the first plan**. The line under it gives both dates, the work item that holds the end date now, and how many times the end date moved.
 
@@ -78,7 +78,7 @@ Tick **Split by epic** to see each epic on its own line, with its own end date a
 
 Delivery shows whether finished work finished early, on the date or late. It measures each work item against its first planned date: the first due date it had.
 
-<img src="/screenshots/report-delivery.png" width="784" height="300" alt="Delivery's top: the typical finish, the verdict with three bars, and Needs attention.">
+<img src="/screenshots/report-delivery.png" width="784" height="275" alt="Delivery's top: the typical finish, the verdict with three bars, and Needs attention.">
 
 **The big number** is the typical finish, for example **3 days late** or **On the date**, with **typical finish against the first planned date**.
 
@@ -143,7 +143,7 @@ Overdue lists the open work items whose due date has passed.
 
 Changes by reason shows why dates moved.
 
-<img src="/screenshots/report-by-reason.png" width="784" height="300" alt="Changes by reason: the share of moves with no reason, then a table of reason types.">
+<img src="/screenshots/report-by-reason.png" width="784" height="279" alt="Changes by reason: the share of moves with no reason, then a table of reason types.">
 
 **The big number** is the share of moves with no reason, for example **92%**, **of moves have no reason** and **56 of 61 moves**.
 

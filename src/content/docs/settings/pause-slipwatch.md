@@ -14,13 +14,13 @@ Slipwatch runs in every space from the day it's installed. You can pause it in o
 ## Pause a space
 
 1. In the space, go to **Space settings** > **Apps** > **Slipwatch**.
-2. Under **Status**, turn the switch off.
+2. Under **Status**, select the tick next to **Running in FLT.**
 3. Slipwatch asks **Pause Slipwatch in FLT?** and says what pausing means:
    - **While paused, nobody is asked for a reason.**
    - **Dates moved meanwhile come back, without reasons, when FLT is switched on again.**
    - **Everything recorded stays.**
 
-   <img src="/screenshots/settings-status-pause.png" width="784" height="220" alt="The Status section with the question Pause Slipwatch in FLT?, its three lines, and the Pause and Cancel buttons.">
+   <img src="/screenshots/settings-status-pause.png" width="652" height="207" alt="Under Status: Running in FLT., ticked, then the question Pause Slipwatch in FLT? with its three lines, the Pause button (outlined) and Cancel.">
 
 4. Select **Pause**.
 
@@ -30,7 +30,7 @@ While the space is paused, the report still shows everything recorded before, wi
 
 ## Switch it back on
 
-Turn the switch under **Status** back on. Slipwatch reads the space's history again and picks up the dates that moved while it was paused. They come back without reasons. Nothing is counted twice.
+Under **Status**, tick the box next to **Paused in FLT.** again. Slipwatch switches back on at once, without a question. It reads the space's history again and picks up the dates that moved while it was paused. They come back without reasons. Nothing is counted twice.
 
 ## Delete what Slipwatch recorded
 
@@ -40,7 +40,7 @@ Only while a space is paused, a Jira admin can delete everything Slipwatch recor
 2. Under **Recorded data**, read what will go: every recorded change, with its reason.
 3. Type **delete** in the box, then select **Delete recorded data**.
 
-   <img src="/screenshots/settings-recorded-data.png" width="784" height="150" alt="The Recorded data section: how many changes Slipwatch holds, a box to type delete, and the Delete recorded data button.">
+   <img src="/screenshots/settings-recorded-data.png" width="652" height="110" alt="Under Recorded data: how many changes Slipwatch holds, delete typed in the box, and the Delete recorded data button, outlined.">
 
 This can't be undone. The dates can be read again from Jira, but the reasons are gone for good. The space's settings stay as they are.
 

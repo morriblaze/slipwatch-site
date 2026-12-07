@@ -25,7 +25,7 @@ title: "FAQ"
 
 With many tabs, Slipwatch sits under **More**. If it isn't there either, select **+** at the end of the space's tabs. Under **Apps**, select **Slipwatch**, then **Add to navigation**.
 
-<img src="/screenshots/project-tabs-add-app.png" width="268" height="161" alt="The bottom of Jira's + menu: Slipwatch, outlined, under Apps.">
+<img src="/screenshots/project-tabs-add-app.png" width="269" height="162" alt="The bottom of Jira's + menu: Slipwatch, outlined, under Apps.">
 
 ## Why can't I open the report?
 
