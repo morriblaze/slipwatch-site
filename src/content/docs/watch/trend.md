@@ -1,0 +1,61 @@
+---
+# The screens this page shows. Readers never see this list. When a screen changes,
+# search the help for its name to find the pages to update. Screenshot files use
+# the same names, for example report-empty.png.
+screens: [report-trend]
+title: "Trend"
+# 8 Dec 2026: its own page, moved from "What the numbers mean" (checked against the app on 7 Dec; words unchanged).
+---
+
+The Trend shows how the end date of the work has moved since the start. The line under its title says what it is for: **For work with an end date. If new work keeps coming in, the end date moves with it. Delivery is the report for that.**
+
+Two words first:
+
+- The **end date** is the latest date in the work: the latest due date of the open work items, or the day the last one finished.
+- The **first plan** is what the end date was at the start, before the first change Slipwatch counts.
+
+<img src="/screenshots/report-trend.png" width="784" height="273" alt="The Trend's top: how far the end date moved, its state with two bars, and Likely finish.">
+
+## The big number
+
+It says how far the end date has moved from the first plan, for example **+9 days** and **later than the first plan**. The line under it gives both dates, the work item that holds the end date now, and how many times the end date moved.
+
+If your space has a target date (the date you promised), the big number measures against the target instead, for example **later than the target**. A space admin sets it with **Set a target**, or **Change** once there is one. See [What the reports count](/settings/what-the-reports-count/#target-date).
+
+## The state
+
+The state says where the end date is heading:
+
+| State | What it means |
+|---|---|
+| **Slipping** | The end date moved later in the last 4 weeks. The small words say how: **just started**, **getting worse**, **calming down** or **same pace**. |
+| **Holding** | **no move in the last 4 weeks** |
+| **Pulling in** | The end date **moved earlier**. |
+| **Growing** | **the end date moves mostly because new work keeps coming in** |
+| **End date passed** | The end date is in the past, and work with a due date is still open. |
+
+Two bars beside it compare the **Last 4 weeks** with the **4 weeks before**.
+
+## Likely finish
+
+**Likely finish** is where the end date will most likely land. Slipwatch works it out from how late finished work items really were. It needs 15 finished work items with a due date: until then, it says **not yet**. While the state is **Growing**, it says **not a forecast while new work keeps coming in**.
+
+## The chart and the tiles
+
+**The chart** draws the end date over time, against the first plan. Each dot is one thing that moved it: **Moved later**, **Moved earlier**, or **New work item or finish**. The bracket at the end is **Likely finish**. With a target, a dashed line marks the **Target**.
+
+**The three tiles** under the chart:
+
+- **Moved later, last 4 weeks**: how many open work items with a date moved later in the last 4 weeks, and by how many days together. These count even when the end date holds.
+- **Finished by the planned date**: of the work items finished in the last 4 weeks, how many finished on or before their first planned date. **was** gives the same for the 4 weeks before.
+- **No due date**: open work items with no due date. The chart can't see them.
+
+## The table
+
+The table lists each move of the end date: **When**, **Days**, **End date**, **Work item**, **What happened** and **Reason**. **What happened** is one of these: **Due date moved later**, **Due date moved earlier**, **New work item with a later date**, **Finished before its date**, **Finished after its date** or **First due date set**.
+
+Tick **Split by epic** to see each epic on its own line, with its own end date and state, in the table **Each epic**. If the target has moved, **The target's moves** lists each change of the target, with its reason.
+
+The Trend follows only the **Parent** filter. See [Which filters each report follows](/watch/what-the-numbers-mean/#which-filters-each-report-follows).
+
+**Next:** [Delivery](/watch/delivery/)

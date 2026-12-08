@@ -3,16 +3,41 @@ import fs from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-// The help menu, in order. Each entry is a page file in src/content/docs (without ".md").
+// The help menu, in order. Each entry is a page file in src/content/docs (without ".md"), or a group of them.
 // Step 9 (7 Dec 2026): the report's pages are grouped as "Reports" (their addresses keep /watch/, which the app
 // and old links use); Settings follows the settings page's own order; Support is last in Help.
+// 8 Dec 2026 (the complete help): "Install and subscription" comes right after Start here; each report has its own
+// page, in the report's own order, in a group inside Reports that opens by itself on those pages; "Reference" comes
+// before Help, so Support stays last.
 const menu = [
 	'start-here',
+	{
+		label: 'Install and subscription',
+		items: [
+			'get-started/install-slipwatch',
+			'get-started/free-trial-and-subscription',
+			'get-started/remove-slipwatch',
+		],
+	},
 	{
 		label: 'Reports',
 		items: [
 			'watch/get-your-first-report',
+			'watch/how-slipwatch-reads-history',
 			'watch/what-the-numbers-mean',
+			{
+				label: 'Each report',
+				collapsed: true,
+				items: [
+					'watch/trend',
+					'watch/delivery',
+					'watch/all-due-date-changes',
+					'watch/overdue',
+					'watch/changes-by-reason',
+					'watch/most-moved',
+					'watch/people',
+				],
+			},
 			'watch/find-who-moved-a-deadline',
 			'watch/arrange-the-report-page',
 			'watch/share-the-report',
@@ -28,7 +53,7 @@ const menu = [
 	},
 	{
 		label: 'Enforce',
-		items: ['enforce/set-up-enforce', 'enforce/change-a-due-date-when-its-locked'],
+		items: ['enforce/set-up-enforce', 'enforce/change-a-due-date-when-its-locked', 'enforce/unlock-due-dates'],
 	},
 	{
 		label: 'Settings',
@@ -38,6 +63,10 @@ const menu = [
 			'settings/who-can-see-the-reports',
 			'settings/edit-the-reason-list',
 		],
+	},
+	{
+		label: 'Reference',
+		items: ['reference/who-can-do-what', 'reference/what-works-where', 'reference/words-slipwatch-uses'],
 	},
 	{
 		label: 'Help',
@@ -53,8 +82,8 @@ const redirects = {
 
 // A page marked "draft: true" is left out of the public site by Starlight, and a menu
 // entry pointing at a missing page breaks the build. So the public menu lists only
-// written pages, and a group with no written pages is left out. The preview on
-// Joanna's computer ("astro dev") shows everything.
+// written pages, and a group with no written pages is left out, a group inside a
+// group too. The preview on Joanna's computer ("astro dev") shows everything.
 const isPreview = process.argv.includes('dev');
 const docsFolder = new URL('./src/content/docs/', import.meta.url);
 
@@ -65,11 +94,20 @@ function isWritten(slug) {
 	return !/^draft:\s*true\s*$/m.test(frontMatter);
 }
 
-const sidebar = menu.flatMap((entry) => {
-	if (typeof entry === 'string') return isPreview || isWritten(entry) ? [entry] : [];
-	const items = entry.items.filter((slug) => isPreview || isWritten(slug));
-	return items.length > 0 ? [{ label: entry.label, items }] : [];
-});
+/**
+ * @typedef {string | { label: string, collapsed?: boolean, items: MenuEntry[] }} MenuEntry
+ * @param {MenuEntry[]} entries
+ * @returns {MenuEntry[]}
+ */
+function publicMenu(entries) {
+	return entries.flatMap((entry) => {
+		if (typeof entry === 'string') return isPreview || isWritten(entry) ? [entry] : [];
+		const items = publicMenu(entry.items);
+		return items.length > 0 ? [{ ...entry, items }] : [];
+	});
+}
+
+const sidebar = publicMenu(menu);
 
 // https://astro.build/config
 export default defineConfig({
@@ -81,8 +119,10 @@ export default defineConfig({
 			sidebar,
 			// Click-to-enlarge for screenshots (public/zoom.js). A local file, nothing from other sites.
 			head: [{ tag: 'script', attrs: { src: '/zoom.js', defer: true } }],
-			// No search box yet: the menu shows every page at a glance.
-			pagefind: false,
+			// The search box (8 Dec 2026, the complete help): the menu no longer shows every page at a glance, the
+			// moment the help brainstorm of 11 Oct 2026 named. Pagefind builds its index with the site, and the
+			// search runs from slipwatch.app's own files: nothing from other sites, no cookies.
+			pagefind: true,
 			// Heading sizes and table tweaks for the help pages.
 			customCss: ['./src/styles/help.css'],
 			components: {

@@ -1,0 +1,30 @@
+---
+# The screens this page shows. Readers never see this list. When a screen changes,
+# search the help for its name to find the pages to update. Screenshot files use
+# the same names, for example report-empty.png.
+screens: [report-overdue]
+title: "Overdue"
+# 8 Dec 2026: its own page, moved from "What the numbers mean" (checked against the app on 7 Dec; the big number
+# follows R4.1's fix: the share of open work items). Picture and example: the kit's FLT on master 48fce64, 8 Dec.
+---
+
+Overdue lists the open work items whose due date has passed.
+
+**The big number** is the share of open work items that are overdue, for example **19%**, **overdue** and **11 of 58 open work items**. Beside it, a bar shows how many are overdue, and which one has been overdue longest.
+
+<img src="/screenshots/report-overdue.png" width="784" height="389" alt="Overdue: 19% overdue, 11 of 58 open work items, a bar, then a table of overdue work items with their due date, first planned date, days overdue, times moved, who changed it and how far it moved.">
+
+The table has one row per overdue work item:
+
+| Column | What it shows |
+|---|---|
+| **Due date** | The due date now. |
+| **First planned date** | The first due date the work item had. |
+| **Days overdue** | How long ago the due date passed. |
+| **Times moved** | How many times its due date changed. |
+| **Changed by** | Who changed its date last. **+1** means one more person changed it too. |
+| **Against first plan** | Today's due date against the first planned date: **On first date**, or how far it moved, for example **+42 days** (later) or **−5 days** (earlier). |
+
+Overdue follows only the **Assignee**, **Work type**, **Parent** and **Work items** filters. See [Which filters each report follows](/watch/what-the-numbers-mean/#which-filters-each-report-follows).
+
+**Next:** [Changes by reason](/watch/changes-by-reason/)

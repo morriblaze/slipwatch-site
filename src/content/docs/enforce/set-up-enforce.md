@@ -2,9 +2,10 @@
 # The screens this page shows. Readers never see this list. When a screen changes,
 # search the help for its name to find the pages to update. Screenshot files use
 # the same names, for example report-empty.png.
-screens: [settings-enforce-card, wizard-review, wizard-done, wizard-unlock]
+screens: [settings-enforce-card, wizard-review, wizard-done]
 title: "Set up Enforce"
 # Rewritten 7 Dec 2026 (step 9) from the Lock and Unlock boxes as they are today, with the message for the team.
+# 8 Dec 2026: Unlock has its own page; a lock made in Jira by hand (src/enforce/mode-rules.js, master 48fce64).
 ---
 
 Enforce locks due dates in a space. After the lock, a due date changes only through Slipwatch, and only with a reason.
@@ -79,17 +80,16 @@ To copy it again later: on the **Enforce** card, select **Details**, then **Copy
 
 ## Unlock due dates
 
-1. On the **Enforce** card, select **Unlock due dates**.
-2. Read what will change, then select **Unlock due dates**.
+To give people the permission back, a Jira admin selects **Unlock due dates** on the **Enforce** card. See [Unlock due dates](/enforce/unlock-due-dates/).
 
-   <img src="/screenshots/wizard-unlock.png" width="624" height="257" alt="Unlock due dates in FLT: people get the permission back and FLT goes back to Ask, with Cancel and Unlock due dates (outlined).">
+## If dates were locked outside Slipwatch
 
-People get the permission to change due dates back, exactly as before the lock. The **Due date** field works again everywhere, and the space goes back to **Ask**. The space stays on its own copy of the permission scheme.
+If someone takes the permission to change due dates away in Jira's own settings while the space is on **Watch** or **Ask**, Slipwatch notices within the hour. It moves the space to **Enforce** by itself, so **Change due date** works. The **Enforce** card then says, for example, **Locked in FLT's permission scheme, not with Slipwatch.**
 
-Only a Jira admin can unlock due dates.
+Slipwatch can't unlock a lock it didn't make. To unlock it, a Jira admin gives **Schedule issues** back in the space's permission scheme, to the people who should change due dates.
 
 ## If you stop paying for Slipwatch, or remove it
 
-Slipwatch unlocks the due dates it locked, by itself. If it can't, a Jira admin can give the permission back in the space's permission scheme.
+Slipwatch unlocks the due dates it locked, by itself. If it can't, a Jira admin can give the permission back in the space's permission scheme. See [Free trial and subscription](/get-started/free-trial-and-subscription/) and [Remove Slipwatch](/get-started/remove-slipwatch/).
 
 **Next:** [Change a due date when it's locked](/enforce/change-a-due-date-when-its-locked/)

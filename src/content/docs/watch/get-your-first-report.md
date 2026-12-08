@@ -21,19 +21,19 @@ title: "Get your first report"
 
    <img src="/screenshots/report-reading-history.png" width="784" height="93" alt="The top of the report with a blue message: Reading from Jira: 50 of about 72 work items.">
 
-   You can leave the page: reading carries on without you. When it's done, the message goes and the report fills in by itself.
+   You can leave the page: reading carries on without you. When it's done, the message goes and the report fills in by itself. What it reads, and what to do if it stops: [How Slipwatch reads a space's history](/watch/how-slipwatch-reads-history/).
 
 3. Scroll down the page. It holds seven reports, one under the other:
 
-   - **Trend**: where the end date of the work stands against the first plan.
-   - **Delivery**: whether finished work finished early, on the date or late.
-   - **All due-date changes**: every change, one per row.
-   - **Overdue**: open work items past their due date.
-   - **Changes by reason**: why dates moved.
-   - **Most moved**: the work items, epics or work types whose dates moved most.
-   - **People**: who moved dates, and whose work it was.
+   - [**Trend**](/watch/trend/): where the end date of the work stands against the first plan.
+   - [**Delivery**](/watch/delivery/): whether finished work finished early, on the date or late.
+   - [**All due-date changes**](/watch/all-due-date-changes/): every change, one per row.
+   - [**Overdue**](/watch/overdue/): open work items past their due date.
+   - [**Changes by reason**](/watch/changes-by-reason/): why dates moved.
+   - [**Most moved**](/watch/most-moved/): the work items, epics or work types whose dates moved most.
+   - [**People**](/watch/people/): who moved dates, and whose work it was.
 
-   Each report starts with one big number that sums it up, then its table. [What the numbers mean](/watch/what-the-numbers-mean/) explains each one.
+   Each report starts with one big number that sums it up, then its table. Each report's own page explains its numbers. What holds for all of them: [What the numbers mean](/watch/what-the-numbers-mean/).
 
 ## What each column shows in All due-date changes
 
@@ -55,4 +55,4 @@ Each row is one due-date change, newest first.
 
 More columns are a click away: select **+** at the end of the headings to add **Work type**, **Epic**, **Time**, **For someone else** or **Comment**. To arrange the page your way, see [Arrange the report page](/watch/arrange-the-report-page/).
 
-**Next:** [What the numbers mean](/watch/what-the-numbers-mean/)
+**Next:** [How Slipwatch reads a space's history](/watch/how-slipwatch-reads-history/)

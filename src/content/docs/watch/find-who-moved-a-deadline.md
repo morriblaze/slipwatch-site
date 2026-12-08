@@ -25,7 +25,7 @@ The panel opens on **No reason yet** when some changes still need a reason. A fi
    <img src="/screenshots/report-filter-menu.png" width="251" height="358" alt="The Filter button, outlined, open on its list of filters: Assignee, Changed by, Work type, Parent, Changed on, Work items, Days moved and Reason.">
 
 3. Add more filters the same way. For example, choose **Days moved**, then **Later**.
-4. Scroll to **All due-date changes**. **Changed by** shows who moved each date. To count who moved most, see **People**.
+4. Scroll to **All due-date changes**. **Changed by** shows who moved each date. To count who moved most, see the [People](/watch/people/) report.
 
 A tick applies at once: there is no Apply button. Each filter you set shows as a chip above the reports, for example **Changed on: Last 30 days**.
 

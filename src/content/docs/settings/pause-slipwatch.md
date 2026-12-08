@@ -26,7 +26,7 @@ Slipwatch runs in every space from the day it's installed. You can pause it in o
 
 While the space is paused, the report still shows everything recorded before, with a note at the top that Slipwatch is paused.
 
-**If due dates are locked:** unlock them before you pause. While Slipwatch is paused, nobody can change a locked due date, not even through Slipwatch. See [Unlock due dates](/enforce/set-up-enforce/#unlock-due-dates).
+**If due dates are locked:** unlock them before you pause. While Slipwatch is paused, nobody can change a locked due date, not even through Slipwatch. See [Unlock due dates](/enforce/unlock-due-dates/).
 
 ## Switch it back on
 

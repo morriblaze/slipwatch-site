@@ -54,6 +54,6 @@ The **Delivery** report uses this, and so does the question at the finish: a wor
 
 The first time someone opens the report in a space, Slipwatch reads the space's older due-date changes from Jira's history. This line says how that went, for example **Read from Jira: 72 work items.**
 
-Select **Read again** if old changes seem to be missing from the report. It's safe: nothing is counted twice. It doesn't work while Slipwatch is paused in the space.
+Select **Read again** if old changes seem to be missing from the report. It's safe: nothing is counted twice. It doesn't work while Slipwatch is paused in the space. See [How Slipwatch reads a space's history](/watch/how-slipwatch-reads-history/).
 
 **Next:** [Who can see the reports](/settings/who-can-see-the-reports/)

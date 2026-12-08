@@ -1,0 +1,25 @@
+---
+# The screens this page shows. Readers never see this list. When a screen changes,
+# search the help for its name to find the pages to update. Screenshot files use
+# the same names, for example report-empty.png.
+screens: [report-all-changes]
+title: "All due-date changes"
+# 8 Dec 2026: its own page, moved from "What the numbers mean" (checked against the app on 7 Dec; words unchanged).
+# The columns stay on "Get your first report" (WRITING.md, rule 9): this page links there.
+---
+
+All due-date changes lists every change to a due date in the space, one per row, newest first.
+
+**The big number** is the share of work items whose due date is now later than first planned, for example **49%**, **later than first planned** and **33 of 68 work items**.
+
+Beside it, a bar splits the work items: **Earlier**, **On their first date**, **Later** and **No due date**. Under them: how many moves went later, how many went earlier, and how far the typical move later went.
+
+<img src="/screenshots/report-all-changes.png" width="784" height="537" alt="The All due-date changes report: its headline, then a table with work item, summary, changed by, assignee, when, old date, new date, days moved and reason.">
+
+**The table** shows who changed each date, when, from which date to which, and the reason. Each column is explained in [Get your first report](/watch/get-your-first-report/#what-each-column-shows-in-all-due-date-changes). To add more columns, select **+** at the end of the headings.
+
+A change with no reason shows **Add** in its **Reason** column: select it to give the reason. See [Fill in missing reasons](/ask/fill-in-missing-reasons/#in-the-report).
+
+This report follows every filter you set. For example, **Days moved**, then **Later**, keeps only the moves that made a date later. See [Find who moved a deadline](/watch/find-who-moved-a-deadline/#what-each-filter-keeps).
+
+**Next:** [Overdue](/watch/overdue/)

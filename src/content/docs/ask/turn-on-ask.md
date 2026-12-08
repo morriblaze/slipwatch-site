@@ -37,6 +37,6 @@ It doesn't always open:
 
 A change with no reason waits. Anyone who can see the work item can add the reason later, in the Slipwatch panel on the work item. See [Fill in missing reasons](/ask/fill-in-missing-reasons/).
 
-**Good to know:** while **Enforce** is on, **Watch** and **Ask** can't be chosen. To leave Enforce, unlock due dates first. See [Set up Enforce](/enforce/set-up-enforce/#unlock-due-dates).
+**Good to know:** while **Enforce** is on, **Watch** and **Ask** can't be chosen. To leave Enforce, unlock due dates first. See [Unlock due dates](/enforce/unlock-due-dates/).
 
 **Next:** [Edit the reason list](/settings/edit-the-reason-list/)

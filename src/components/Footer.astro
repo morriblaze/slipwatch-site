@@ -1,9 +1,10 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
+// data-pagefind-ignore: the search box (8 Dec 2026) shows the page's own words only, not the copyright line.
 ---
 
 <Default />
-<p class="copyright">© 2026 Morriblaze Ltd · <a href="/privacy/">Privacy policy</a> · <a href="/help/support/">Support</a></p>
+<p class="copyright" data-pagefind-ignore>© 2026 Morriblaze Ltd · <a href="/privacy/">Privacy policy</a> · <a href="/help/support/">Support</a></p>
 
 <style>
 	.copyright {

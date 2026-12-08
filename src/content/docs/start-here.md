@@ -33,10 +33,11 @@ Every space has its own settings.
 
 ## What brings you here?
 
+- **"I haven't installed Slipwatch yet"**: [Install Slipwatch](/get-started/install-slipwatch/)
 - **"I want to see who moved our deadlines"**: [Find who moved a deadline](/watch/find-who-moved-a-deadline/)
 - **"I want people to say why they moved a date"**: [Turn on Ask](/ask/turn-on-ask/)
 - **"No date may change without a reason"**: [Set up Enforce](/enforce/set-up-enforce/)
 - **"Slipwatch asked me for a reason"**: [When Slipwatch asks you for a reason](/ask/when-slipwatch-asks-you-for-a-reason/)
 - **"I can't change a due date"**: [Change a due date when it's locked](/enforce/change-a-due-date-when-its-locked/)
 
-Have a question? See the [FAQ](/help/faq/). Still stuck? See [Support](/help/support/).
+Have a question? See the [FAQ](/help/faq/). A word you don't know? See [Words Slipwatch uses](/reference/words-slipwatch-uses/). Still stuck? See [Support](/help/support/).

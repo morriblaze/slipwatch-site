@@ -1,0 +1,31 @@
+---
+# The screens this page shows. Readers never see this list. When a screen changes,
+# search the help for its name to find the pages to update. Screenshot files use
+# the same names, for example report-empty.png.
+screens: []
+title: "Remove Slipwatch"
+# 8 Dec 2026 (the complete help). From the app (master 48fce64): src/enforce/removal.js (before removal Slipwatch
+# unlocks the spaces it locked, in 55 seconds at most, never a lock made in Jira by hand; nothing on screen if it
+# fails). Atlassian's part, read 8 Dec 2026: support.atlassian.com/organization-administration/docs/
+# installing-and-managing-app-access/ (Connected apps, View app details) and developer.atlassian.com/platform/forge/
+# storage-reference/hosted-storage-data-lifecycle/ (data kept for a time after removal, then deleted). No number of
+# days here: Atlassian's pages give different ones. The privacy policy's "28 days" waits for its own fix (step 10).
+---
+
+**Before you begin:** Atlassian lets an organization admin or a site admin remove (uninstall) apps.
+
+## Before you remove it
+
+1. **Unlock due dates** in every space that uses **Enforce**. See [Unlock due dates](/enforce/unlock-due-dates/). Slipwatch also tries to unlock them by itself as it's removed, but it has less than a minute then, and no way to tell you if something went wrong.
+2. **Download the reports** you want to keep. See [Download and share the report](/watch/share-the-report/).
+3. **Delete what Slipwatch recorded**, if you want it gone at once. In each space, pause Slipwatch, then select **Delete recorded data**. See [Pause Slipwatch in a space](/settings/pause-slipwatch/#delete-what-slipwatch-recorded). Only a Jira admin can.
+
+## Remove it
+
+Go to Atlassian Administration, select **Apps**, then **Connected apps**, and select **View app details** beside Slipwatch. Atlassian's own steps are in [Atlassian's help on managing an installed app](https://support.atlassian.com/organization-administration/docs/managing-an-installed-app/).
+
+## What stays, and what goes
+
+- Your work items, their due dates and Jira's own history stay as they are.
+- A space that was locked keeps its own copy of the permission scheme, for example **FLT - Slipwatch Enforce**.
+- What Slipwatch recorded stays inside Atlassian's cloud for a while after the removal, then Atlassian deletes it. How long is Atlassian's rule: see [Atlassian's page on app data](https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/).

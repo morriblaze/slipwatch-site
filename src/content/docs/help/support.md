@@ -52,7 +52,7 @@ A site admin can turn this off. In Atlassian Administration, go to **Apps**, the
 
 ## Billing and licences
 
-Atlassian bills for every app in its Marketplace. For invoices, plans and licences, use [Atlassian's own help](https://support.atlassian.com/).
+Atlassian bills for every app in its Marketplace. For invoices, plans and licences, use [Atlassian's own help](https://support.atlassian.com/). What Slipwatch does when a trial or a subscription ends: [Free trial and subscription](/get-started/free-trial-and-subscription/).
 
 ## Your data
 

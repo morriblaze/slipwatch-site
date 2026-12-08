@@ -19,7 +19,7 @@ When Slipwatch is installed, Atlassian lists the permissions it asks for. This i
 
 - **Due dates, only under Enforce.** When someone selects **Change due date** in the Slipwatch panel and gives a reason, Slipwatch writes the new date to the work item. It changes no other field.
 - **Permission schemes, when a Jira admin asks** ("Manage Jira global settings" and the permission to manage spaces). When a Jira admin selects **Lock due dates**, Slipwatch gives the space its own copy of its permission scheme if it shares one, and takes the permission to change due dates away from people. **Unlock due dates** gives it back. Both run as that admin. See [Set up Enforce](/enforce/set-up-enforce/).
-- **Permission schemes, by itself, in two cases.** If your subscription ends, or Slipwatch is removed, Slipwatch unlocks the due dates it locked, so people can change them again.
+- **Permission schemes, by itself, in two cases.** If your subscription ends, or Slipwatch is removed, Slipwatch unlocks the due dates it locked, so people can change them again. See [Free trial and subscription](/get-started/free-trial-and-subscription/) and [Remove Slipwatch](/get-started/remove-slipwatch/).
 
 Slipwatch never changes anything else in your Jira.
 
