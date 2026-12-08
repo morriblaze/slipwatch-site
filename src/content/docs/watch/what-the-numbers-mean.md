@@ -128,7 +128,7 @@ The table lists every change, one per row. Each column is explained in [Get your
 
 Overdue lists the open work items whose due date has passed.
 
-**The big number** is the share that is overdue, for example **60%**, **overdue** and **41 of 68 work items**. Under it: how many are overdue, and which one has been overdue longest.
+**The big number** is the share of open work items that are overdue, for example **60%**, **overdue** and **41 of 68 open work items**. Under it: how many are overdue, and which one has been overdue longest.
 
 | Column | What it shows |
 |---|---|
