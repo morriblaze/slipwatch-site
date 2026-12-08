@@ -13,7 +13,7 @@ You can add a missing reason in two places: on the work item, or in the report.
 
 1. Open the work item. On the right, open the **Slipwatch** panel. Under its name, it says **Why dates moved**.
 
-   The panel lists the work item's due-date changes. When some have no reason, it says so at the top, for example **4 changes here have no reason yet**, and shows only those under **No reason yet**. A first due date needs no reason, so it is never among them. Select **All** to see every change.
+   The panel lists the work item's due-date changes. When some have no reason, it says so at the top, for example **4 changes here have no reason yet**, and shows only those under **No reason yet**. A first due date never waits for a reason, so it is never among them. Select **All** to see every change.
 
    <img src="/screenshots/panel-no-reason.png" width="488" height="348" alt="The Slipwatch panel on a work item: 4 changes here have no reason yet, each row with an Add reason button.">
 
