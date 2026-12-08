@@ -5,9 +5,10 @@
 screens: [reason-box, reason-box-finish]
 title: "When Slipwatch asks you for a reason"
 # Rewritten 7 Dec 2026 (step 9): where the box opens, 1 of 3, the question at the finish, the notice after a bulk change.
+# 8 Dec 2026: no box at a first due date (R5.1).
 ---
 
-When you change a due date in a space that uses **Ask**, a box opens in the middle of the screen a moment later. It opens on the work item, in the space's list, or on its board.
+When you change a due date in a space that uses **Ask**, a box opens in the middle of the screen a moment later. It opens on the work item, in the space's list, or on its board. Giving a work item its first due date moves nothing, so no box opens then.
 
 1. Read the top of the box. It names the work item and says how the date moved, for example **FLT-18's due date moved 7 days later**. Under **Why did it change?** are the old and new dates, who changed the date, and when.
 

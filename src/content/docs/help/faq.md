@@ -61,6 +61,8 @@ Slipwatch can't show the name again, and it doesn't let you give the person a ni
 
 When a work item gets its first due date, nothing moved, so it adds no days. **All due-date changes** shows it as **First due date set**. To see only those, choose **Filter**, then **Days moved**, then **First due dates**.
 
+It needs no reason either. In **Ask**, nobody is asked about it, and it never waits for a reason in the panel or the report.
+
 ## Why can't I lock due dates?
 
 The **Enforce** card says why:

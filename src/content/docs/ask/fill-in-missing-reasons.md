@@ -13,7 +13,7 @@ You can add a missing reason in two places: on the work item, or in the report.
 
 1. Open the work item. On the right, open the **Slipwatch** panel. Under its name, it says **Why dates moved**.
 
-   The panel lists the work item's due-date changes. When some have no reason, it says so at the top, for example **4 changes here have no reason yet**, and shows only those under **No reason yet**. Select **All** to see every change.
+   The panel lists the work item's due-date changes. When some have no reason, it says so at the top, for example **4 changes here have no reason yet**, and shows only those under **No reason yet**. A first due date needs no reason, so it is never among them. Select **All** to see every change.
 
    <img src="/screenshots/panel-no-reason.png" width="488" height="348" alt="The Slipwatch panel on a work item: 4 changes here have no reason yet, each row with an Add reason button.">
 
@@ -24,18 +24,18 @@ If the work item finished late, the panel shows that too, with its own **Add rea
 
 To change a reason that was already given, select **Correct** beside it. The new reason is saved as a new version. The old one stays.
 
-When every change has a reason, the panel says **Every change here has a reason.**
+When every change has a reason, the panel says **Every change here has a reason.** When the only changes without one are first due dates, it says **No change here is waiting for a reason.**
 
 ## In the report
 
 1. Open the space's **Slipwatch** tab.
-2. To list only the changes with no reason, select **Filter**, then **Reason**, then tick **No reason given**.
+2. To list only the changes that still need a reason, select **Filter**, then **Reason**, then tick **No reason given**.
 3. In **All due-date changes**, select **Add** in a row's **Reason** column. The reason box opens. Save the reason, and **Add** turns into the reason.
 
    <img src="/screenshots/report-add-reason.png" width="784" height="262" alt="The All due-date changes table, filtered to No reason given: each row has an Add button in its Reason column. The first Add is outlined.">
 
 Late finishes with no reason are in **Delivery**: select **Add reason** in its **Reason** column.
 
-**Who sees Add:** with user-level data, you see it on every change with no reason. With team-level data, only on your own changes, and **No reason** on the rest. See [Who can see the reports](/settings/who-can-see-the-reports/).
+**Who sees Add:** with user-level data, you see it on every change that still needs a reason. With team-level data, only on your own changes, and **No reason** on the rest. See [Who can see the reports](/settings/who-can-see-the-reports/).
 
 **Next:** [Find who moved a deadline](/watch/find-who-moved-a-deadline/)

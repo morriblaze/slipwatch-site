@@ -15,7 +15,7 @@ title: "Find who moved a deadline"
 
    <img src="/screenshots/panel-all.png" width="488" height="464" alt="The Slipwatch panel on a work item with All selected, outlined: each change with its day, who made it, the old and new dates, the days moved and the reason.">
 
-The panel opens on **No reason yet** when some changes have no reason. **All** shows every change.
+The panel opens on **No reason yet** when some changes still need a reason. A first due date never needs one. **All** shows every change.
 
 ## For a whole space
 

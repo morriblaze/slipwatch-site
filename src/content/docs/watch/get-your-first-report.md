@@ -51,7 +51,7 @@ Each row is one due-date change, newest first.
 | **Old date** | The due date before the change. A dash means it had none. |
 | **New date** | The due date after the change. |
 | **Days moved** | How far the date moved: a plus is later, a minus is earlier. **First due date set** means the work item got its first due date. |
-| **Reason** | The reason type and the reason given. **Add** means nobody has given one yet: select it to add one. With team-level data, you see **Add** only on your own changes, and **No reason** on the rest. **Left out** marks a Correction, which no number counts. |
+| **Reason** | The reason type and the reason given. **Add** means nobody has given one yet: select it to add one. A first due date needs no reason: with none given, its cell is empty. With team-level data, you see **Add** only on your own changes, and **No reason** on the rest. **Left out** marks a Correction, which no number counts. |
 
 More columns are a click away: select **+** at the end of the headings to add **Work type**, **Epic**, **Time**, **For someone else** or **Comment**. To arrange the page your way, see [Arrange the report page](/watch/arrange-the-report-page/).
 

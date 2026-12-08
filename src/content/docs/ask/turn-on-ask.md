@@ -14,7 +14,7 @@ title: "Turn on Ask"
 
    <img src="/screenshots/settings-mode-cards.png" width="652" height="255" alt="The three cards under When a due date changes: Watch, Ask (chosen, outlined) and Enforce.">
 
-From now on, when people change a due date in this space, Slipwatch asks them why. See [When Slipwatch asks you for a reason](/ask/when-slipwatch-asks-you-for-a-reason/), and below for the times it can't ask.
+From now on, when people change a due date in this space, Slipwatch asks them why. See [When Slipwatch asks you for a reason](/ask/when-slipwatch-asks-you-for-a-reason/), and below for the times it doesn't ask.
 
 Every space has its own settings. Repeat this in each space that should ask.
 
@@ -30,6 +30,7 @@ The reason box opens when someone changes a due date on the work item, in the sp
 
 It doesn't always open:
 
+- When a work item gets its first due date, nothing moved, so there is nothing to ask.
 - A date dragged on the timeline may get no box.
 - When many due dates change at once, Slipwatch asks about one of them, then Jira shows a notice, for example **3 due dates changed at once**. Its **Open the report** button leads to the others.
 - Someone can select **Not now**.
