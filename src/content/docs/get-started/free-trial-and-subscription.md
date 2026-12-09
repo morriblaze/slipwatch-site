@@ -7,6 +7,10 @@ title: "Free trial and subscription"
 # 8 Dec 2026 (the complete help). From the app (master 48fce64): src/licence-words.js (every sentence in bold),
 # src/licence-rules.js (the trial line: its last 7 days, admins only), src/enforce/licence-check.js (locked due dates
 # unlocked within the hour; paying again reads the history again; locks not put back); test map rows 5.25 to 5.28.
+# 9 Dec 2026: the way to Connected apps is Apps, then Sites, then the site, then Connected apps in the site's menu,
+# as Atlassian Administration showed it in her test site that day, and as Atlassian's own help says
+# (support.atlassian.com/organization-administration/docs/managing-an-installed-app/, "View an app").
+# The bold message above "While it's paused" is the app's own words (src/licence-words.js) and stays as the app shows it.
 ---
 
 Atlassian bills for Slipwatch, as for every app in its Marketplace. Slipwatch starts with a free trial. For prices, plans, invoices and licences, see [Atlassian's own help](https://support.atlassian.com/).
@@ -32,7 +36,7 @@ While it's paused:
 
 ## Start again
 
-A site admin starts Slipwatch again in Atlassian Administration, under **Apps**, then **Connected apps**.
+A site admin starts Slipwatch again in Atlassian Administration: select **Apps**, then **Sites**, then your site, then **Connected apps**.
 
 Within the hour, Slipwatch reads the history of every space that isn't paused, so the dates that moved meanwhile appear. They come without reasons: nobody was asked. Everything recorded before is still there.
 

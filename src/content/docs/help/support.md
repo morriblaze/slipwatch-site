@@ -5,6 +5,10 @@
 screens: [help-menu]
 title: "Support"
 # New 7 Dec 2026 (step 9), from the Support Build Brief, Part C, and the portal as it is (vault: Claude Operations/Support.md).
+# 9 Dec 2026: the way to Connected apps is Apps, then Sites, then the site, then Connected apps in the site's menu,
+# as Atlassian Administration showed it in her test site that day, and as Atlassian's own help says
+# (support.atlassian.com/organization-administration/docs/managing-an-installed-app/, "View an app").
+# On that page, View app details, the Details tab: Logs access, Enabled, and its button Disable log access.
 ---
 
 The help pages and the [FAQ](/help/faq/) answer most questions. If yours isn't there, contact us.
@@ -48,7 +52,7 @@ A reply is not a fix. A bug with a way round it goes into the next fix. Smaller 
 
 When an app like Slipwatch is installed, Atlassian lets the app's maker see the app's logs from your site: Slipwatch's own notes on what it did, and where something failed. They help us find the cause of a bug.
 
-A site admin can turn this off. In Atlassian Administration, go to **Apps**, then **Connected apps**, open Slipwatch's details, and turn off its log access.
+A site admin can turn this off. In Atlassian Administration, select **Apps**, then **Sites**, then your site, then **Connected apps**. Beside Slipwatch, select **View app details**. Under **Logs access**, select **Disable log access**.
 
 ## Billing and licences
 

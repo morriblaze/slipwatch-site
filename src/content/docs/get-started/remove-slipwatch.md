@@ -10,6 +10,10 @@ title: "Remove Slipwatch"
 # installing-and-managing-app-access/ (Connected apps, View app details) and developer.atlassian.com/platform/forge/
 # storage-reference/hosted-storage-data-lifecycle/ (data kept for a time after removal, then deleted). No number of
 # days here: Atlassian's pages give different ones. The privacy policy's "28 days" waits for its own fix (step 10).
+# 9 Dec 2026: the way to Connected apps is Apps, then Sites, then the site, then Connected apps in the site's menu,
+# as Atlassian Administration showed it in her test site that day, and as Atlassian's own help says
+# (support.atlassian.com/organization-administration/docs/managing-an-installed-app/, "View an app").
+# View app details, then Uninstall (its button at the top right): seen that day.
 ---
 
 **Before you begin:** Atlassian lets an organization admin or a site admin remove (uninstall) apps.
@@ -22,7 +26,7 @@ title: "Remove Slipwatch"
 
 ## Remove it
 
-Go to Atlassian Administration, select **Apps**, then **Connected apps**, and select **View app details** beside Slipwatch. Atlassian's own steps are in [Atlassian's help on managing an installed app](https://support.atlassian.com/organization-administration/docs/managing-an-installed-app/).
+Go to Atlassian Administration, select **Apps**, then **Sites**, then your site, then **Connected apps**. Beside Slipwatch, select **View app details**, then **Uninstall**. Atlassian's own steps are in [Atlassian's help on managing an installed app](https://support.atlassian.com/organization-administration/docs/managing-an-installed-app/).
 
 ## What stays, and what goes
 

@@ -11,6 +11,10 @@ title: "Install Slipwatch"
 # (useAsGetStarted: the Get Started entry in Connected apps' menu, seen in her Jira on 12 Nov 2026).
 # On the day of the listing: delete the line "Slipwatch is not on the Atlassian Marketplace yet." here and on the
 # front page.
+# 9 Dec 2026: the way to Connected apps is Apps, then Sites, then the site, then Connected apps in the site's menu,
+# as Atlassian Administration showed it in her test site that day, and as Atlassian's own help says
+# (support.atlassian.com/organization-administration/docs/managing-an-installed-app/, "View an app").
+# The Get Started entry in the ⋯ menu beside Slipwatch: seen again that day.
 ---
 
 **Slipwatch is not on the Atlassian Marketplace yet.** These steps work from the day it is.
@@ -29,7 +33,7 @@ title: "Install Slipwatch"
 
 Slipwatch starts recording at once, in every space: who changes a due date, when, and by how many days. Nobody is asked anything yet: every space starts on **Watch**.
 
-Slipwatch's page **Get started with Slipwatch** shows the first steps. To open it, go to Atlassian Administration, select **Apps**, then **Connected apps**. Open the **⋯** menu beside Slipwatch, and select **Get Started**.
+Slipwatch's page **Get started with Slipwatch** shows the first steps. To open it, go to Atlassian Administration, select **Apps**, then **Sites**, then your site, then **Connected apps**. Open the **⋯** menu beside Slipwatch, and select **Get Started**.
 
 The same steps are in [Start here](/start-here/), with links to each part of the help.
 
