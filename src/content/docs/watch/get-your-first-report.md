@@ -2,9 +2,10 @@
 # The screens this page shows. Readers never see this list. When a screen changes,
 # search the help for its name to find the pages to update. Screenshot files use
 # the same names, for example report-empty.png.
-screens: [project-tab-slipwatch, project-tabs-add-app, report-reading-history, report-all-changes]
+screens: [project-tab-slipwatch, project-tabs-add-app, report-reading-history, report-how-to-read, report-all-changes]
 title: "Get your first report"
 # Rewritten 7 Dec 2026 (step 9) for the report as it is today: seven reports, the history read by itself.
+# 9 Dec 2026: each report's "How to read this report" (step 3); New date and Days moved say what a cleared date shows.
 ---
 
 **Before you begin:** at first, only space admins and Jira admins can open the report. To let others in, see [Who can see the reports](/settings/who-can-see-the-reports/).
@@ -35,6 +36,10 @@ title: "Get your first report"
 
    Each report starts with one big number that sums it up, then its table. Each report's own page explains its numbers. What holds for all of them: [What the numbers mean](/watch/what-the-numbers-mean/).
 
+   Next to each report's title, **How to read this report** opens a short guide inside the report: what it shows, its big number, each column, how it is counted, and an example. Its last line, **Learn more about this report**, opens the report's page in this help. To close the guide, select **×**, or **How to read this report** again.
+
+   <img src="/screenshots/report-how-to-read.png" width="784" height="206" alt="The Overdue report with How to read this report, outlined, next to its title, and the guide open under it: What it shows, then The big number.">
+
 ## What each column shows in All due-date changes
 
 Each row is one due-date change, newest first.
@@ -49,8 +54,8 @@ Each row is one due-date change, newest first.
 | **Assignee** | Who the work item was assigned to when the date changed. |
 | **When** | The day of the change, in your own time zone and date format. |
 | **Old date** | The due date before the change. A dash means it had none. |
-| **New date** | The due date after the change. |
-| **Days moved** | How far the date moved: a plus is later, a minus is earlier. **First due date set** means the work item got its first due date. |
+| **New date** | The due date after the change. A dash means it was cleared. |
+| **Days moved** | How far the date moved: a plus is later, a minus is earlier. **First due date set** means the work item got its first due date. **Due date cleared** means the date was removed. |
 | **Reason** | The reason type and the reason given. **Add** means nobody has given one yet: select it to add one. A first due date never waits for a reason: with none given, its cell is empty. With team-level data, you see **Add** only on your own changes, and **No reason** on the rest. **Left out** marks a Correction, which no number counts. |
 
 More columns are a click away: select **+** at the end of the headings to add **Work type**, **Epic**, **Time**, **For someone else** or **Comment**. To arrange the page your way, see [Arrange the report page](/watch/arrange-the-report-page/).

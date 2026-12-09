@@ -6,6 +6,7 @@ screens: [report-overdue]
 title: "Overdue"
 # 8 Dec 2026: its own page, moved from "What the numbers mean" (checked against the app on 7 Dec; the big number
 # follows R4.1's fix: the share of open work items). Picture and example: the kit's FLT on master 48fce64, 8 Dec.
+# 9 Dec 2026: Times moved counts moves, as the report's "How to read this report" says; the picture shows that link.
 ---
 
 Overdue lists the open work items whose due date has passed.
@@ -21,7 +22,7 @@ The table has one row per overdue work item:
 | **Due date** | The due date now. |
 | **First planned date** | The first due date the work item had. |
 | **Days overdue** | How long ago the due date passed. |
-| **Times moved** | How many times its due date changed. |
+| **Times moved** | How many times its due date moved. |
 | **Changed by** | Who changed its date last. **+1** means one more person changed it too. |
 | **Against first plan** | Today's due date against the first planned date: **On first date**, or how far it moved, for example **+42 days** (later) or **−5 days** (earlier). |
 
