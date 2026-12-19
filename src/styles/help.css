@@ -10,8 +10,10 @@
 /* Column names in tables stay on one line. */
 .sl-markdown-content td:first-child { white-space: nowrap; }
 
-/* A page without the "On this page" list keeps its text where every other help page has it (the kit would centre it):
-   the space the list would take becomes the text's right margin. */
+/* A page without the "On this page" list keeps its text and the search box where every other help page has them.
+   The kit would centre both. The search box: the header counts on the list's width as usual. The text: the space the
+   list would take becomes its right margin. */
+:root[data-has-sidebar]:not([data-has-toc]) { --__toc-width: initial; }
 @media (min-width: 72rem) {
 	[data-has-sidebar]:not([data-has-toc]) .content-panel {
 		--sl-content-margin-inline: auto 0;
