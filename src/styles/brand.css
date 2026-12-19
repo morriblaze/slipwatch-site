@@ -1,0 +1,37 @@
+/* Slipwatch's own colours (the brand guide, 19 Dec 2026), in place of the kit's blue and bluish greys.
+   Light pages: plum links and buttons on white. Dark pages: peach links and buttons on a very dark plum. */
+:root,
+::backdrop {
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: #efe8f3;
+	--sl-color-gray-2: #cfc5d6;
+	--sl-color-gray-3: #a396ad;
+	--sl-color-gray-4: #63566d;
+	--sl-color-gray-5: #43364d;
+	--sl-color-gray-6: #2b2133;
+	--sl-color-black: #17121b;
+	--sl-color-accent-low: #3b1f4a;
+	--sl-color-accent: #9766b8;
+	--sl-color-accent-high: #ffb199;
+}
+
+:root[data-theme='light'],
+[data-theme='light'] ::backdrop {
+	--sl-color-white: #24122e;
+	--sl-color-gray-1: #2e1d39;
+	--sl-color-gray-2: #43354d;
+	--sl-color-gray-3: #62566b;
+	--sl-color-gray-4: #8a7f93;
+	--sl-color-gray-5: #c9c1cf;
+	--sl-color-gray-6: #efeaf2;
+	--sl-color-gray-7: #f8f5fa;
+	--sl-color-black: #ffffff;
+	--sl-color-accent-high: #3b1f4a;
+	--sl-color-accent: #6b3f82;
+	--sl-color-accent-low: #f1eaf5;
+}
+
+/* The front page's top is as wide as the window, scroll bar included: cut what sticks out, so the page never slides sideways. */
+.main-frame:has(.brand-hero) {
+	overflow-x: clip;
+}

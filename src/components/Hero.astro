@@ -1,0 +1,83 @@
+---
+// The front page's top: the question on plum, above the line of the S and the sunset (Slipwatch's brand guide, 19 Dec 2026).
+// The question is drawn in the brand's letters (League Spartan), in one line or two; the real words are in the heading.
+// Other pages with a top of their own, such as "Page not found", keep the kit's.
+import Default from '@astrojs/starlight/components/Hero.astro';
+import wave from '../assets/wave.svg?raw';
+import oneLine from '../assets/question-one-line.svg?raw';
+import twoLines from '../assets/question-two-lines.svg?raw';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline } = data.hero ?? {};
+const isFrontPage = Astro.url.pathname === '/';
+---
+
+{
+	isFrontPage ? (
+		<div class="brand-hero">
+			<div class="wave" aria-hidden="true" set:html={wave.replace('<svg ', '<svg preserveAspectRatio="xMaxYMax slice" ')} />
+			<div class="words">
+				<h1 id="_top" data-page-title class="sr-only">{title}</h1>
+				<p>
+					<span class="sr-only">{tagline}</span>
+					<span class="one-line" aria-hidden="true" set:html={oneLine} />
+					<span class="two-lines" aria-hidden="true" set:html={twoLines} />
+				</p>
+			</div>
+		</div>
+	) : (
+		<Default />
+	)
+}
+
+<style>
+	.brand-hero {
+		position: relative;
+		/* Right under the top bar: the kit leaves a gap of one step above the first words. */
+		margin-top: calc(-1 * var(--sl-content-gap-y) - 0.5rem);
+		height: clamp(20rem, 37vw, 31rem);
+		padding-top: clamp(3rem, 7vw, 6rem);
+	}
+	/* The picture is as wide as the window; the question stays in the text column, above the text. */
+	.wave {
+		position: absolute;
+		inset-block: 0;
+		left: 50%;
+		width: 100vw;
+		transform: translateX(-50%);
+		background: #3b1f4a;
+	}
+	.wave :global(svg) {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+	.words {
+		position: relative;
+	}
+	p {
+		margin: 0;
+	}
+	.one-line :global(svg),
+	.two-lines :global(svg) {
+		display: block;
+		height: auto;
+	}
+	.one-line :global(svg) {
+		width: min(44rem, 74vw);
+	}
+	.two-lines :global(svg) {
+		width: min(17.5rem, 78vw);
+	}
+	.one-line {
+		display: none;
+	}
+	@media (min-width: 50rem) {
+		.one-line {
+			display: block;
+		}
+		.two-lines {
+			display: none;
+		}
+	}
+</style>

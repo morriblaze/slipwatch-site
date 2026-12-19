@@ -116,17 +116,35 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Slipwatch',
+			// Slipwatch's own logo, colours and browser-tab icon (the brand guide, 19 Dec 2026).
+			logo: {
+				light: './src/assets/slipwatch-logo-and-name.svg',
+				dark: './src/assets/slipwatch-logo-and-name-on-dark.svg',
+				replacesTitle: true,
+			},
+			favicon: '/favicon.svg',
 			sidebar,
 			// Click-to-enlarge for screenshots (public/zoom.js). A local file, nothing from other sites.
-			head: [{ tag: 'script', attrs: { src: '/zoom.js', defer: true } }],
+			head: [
+				{ tag: 'script', attrs: { src: '/zoom.js', defer: true } },
+				// The same icon for browsers that can't read favicon.svg, and for a phone's home screen.
+				{ tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '32x32' } },
+				{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+				// The picture a chat or a social site shows beside a link to this website.
+				{ tag: 'meta', attrs: { property: 'og:image', content: 'https://slipwatch.app/link-preview.png' } },
+				{ tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+				{ tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+				{ tag: 'meta', attrs: { property: 'og:image:alt', content: 'Slipwatch: Who moved my deadline?' } },
+			],
 			// The search box (8 Dec 2026, the complete help): the menu no longer shows every page at a glance, the
 			// moment the help brainstorm of 11 Oct 2026 named. Pagefind builds its index with the site, and the
 			// search runs from slipwatch.app's own files: nothing from other sites, no cookies.
 			pagefind: true,
 			// Heading sizes and table tweaks for the help pages.
-			customCss: ['./src/styles/help.css'],
+			customCss: ['./src/styles/brand.css', './src/styles/help.css'],
 			components: {
 				Footer: './src/components/Footer.astro',
+				Hero: './src/components/Hero.astro',
 			},
 		}),
 	],
