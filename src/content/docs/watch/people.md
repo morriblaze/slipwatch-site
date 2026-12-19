@@ -6,15 +6,17 @@ screens: [report-people]
 title: "People"
 # 8 Dec 2026: its own page, moved from "What the numbers mean" (checked against the app on 7 Dec). Picture and the big
 # number's example: the kit's FLT on master 48fce64, 8 Dec, made-up names.
+# 19 Dec 2026: the names beside the big number are gone from the app (the table under it names each person). The picture
+# still shows them: take it again with the new colours.
 ---
 
 **Before you begin:** People shows only with user-level data. With team-level data, it is hidden, because it puts a number next to a person's name. See [Who can see the reports](/settings/who-can-see-the-reports/).
 
 People shows who moved dates.
 
-**The big number** counts the moves, for example **61** and **moves, by who made them**. Beside it, each person's moves, most first.
+**The big number** counts the moves, for example **61** and **moves, by who made them**. The table under it shows each person's moves, most first.
 
-<img src="/screenshots/report-people.png" width="784" height="265" alt="People counted by who changed it: 61 moves, each person's moves beside it, then a table with each person's moves, moves for someone else, work items and days.">
+<img src="/screenshots/report-people.png" width="784" height="265" alt="People counted by who changed it: 61 moves, then a table with each person's moves, moves for someone else, work items and days.">
 
 Choose **Count by**:
 

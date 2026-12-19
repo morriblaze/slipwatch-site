@@ -25,7 +25,7 @@ When the trial ends without a subscription, or the subscription stops, every Sli
 
 **Slipwatch's subscription has ended**<br>
 **Slipwatch is paused on this site. Everything it recorded is kept.**<br>
-**A site admin can start it again in Atlassian Administration, under Apps, then Connected apps.**
+**A site admin can start it again in Atlassian Administration, under Apps, then Sites, then your site, then Connected apps.**
 
 While it's paused:
 
