@@ -140,6 +140,8 @@ export default defineConfig({
 			// moment the help brainstorm of 11 Oct 2026 named. Pagefind builds its index with the site, and the
 			// search runs from slipwatch.app's own files: nothing from other sites, no cookies.
 			pagefind: true,
+			// Hides the "On this page" list on pages without headings.
+			routeMiddleware: './src/routeData.ts',
 			// Heading sizes and table tweaks for the help pages.
 			customCss: ['./src/styles/brand.css', './src/styles/help.css'],
 			components: {
