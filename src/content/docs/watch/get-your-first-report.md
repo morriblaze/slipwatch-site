@@ -38,7 +38,7 @@ title: "Get your first report"
 
    Next to each report's title, **How to read this report** opens a short guide inside the report: what it shows, its big number, each column, how it is counted, and an example. Its last line, **Learn more about this report**, opens the report's page in this help. To close the guide, select **×**, or **How to read this report** again.
 
-   <img src="/screenshots/report-how-to-read.png" width="784" height="206" alt="The Overdue report with How to read this report, outlined, next to its title, and the guide open under it: What it shows, then The big number.">
+   <img src="/screenshots/report-how-to-read.png" width="784" height="195" alt="The Overdue report with How to read this report, outlined, next to its title, and the guide open under it: What it shows, then The big number.">
 
 ## What each column shows in All due-date changes
 

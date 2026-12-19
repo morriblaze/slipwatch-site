@@ -6,8 +6,7 @@ screens: [report-people]
 title: "People"
 # 8 Dec 2026: its own page, moved from "What the numbers mean" (checked against the app on 7 Dec). Picture and the big
 # number's example: the kit's FLT on master 48fce64, 8 Dec, made-up names.
-# 19 Dec 2026: the names beside the big number are gone from the app (the table under it names each person). The picture
-# still shows them: take it again with the new colours.
+# 19 Dec 2026: the names beside the big number are gone from the app (the table under it names each person).
 ---
 
 **Before you begin:** People shows only with user-level data. With team-level data, it is hidden, because it puts a number next to a person's name. See [Who can see the reports](/settings/who-can-see-the-reports/).

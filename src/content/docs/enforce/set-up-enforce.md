@@ -34,7 +34,7 @@ Nothing else changes. **Unlock due dates** puts the permission back exactly as i
 1. In the space, go to **Space settings** > **Apps** > **Slipwatch**.
 2. Under **When a due date changes**, on the **Enforce** card, select **Lock due dates**.
 
-   <img src="/screenshots/settings-enforce-card.png" width="226" height="241" alt="The Enforce card, showing OFF, with the Lock due dates button outlined.">
+   <img src="/screenshots/settings-enforce-card.png" width="226" height="241" alt="The Enforce card, with the Lock due dates button outlined.">
 
 3. Read what will change. Slipwatch reads the space's permission scheme first, then says exactly what it will do in this space.
 

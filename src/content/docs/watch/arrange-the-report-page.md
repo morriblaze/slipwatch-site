@@ -45,7 +45,7 @@ A view keeps everything on the page: the filters, which reports show and in what
 2. At the top, select **View**.
 3. Select **Save as new view…**, type a name and save it.
 
-<img src="/screenshots/report-views-menu.png" width="343" height="242" alt="The View menu: Default (Every report, no filters), a saved view called Last 30 days, and Save as new view, outlined.">
+<img src="/screenshots/report-views-menu.png" width="343" height="214" alt="The View menu: Default (Every report, no filters), a saved view called Last 30 days, and Save as new view, outlined.">
 
 To open a view, select **View**, then its name. **Default** is always there: **Every report, no filters**.
 

@@ -19,7 +19,7 @@ Anyone who can edit the work item can do this.
 3. Under **New due date**, choose the date. The line under it shows the current due date, or **No due date yet**.
 4. Under **Reason**, choose why the date is moving. Add a few words under **Comment** if they help. A comment is optional, unless your space requires one or you chose **Other**.
 
-   <img src="/screenshots/reason-box-date.png" width="600" height="506" alt="The box Change FLT-18's due date: New due date, Reason, Comment, and the Cancel and Change due date buttons.">
+   <img src="/screenshots/reason-box-date.png" width="600" height="490" alt="The box Change FLT-18's due date: New due date, Reason, Comment, and the Cancel and Change due date buttons.">
 
 5. Select **Change due date**. The panel says **Due date changed. Your reason is saved.**
 

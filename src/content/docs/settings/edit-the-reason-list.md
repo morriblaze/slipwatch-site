@@ -44,6 +44,6 @@ Renaming or hiding never changes a reason already given: it keeps the words it w
 
 Under **Comment**, tick **Require a comment with every reason** if every reason must come with a few written words, for example in a regulated team. At first it's off: a reason from the list is enough. **Other** always needs a comment.
 
-<img src="/screenshots/settings-comment.png" width="450" height="69" alt="Under Comment: the tick box Require a comment with every reason, not ticked, and the note that Other always needs one.">
+<img src="/screenshots/settings-comment.png" width="450" height="48" alt="Under Comment: the tick box Require a comment with every reason, not ticked, and the note that Other always needs one.">
 
 **Next:** [Set up Enforce](/enforce/set-up-enforce/)

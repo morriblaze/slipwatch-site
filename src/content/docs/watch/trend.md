@@ -34,7 +34,7 @@ The state says where the end date is heading:
 | **Growing** | **the end date moves mostly because new work keeps coming in** |
 | **End date passed** | The end date is in the past, and work with a due date is still open. |
 
-Two bars beside it compare the **Last 4 weeks** with the **4 weeks before**.
+Two bars under it compare the **Last 4 weeks** with the **4 weeks before**.
 
 ## Likely finish
 

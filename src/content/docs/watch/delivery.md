@@ -9,7 +9,7 @@ title: "Delivery"
 
 Delivery shows whether finished work finished early, on the date or late. It measures each work item against its first planned date: the first due date it had.
 
-<img src="/screenshots/report-delivery.png" width="784" height="275" alt="Delivery's top: the typical finish, the verdict with three bars, and Needs attention.">
+<img src="/screenshots/report-delivery.png" width="784" height="268" alt="Delivery's top: the typical finish, the verdict with three bars, and Needs attention.">
 
 ## The big number and the verdict
 
