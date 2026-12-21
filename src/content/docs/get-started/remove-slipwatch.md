@@ -9,7 +9,7 @@ title: "Remove Slipwatch"
 # fails). Atlassian's part, read 8 Dec 2026: support.atlassian.com/organization-administration/docs/
 # installing-and-managing-app-access/ (Connected apps, View app details) and developer.atlassian.com/platform/forge/
 # storage-reference/hosted-storage-data-lifecycle/ (data kept for a time after removal, then deleted). No number of
-# days here: Atlassian's pages give different ones. The privacy policy's "28 days" waits for its own fix (step 10).
+# days here: Atlassian's pages give different ones, so the privacy policy gives none either (since 21 Dec 2026).
 # 9 Dec 2026: the way to Connected apps is Apps, then Sites, then the site, then Connected apps in the site's menu,
 # as Atlassian Administration showed it in her test site that day, and as Atlassian's own help says
 # (support.atlassian.com/organization-administration/docs/managing-an-installed-app/, "View an app").
