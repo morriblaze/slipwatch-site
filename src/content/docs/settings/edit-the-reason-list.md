@@ -33,7 +33,7 @@ Renaming or hiding never changes a reason already given: it keeps the words it w
 |---|---|---|
 | **Scope** | The work itself changed. | Scope added, Scope changed, Scope reduced |
 | **Planning** | The plan changed, not the work. | Revised estimate, Priority change, Late start, Replanning |
-| **Capacity** | People were not available. | Leave or sickness, Reassigned to other work, Understaffed |
+| **Capacity** | People were not available. | Leave or absence, Reassigned to other work, Understaffed |
 | **Delivery** | Problems while doing the work. | Technical issue, Rework |
 | **Dependency** | Waiting on someone else in the company. | Waiting on another team, Blocked by another work item, Pending decision or approval, Waiting for information |
 | **External** | Outside the company. | Customer rescheduled, Customer delay, Vendor or partner delay, Legal or regulatory requirement |
