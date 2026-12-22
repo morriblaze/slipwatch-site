@@ -1989,22 +1989,25 @@ h1 .moved {
 	--later: #ffffff;
 }
 
-/* Watch, Ask, Enforce: three levels, each stricter than the one before, in reading order. */
+/* Watch, Ask, Enforce: three levels, each stricter than the one before, in reading order. Their three white boxes are
+   one size, whatever stands in them (Joanna, 22 Dec 2026). */
 .ways .wrap {
 	position: relative;
 	isolation: isolate;
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 }
 .ways .head {
 	padding-block: clamp(3.5rem, 6.5vw, 6rem) 2.5rem;
 }
 .ways .head .lead {
 	margin-top: 1.25rem;
+	text-wrap: balance;
 }
 .way {
 	position: relative;
-	display: flex;
-	flex-direction: column;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	padding-block: 2.5rem 2.75rem;
 	background: var(--step);
 }
@@ -2040,7 +2043,7 @@ h1 .moved {
 	--step: var(--plum);
 }
 .slip {
-	margin-top: auto;
+	display: grid;
 	padding: 1rem 1.125rem;
 	border-radius: 0.625rem;
 	background: #ffffff;
@@ -2048,12 +2051,25 @@ h1 .moved {
 	font-size: 1rem;
 	line-height: 1.4;
 }
+/* The outline stands inside the box: outside, it would make this box bigger than the other two. */
 .watch .slip {
-	box-shadow: 0 0 0 1px #ddd3e3;
+	box-shadow: inset 0 0 0 1px #ddd3e3;
+}
+/* Watch and Ask are two halves, each two lines high, so the line between the halves stands level in both. */
+.watch .slip > *,
+.ask .slip > * {
+	display: grid;
+	align-content: center;
+	min-height: calc(2.8em + 0.75rem);
+	padding-bottom: 0.75rem;
+}
+.watch .slip > * + *,
+.ask .slip > * + * {
+	padding-block: 0.75rem 0;
+	border-top: 1px solid #ddd3e3;
 }
 .slip .row {
-	display: flex;
-	justify-content: space-between;
+	grid-template-columns: minmax(0, 1fr) auto;
 	gap: 1rem;
 }
 .slip .by {
@@ -2063,20 +2079,19 @@ h1 .moved {
 .ways[data-way='-1'] .by {
 	color: #0e6e7a;
 }
-.slip .row + .asked {
-	margin-top: 0.75rem;
-	padding-top: 0.75rem;
-	border-top: 1px solid #ddd3e3;
-}
 .asked b {
-	display: block;
 	font-weight: 600;
 }
-dl.slip > div {
+/* Enforce: the first row stands at the box's top, the last one at its foot. */
+.enforce .slip {
+	grid-template-columns: max-content minmax(0, 1fr);
+	align-content: space-between;
+	gap: 0.6rem 1rem;
+}
+.enforce .slip > div {
 	display: grid;
-	grid-template-columns: 6.75rem minmax(0, 1fr);
-	gap: 0 0.75rem;
-	padding-block: 0.3rem;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
 }
 dl.slip dt {
 	color: #62566b;
@@ -2084,17 +2099,9 @@ dl.slip dt {
 dl.slip dd {
 	font-weight: 600;
 }
-.watch dl.slip > div {
-	grid-template-columns: minmax(0, 1fr);
-}
-.watch dl.slip div + div {
-	margin-top: 0.4rem;
-	padding-top: 0.7rem;
-	border-top: 1px solid #ddd3e3;
-}
 dl.slip svg {
 	display: inline-block;
-	margin-right: 0.125rem;
+	margin-right: 0.25rem;
 	vertical-align: -0.125rem;
 }
 .sum-up .large {
@@ -2115,11 +2122,11 @@ dl.slip svg {
 	}
 	/* What the lock needs stands right under its card, beside the closing words. */
 	.lock {
-		grid-area: 3 / 3;
+		grid-area: 4 / 3;
 		padding: 1.25rem 0 0;
 	}
 	.sum-up {
-		grid-area: 3 / 1 / auto / span 2;
+		grid-area: 4 / 1 / auto / span 2;
 		padding: 2.5rem 1.5rem 0 0;
 	}
 }
@@ -2136,19 +2143,42 @@ dl.slip svg {
 		padding-block: 2.5rem clamp(3.5rem, 6.5vw, 6rem);
 	}
 }
+/* One size for the three boxes. Side by side, or one under the other on a phone, the words and the box of each level stand
+   in two rows of the part's own grid. Side by side the three share the boxes' row; on a phone the three rows for the boxes
+   are each 1fr, so all are as high as the highest. */
+@media (max-width: 43.99rem), (min-width: 64rem) {
+	.way {
+		grid-row: span 2;
+		grid-template-rows: subgrid;
+	}
+}
+@media (max-width: 43.99rem) {
+	.ways .wrap {
+		grid-template-rows: auto repeat(3, auto 1fr);
+	}
+}
+/* On a tablet each box stands beside its words, so the boxes have no row to share: each has room for five lines, the most
+   that any of them needs at this width. */
 @media (min-width: 44rem) and (max-width: 63.99rem) {
 	.way {
-		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+		align-items: center;
 		gap: 0 3rem;
-	}
-	.way .slip {
-		grid-area: 1 / 2 / span 3 / 3;
-		align-self: center;
-		margin: 0;
 	}
 	.way .more {
 		margin-bottom: 0;
+	}
+	.slip {
+		min-height: 10.2rem;
+	}
+}
+/* On a small laptop the boxes' letters are a little smaller, so the lock stays on one line with its date. */
+@media (min-width: 64rem) and (max-width: 74.99rem) {
+	.slip {
+		font-size: 0.9375rem;
+	}
+	.enforce .slip {
+		column-gap: 0.625rem;
 	}
 }
 

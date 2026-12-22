@@ -578,41 +578,46 @@ const runPage = `(() => {
 						<p class="lead">You choose how far Slipwatch goes, for each space. Change it when you like.</p>
 					</div>
 					<div class="way watch">
-						<h3>Watch</h3>
-						<p class="lead">Nobody is asked.</p>
-						<p class="more">
-							Slipwatch records every move of a due date: who, when and how far. You see what is overdue, and how late your work is against the first
-							plan. Every space starts here.
-						</p>
+						<div class="words">
+							<h3>Watch</h3>
+							<p class="lead">Nobody is asked.</p>
+							<p class="more">
+								Slipwatch records every move of a due date: who, when and how far. You see what is overdue, and how late your work is against the first
+								plan. Every space starts here.
+							</p>
+						</div>
 						<dl class="slip">
 							<div><dt>Overdue now</dt><dd data-echo="overdue">{echo.overdue}</dd></div>
 							<div><dt>Later than first planned</dt><dd data-echo="slipped">{echo.slipped}</dd></div>
 						</dl>
 					</div>
 					<div class="way ask">
-						<h3>Ask</h3>
-						<p class="lead">One question, when a date moves.</p>
-						<p class="more">
-							Slipwatch also asks why. People pick a reason from your list, or answer later. Now your reports show what keeps delaying you.
-						</p>
+						<div class="words">
+							<h3>Ask</h3>
+							<p class="lead">One question, when a date moves.</p>
+							<p class="more">
+								Slipwatch also asks why. People pick a reason from your list, or answer later. Now your reports show what keeps delaying you.
+							</p>
+						</div>
 						<div class="slip">
 							<p class="row"><b data-echo="who">{echo.who}</b> <b class="by" data-echo="by">{echo.by}</b></p>
 							<p class="asked"><b>Why did it change?</b> <span data-echo="asked">{echo.asked}</span></p>
 						</div>
 					</div>
 					<div class="way enforce">
-						<h3>Enforce</h3>
-						<p class="lead">Some dates are promises. Lock them.</p>
-						<p class="more">
-							A client delivery. A go-live. An audit. Lock a space’s due dates, and a date there changes only through Slipwatch, and only with a reason.
-							No reason, no new date.
-						</p>
+						<div class="words">
+							<h3>Enforce</h3>
+							<p class="lead">Some dates are promises. Lock them.</p>
+							<p class="more">
+								A client delivery. A go-live. An audit. Lock a space’s due dates, and a date there changes only through Slipwatch, and only with a reason.
+								No reason, no new date.
+							</p>
+						</div>
 						<dl class="slip">
 							<div>
 								<dt>Due date</dt>
 								<dd>
-									<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h.5A1.5 1.5 0 0 1 14 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-5A1.5 1.5 0 0 1 3.5 7Zm2 0h4V5a2 2 0 0 0-4 0Z" fill="currentColor"></path></svg>
-									<span class="whole"><span data-echo="from">{echo.from}</span>,</span> locked
+									<span class="whole"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h.5A1.5 1.5 0 0 1 14 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-5A1.5 1.5 0 0 1 3.5 7Zm2 0h4V5a2 2 0 0 0-4 0Z" fill="currentColor"></path></svg><span data-echo="from">{echo.from}</span>,</span> locked
 								</dd>
 							</div>
 							<div><dt>New due date</dt><dd data-echo="to">{echo.to}</dd></div>

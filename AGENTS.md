@@ -109,6 +109,11 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
   page." open it as an email, and "Copy the note" copies the same words, without the subject. It is not shown on the page: only where the
   browser refuses to copy does a small box show it, selected. The copy button is shown by the page's script, so a page
   with scripts off has no button that does nothing.
+- **The three levels' white boxes** (`.slip`) are one size at every width, whatever stands in them (Joanna, 22 Dec 2026).
+  A level has two parts, its words (`.words`) and its box. On a wide window and on a phone the two stand in rows of the
+  part's own grid (`subgrid`): side by side the three boxes share one row; on a phone each box's row is `1fr`, so all are
+  as high as the highest. On a tablet a box stands beside its words, and each has room for five lines. So a long reason
+  picked by the visitor makes all three higher, never one. The lines in the Watch and the Ask box stand level.
 - **The free trial** is three steps with one small white card each (`.glimpse`). On a wide window (from 1024 px) they are
   three columns: the steps' rows are the list's own rows (`subgrid`), so the cards start level. The line above them
   (`.track`) is decoration and fills on scrolling. Cards 1 and 2 are real moves of the made-up team, picked in
