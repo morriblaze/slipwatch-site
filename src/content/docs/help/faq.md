@@ -11,7 +11,8 @@ title: "FAQ"
 # 9 Dec 2026: the way to Connected apps is Apps, then Sites, then the site, then Connected apps in the site's menu,
 # as Atlassian Administration showed it in her test site that day, and as Atlassian's own help says
 # (support.atlassian.com/organization-administration/docs/managing-an-installed-app/, "View an app").
-# 22 Dec 2026: one line on a Jira that is paid by the year, in the answer on the ended subscription.
+# 22 Dec 2026: one line on a Jira that is paid by the year, in the answer on the ended subscription; the question on an
+# email when a due date moves.
 ---
 
 - [Why don't I see a Slipwatch tab?](#why-dont-i-see-a-slipwatch-tab)
@@ -23,6 +24,7 @@ title: "FAQ"
 - [What does "Former user" mean?](#what-does-former-user-mean)
 - [Why does a first due date count as a change but add no days?](#why-does-a-first-due-date-count-as-a-change-but-add-no-days)
 - [Does Slipwatch watch other dates, like the start date?](#does-slipwatch-watch-other-dates-like-the-start-date)
+- [Can I get an email when a due date moves?](#can-i-get-an-email-when-a-due-date-moves)
 - [What happens to the changes of a deleted work item?](#what-happens-to-the-changes-of-a-deleted-work-item)
 - [Why can't I lock due dates?](#why-cant-i-lock-due-dates)
 - [Why does Jira's history say Slipwatch changed the date?](#why-does-jiras-history-say-slipwatch-changed-the-date)
@@ -81,6 +83,10 @@ In **Ask**, nobody is asked about it, and it never waits for a reason in the pan
 ## Does Slipwatch watch other dates, like the start date?
 
 No. Slipwatch watches Jira's **Due date** field only. See [What works where](/reference/what-works-where/).
+
+## Can I get an email when a due date moves?
+
+Yes, from Jira. An admin sets it up and chooses who gets the email. See [Get an email when a due date moves](/watch/get-an-email-when-a-due-date-moves/).
 
 ## What happens to the changes of a deleted work item?
 

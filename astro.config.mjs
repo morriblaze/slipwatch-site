@@ -43,6 +43,7 @@ const menu = [
 				],
 			},
 			'watch/find-who-moved-a-deadline',
+			'watch/get-an-email-when-a-due-date-moves',
 			'watch/arrange-the-report-page',
 			'watch/share-the-report',
 		],
