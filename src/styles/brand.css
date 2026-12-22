@@ -30,8 +30,3 @@
 	--sl-color-accent: #6b3f82;
 	--sl-color-accent-low: #f1eaf5;
 }
-
-/* The front page's top is as wide as the window, scroll bar included: cut what sticks out, so the page never slides sideways. */
-.main-frame:has(.brand-hero) {
-	overflow-x: clip;
-}

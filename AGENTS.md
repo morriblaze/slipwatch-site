@@ -22,8 +22,101 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
   placed with an `<img>` tag at half that size (rules in `WRITING.md`). Not in `src/assets`, whose
   image step re-saves them as WebP (found 2026-10-12).
 - A page with `draft: true` shows in the preview but is left out of the public site and its
-  menu. Delete that line when the page is written. The front page's "Read the help" button
-  appears on the public site once "Start here" is written.
+  menu. Delete that line when the page is written.
+
+## How the front page works
+
+- The page is `src/pages/index.astro`, with its own look in `src/front/front.css`. The help pages keep Starlight's.
+- **The parts, in order**: the first screen (`.hero`), the problem (`.problem`), how it works with the calendar card
+  (`#how-it-works`), the seven reports (`#reports`), the first date (`.hide`), the three levels (`#levels`), the free
+  trial (`#trial`), the price (`#price`), questions and answers (`#questions`), the ending (`.close`). The bar's links
+  and the links inside the page use these names.
+- **`MARKETPLACE`**, at the top of `index.astro`, is Slipwatch's address on the Atlassian Marketplace. Every "Try it
+  free" and the link to the price above 100 users lead there. The page is written for an app that is on sale.
+- **Launch day**, in this order:
+  1. Open the address in `MARKETPLACE`: it must show Slipwatch's listing to somebody who is not signed in.
+  2. In the help, delete the first line of `src/content/docs/get-started/install-slipwatch.md` ("Slipwatch is not on
+     the Atlassian Marketplace yet. These steps work from the day it is."). The front page's link "How to install it"
+     leads there.
+  3. Read the price on the listing and compare every price line on the page with it: "FREE up to 10 users" on the first
+     screen, the part `#price` (its headline, "Always free up to 10 users.", the slider's sums in the page's last script,
+     the line about more than 100 users), "Day 30" in the trial, the answer "What happens after the 30 days?" and the
+     email to the Jira admin (`note`).
+- **The privacy page** (`src/content/docs/privacy.md`) names everything the site remembers in the visitor's browser:
+  the light or dark look, the menu, and what the visitor tried on the front page (see "Coming back" below). Before the
+  front page keeps anything more, add it there and put that day's date in the page's "Last updated" line.
+- **Words.** The page calls a work item a "task". Inside the seven reports the words are the app's own ("work items").
+  "Slipwatch™" carries the mark only in the first sentence under the headline.
+- **The first screen** fits a laptop window of 1366 by 650 and a phone of 390 by 844, all three cards included: the
+  headline's size follows the window's height (`vh`) as well as its width. On a phone, cards 1 and 2 are their title line
+  only. The cards' movement is CSS only, once, under five seconds. It runs only where the first script has set
+  `data-story="play"` on the page: not for a visitor who comes back. With scripts off or less movement asked for, the
+  cards show their last state. Every word can be read from the first moment.
+- **Two scripts, each run twice.** `src/front/demo.js` is the card with the calendar. `src/front/live.js` draws the
+  seven reports and counts their numbers. `index.astro` runs both when the site is built, so the page is complete with
+  scripts off, and puts the same code into the page, so the dates follow the visitor's month and never get old. In both
+  files a comment is a whole `//` line or a `/** ... */` block: `bare()` in `index.astro` drops those and nothing else.
+- **One made-up team, one example.** `demoStory()` in `demo.js` is the story of APP-12 "Fix login timeout": planned for a
+  Friday at least three weeks away, moved once, by Tom, 14 days later. `liveSpace()` in `live.js` builds the team's space
+  (40 work items, the table `LIVE_WORK`) around it, and APP-12 is the last date of its plan, so the report Trend follows
+  it. Every date and number about this team comes from the two files: `demoEcho()` for the task's dates and words,
+  `liveNumbers()` for the numbers beside the seven questions, `liveEcho()` for the sentence under the first report and the
+  two numbers in the Watch card, `liveBars()` for the trial's third card. Type none by hand. Two places hold the story's fixed words: the first screen's cards and
+  `share.mjs` ("Tom", "14 days later", "Waiting on another team"). The build stops if the card's first day and the report
+  Trend's "since" are different days.
+- **The visitor's move goes through the whole page.** A new due date in the card calls `show(s)` in `index.astro`, which
+  draws again: the seven reports, the lines "Before your move" beside the seven questions (`data-was`), the button under
+  Trend (`data-dare`; the buttons `data-demo="back"` and `data-demo="again"` are handled in `demoRun`), every word marked
+  `data-echo`, the two bars (`data-rail`) and the trial's third card (`data-bars`). The first screen's two dates are marked `data-echo` too, but stay the
+  story's own. After a saved reason, the card's line ends in the link "See it", which opens the report Changes by reason
+  (`data-go`, handled in the page's last script).
+- **Coming back.** A visitor who opens a help page and comes back, or reloads, finds their moves and the reports they
+  had open. `demoKeep()` and the page's last script write them into this tab's history entry (`history.state.slipwatch`:
+  the day, the moves, the open reports): no cookie, no storage, nothing sent. `demoKept()` takes them back only on the
+  same day. "Start again" empties the moves.
+  Four rules keep this as small as the privacy page says. Only `history.replaceState`, never `pushState`: no new
+  history entry, so Back still leaves the page in one press. Nothing goes into the address, its hash or its query.
+  The state holds the day (a whole day, no time), each move's new date and reason, and the open reports' names:
+  nothing about the visitor. Nothing goes into `localStorage`, `sessionStorage`, cookies or IndexedDB (the first
+  script only reads Starlight's choice of the light or dark look, which the help pages write).
+- **The card keeps its height.** `.days` carries `data-rows` (a month has 4 to 6 weeks) and a month of six weeks gets
+  shorter rows. The line above the calendar has room for two lines: keep its sentences that short. The list under the
+  days shows the newest two lines.
+- **The box that asks why** opens inside the card, right under the line "Now Slipwatch asks you why.", over the days
+  (`place()` in `demo.js` sets `--top`), and the page moves only if a part of the box is outside the window.
+- **The email to the Jira admin** is one text, `noteSubject` and `note` in `index.astro`. The links "Send your admin this
+  page." open it as an email, and "Copy the note" copies the same words, without the subject. It is not shown on the page: only where the
+  browser refuses to copy does a small box show it, selected. The copy button is shown by the page's script, so a page
+  with scripts off has no button that does nothing.
+- **The free trial** is three steps with one small white card each (`.glimpse`). On a wide window (from 1024 px) they are
+  three columns: the steps' rows are the list's own rows (`subgrid`), so the cards start level. The line above them
+  (`.track`) is decoration and fills on scrolling. Cards 1 and 2 are real moves of the made-up team, picked in
+  `index.astro` by the task's number (`found`, `recorded`): never APP-12, so they stay when the visitor moves its date,
+  and the build stops if `LIVE_WORK` no longer holds such a move. Card 3 is drawn by `liveBars()` and follows the
+  visitor's move.
+- **One answer to "Why do our dates move?"** The number beside the first question, the sentence under its report and the
+  bars in the trial all start from `liveCostly()` in `live.js`, and their names from `LIVE_CAUSES`.
+- **The reports are written by hand**, from what the help says and its pictures show. `live.js` and `live.css` hold
+  none of the app's code, and none may be copied into them. Each carries the tag "Example data". The page must not say
+  that they are the app. A work item's key is a link in the app; here it leads nowhere, so it is not drawn as one.
+- **The reports' widths.** Each report fits its own box (`container: live`). Under 640 px it takes its phone form.
+  The list "All due-date changes" has the most columns: under 720 px it shows four of them. Under 330 px the cells
+  stand closer and a name may break, so no column is cut off.
+- **The reports' height.** On a wide window the part with the reports is as high as the open report: `fit()` in the
+  page's last script measures it. The reports are drawn again for the visitor's day when the page has been read, with
+  their controls, and the open one gets higher: `fit()` runs again at once (`DOMContentLoaded`), so nothing below it
+  moves a moment later.
+- **Class names.** Everything in `live.css` stands under `.live`. A rule in `front.css` on a bare, common class name
+  (`.number`, `.bar`, `.key`, `.head`, `.you`, `.later`, `.line`) reaches into the reports, so tie every rule to its
+  part of the page (`.tour summary .number`, `header.bar`, `.trial .buttons`).
+- `animation-timeline` needs a rule of its own in `front.css`, without `animation` in the same rule: in one rule, the
+  build folds the two together and browsers drop the line.
+- The big words' font file, `public/fonts/league-spartan-700.woff2`, holds only the signs in use. A new sign in a big
+  word, such as a letter with an accent, must be added to the file first.
+- `public/front/link-preview.png` is what people see when they share the front page's address: the headline and the three
+  cards. The help pages have their own, `public/link-preview.png`.
+- `src/content/docs/index.mdx` holds no page. It lists the screens the front page shows or describes, for the monthly
+  help check.
 
 ## Development
 

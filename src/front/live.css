@@ -1,0 +1,212 @@
+/* The live reports (src/front/live.js), with the look of the app's own page: its colours, sizes and words. Each one
+   fits the width of its own box, so the same HTML serves a phone and a wide window. */
+.live {
+	--ground: #fff;
+	--head: #f7f8f9;
+	--ink: #172b4d;
+	--soft: #596780;
+	--rule: #dcdfe4;
+	--strong: #8c96a8;
+	--link: #0c66e4;
+	--track: #e9ecef;
+	--tag: #f1f2f4;
+	--later: #f2545b;
+	--later-ink: #b32a36;
+	--later-soft: #fde9ea;
+	--earlier: #1b95a3;
+	--earlier-ink: #0e6e7a;
+	--on: #6b3f82;
+	--yours: #fff1ea;
+	--shade-1: #303d55;
+	--shade-2: #45536c;
+	--shade-3: #5b6983;
+	--shade-4: #72819c;
+	--shade-5: #8999b5;
+	--shade-6: #a2b2ce;
+	container: live / inline-size;
+	background: var(--ground);
+	color: var(--ink);
+	font: 400 14px/20px system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	text-align: left;
+}
+:root[data-theme='dark'] .live {
+	--ground: #1d2125;
+	--head: #22272b;
+	--ink: #c7d1db;
+	--soft: #9fadbc;
+	--rule: #3a434d;
+	--strong: #738496;
+	--link: #85b8ff;
+	--track: #2c333a;
+	--tag: #2c333a;
+	--later: #f5655f;
+	--later-ink: #ff9a93;
+	--later-soft: #4a2426;
+	--earlier: #2badba;
+	--earlier-ink: #74d2dc;
+	--on: #9766b8;
+	--yours: #3d2b28;
+	--shade-1: #c2d3e8;
+	--shade-2: #a9b9ce;
+	--shade-3: #90a0b4;
+	--shade-4: #78889b;
+	--shade-5: #617083;
+	--shade-6: #4b596c;
+	color-scheme: dark;
+}
+.live *,
+.live *::before,
+.live *::after { box-sizing: border-box; margin: 0; }
+.live p { max-width: none; }
+.live b { font-weight: 600; }
+.live i { font-style: normal; }
+.live :is(a, button, select):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* The head: the report's name, its help page, how it counts. */
+.live .head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 52px; padding: 10px 16px; border-bottom: 1px solid var(--rule); background: var(--head); }
+.live .head p { font-size: 19px; font-weight: 700; line-height: 26px; }
+.live .head a { margin-block: -6px; padding-block: 6px; color: var(--link); font-weight: 600; text-decoration: none; }
+.live .head a:hover { text-decoration: underline; }
+.live .pick { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; color: var(--soft); }
+.live select { height: 32px; padding: 0 6px; border: 1px solid var(--strong); border-radius: 4px; background: var(--ground); color: var(--ink); font: inherit; }
+
+/* The big number with its words, and the bar beside it. */
+.live .top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 12px 24px; align-items: center; padding: 16px 16px 12px; }
+.live .top > :only-child { grid-column: 1 / -1; }
+.live .big { display: flex; align-items: center; gap: 4px 14px; }
+.live .big > b { flex: none; font-size: 30px; font-weight: 700; line-height: 36px; letter-spacing: -0.01em; }
+.live .big > span { color: var(--soft); }
+.live .big > span > b:first-child { display: block; color: var(--ink); }
+/* A work item's key is a link in the app. Here it leads nowhere, so it does not look like one. */
+.live .key { font-weight: 400; white-space: nowrap; }
+.live .bar { display: flex; gap: 3px; height: 10px; }
+.live .bar i { flex: 1 1 0; border-radius: 1px; }
+.live .bar i:first-child { border-radius: 5px 1px 1px 5px; }
+.live .bar i:last-child { border-radius: 1px 5px 5px 1px; }
+.live .bar.whole { height: 12px; border-radius: 6px; background: var(--track); }
+.live .bar.whole i { flex: none; border-radius: 6px; }
+.live .legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; color: var(--soft); }
+.live .legend.ends { justify-content: space-between; }
+.live .square { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 3px; }
+.live .square.dot { border-radius: 50%; }
+.live .square.dash { width: 18px; height: 4px; margin-bottom: 3px; border-radius: 2px; background: var(--shade-2); }
+.live .square.line { width: 18px; height: 3px; margin-bottom: 3px; border-radius: 0; background: var(--link); }
+.live .later { background: var(--later); }
+.live .earlier { background: var(--earlier); }
+.live .on { background: var(--on); }
+.live .none { box-shadow: inset 0 0 0 2px var(--shade-1); }
+.live .shade-1 { background: var(--shade-1); }
+.live .shade-2 { background: var(--shade-2); }
+.live .shade-3 { background: var(--shade-3); }
+.live .shade-4 { background: var(--shade-4); }
+.live .shade-5 { background: var(--shade-5); }
+.live .shade-6 { background: var(--shade-6); }
+.live .counts { display: flex; flex-wrap: wrap; gap: 2px 28px; padding: 0 16px 14px; color: var(--soft); }
+.live .counts b { color: var(--ink); font-weight: 700; }
+.live .says { padding: 16px; font-size: 15px; font-weight: 600; }
+.live .says .key { font-weight: 600; }
+
+/* The state, the bars and the forecast of Trend and Delivery. */
+.live .blocks { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px 32px; padding: 0 16px 16px; }
+.live .chip { width: fit-content; margin-bottom: 8px; background: none; color: var(--soft); }
+.live .chip b { color: var(--ink); font-size: 15px; font-weight: 700; }
+.live .chip.later { padding: 4px 14px 5px 12px; border-radius: 16px; background: var(--later-soft); color: var(--later-ink); font-weight: 600; }
+.live .chip.later b { color: inherit; }
+.live .chip.later b::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: var(--later); }
+.live .meters p { display: grid; grid-template-columns: 104px minmax(0, 1fr) 72px; gap: 12px; align-items: center; min-height: 26px; color: var(--soft); }
+.live .meters i { display: block; height: 10px; border-radius: 5px; background: var(--track); }
+.live .meters i i { min-width: 0; background: var(--later); }
+.live .meters i i.earlier { background: var(--earlier); }
+.live .meters i i.on { background: var(--on); }
+.live .meters b { color: var(--ink); }
+.live .big.likely { flex-direction: column; align-items: flex-start; gap: 2px; padding-left: 24px; border-left: 1px solid var(--rule); }
+.live .big.likely > b { font-size: 21px; line-height: 28px; white-space: normal; }
+
+/* The charts: days against the first plan. Everything is placed in parts of a hundred. */
+.live .chart { padding: 12px 16px 26px 70px; border-top: 1px solid var(--rule); font-size: 12px; line-height: 16px; }
+.live .plot { position: relative; height: 188px; color: var(--soft); }
+.live .plot > * { position: absolute; }
+.live .plot .line { left: 0; right: 0; height: 0; border-top: 1px solid var(--rule); }
+.live .plot .line.zero { border-top: 1px dashed var(--strong); }
+.live .plot .line span { position: absolute; right: 100%; top: -8px; margin-right: 8px; white-space: nowrap; }
+.live .plot .line.zero span { color: var(--ink); font-weight: 600; }
+.live .plot .month { top: calc(100% + 6px); transform: translateX(-50%); }
+.live .plot .month.today { color: var(--ink); font-weight: 600; }
+.live .plot .now { top: 0; bottom: 0; width: 1px; background: var(--strong); }
+.live .plot .weeks { top: 0; bottom: 0; background: var(--tag); text-align: center; }
+.live .plot .on-date { left: 0; right: 0; background: color-mix(in srgb, var(--on) 14%, transparent); }
+.live .plot svg { inset: 0; width: 100%; height: 100%; overflow: visible; }
+.live .plot path { fill: none; stroke: var(--link); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.live .plot .join { stroke-width: 1.5; stroke-dasharray: 3 3; }
+.live .plot .dot { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border: 1.5px solid var(--ground); border-radius: 50%; }
+.live .plot .by { transform: translate(-100%, -100%); padding: 0 6px 2px 0; color: var(--ink); font-weight: 600; white-space: nowrap; }
+.live .plot .by.you { padding: 1px 7px 2px; border-radius: 4px; background: var(--yours); transform: translate(calc(-100% - 6px), calc(-100% - 5px)); }
+.live .plot .likely { width: 14px; min-height: 3px; margin-left: -7px; border: solid var(--shade-2); border-width: 3px 0; background: linear-gradient(var(--shade-2), var(--shade-2)) center / 3px 100% no-repeat; }
+.live .plot .when { padding-left: 14px; transform: translateY(-50%); white-space: nowrap; }
+.live .plot .when b { display: block; color: var(--ink); }
+.live .chart + .legend { margin: 0; padding: 0 16px 14px; }
+
+/* The tables. */
+.live table { width: 100%; border-collapse: collapse; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+.live :is(th, td) { padding: 9px 8px; border: 0; border-bottom: 1px solid var(--rule); background: none; font-weight: 400; text-align: left; vertical-align: baseline; overflow-wrap: break-word; }
+.live :is(th, td):first-child { padding-left: 16px; }
+.live :is(th, td):last-child { padding-right: 16px; }
+.live thead th { padding-block: 12px 7px; border-bottom-width: 2px; color: var(--soft); font-size: 13px; font-weight: 600; line-height: 18px; vertical-align: bottom; }
+.live :is(th, td).number { text-align: right; }
+.live thead button { margin-block: -4px; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
+.live thead button:hover { color: var(--ink); text-decoration: underline; }
+.live tbody .fixed { white-space: nowrap; }
+.live tbody .name > span,
+.live .more > span { font-weight: 600; }
+.live .type { display: inline-block; margin-right: 2px; padding: 0 5px; border-radius: 3px; background: var(--tag); color: var(--soft); font-size: 11px; font-weight: 700; line-height: 17px; text-transform: uppercase; }
+.live .more { display: inline-flex; width: 100%; margin-block: -9px; padding: 9px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.live .more::before { content: ''; flex: none; width: 7px; height: 7px; margin: 6px 11px 0 2px; border: solid var(--soft); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+.live .more[aria-expanded='true']::before { margin-top: 5px; transform: rotate(135deg); }
+.live .more:hover > span { text-decoration: underline; }
+.live .opens tr:not(.inside) > .name > span { margin-left: 20px; }
+.live .inside :is(th, td) { background: var(--head); }
+.live .inside .name { padding-left: 36px; }
+.live .inside .name > span { font-weight: 400; }
+.live .you :is(th, td) { background: var(--yours); }
+.live .people .name { width: 42%; }
+.live .people .name > span,
+.live .people .more > span { display: inline-block; flex: none; width: 116px; }
+.live .share { display: inline-block; flex: 1; width: calc(100% - 124px); height: 8px; margin-top: 6px; border-radius: 4px; background: var(--track); }
+.live .share i { display: block; height: 100%; border-radius: 4px; background: var(--shade-3); }
+.live .pages { display: flex; align-items: center; gap: 8px; padding: 10px 16px; color: var(--soft); }
+.live .pages span { margin-right: auto; }
+.live .pages button { height: 32px; padding: 0 12px; border: 1px solid var(--strong); border-radius: 4px; background: var(--ground); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.live .pages button:hover:enabled { background: var(--head); }
+.live .pages button:disabled { border-color: var(--rule); color: var(--soft); cursor: default; opacity: 0.7; }
+.live .yours { padding: 10px 16px; border-top: 1px solid var(--rule); background: var(--yours); color: var(--ink); font-weight: 600; }
+.live table + .yours,
+.live .pages + .yours { border-top: 0; }
+
+@container live (max-width: 639px) {
+	.live .wide { display: none; }
+	.live .top { grid-template-columns: minmax(0, 1fr); padding-bottom: 14px; }
+	.live .big > b { font-size: 27px; }
+	.live .counts { flex-direction: column; }
+	.live .blocks { grid-template-columns: minmax(0, 1fr); }
+	.live .big.likely { padding: 12px 0 0; border: solid var(--rule); border-width: 1px 0 0; }
+	.live .meters p { grid-template-columns: 96px minmax(0, 1fr) 64px; gap: 10px; }
+	.live .chart { padding: 12px 12px 26px 62px; }
+	.live .pick { margin-left: 0; }
+	.live .people .name { width: 56%; }
+	.live .share { display: none; }
+	.live .plot .when,
+	.live .changes .type { display: none; }
+	/* The last column that is still shown keeps the report's own edge. */
+	.live :is(th, td):nth-last-child(1 of :not(.wide)) { padding-right: 16px; }
+}
+/* The list has the most columns. Until it has room for all of them, it shows the four that matter most. */
+@container live (max-width: 719px) {
+	.live .changes .wide,
+	.live .changes .type { display: none; }
+}
+/* A narrow phone: the cells stand closer, the letters are a little smaller, and a name may break as a reason does. So
+   every column stays inside the report. */
+@container live (max-width: 329px) {
+	.live :is(th, td) { padding-inline: 5px; font-size: 13px; }
+	.live tbody .fixed { white-space: normal; }
+}

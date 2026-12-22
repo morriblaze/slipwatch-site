@@ -8,7 +8,7 @@ description: "What Slipwatch and slipwatch.app keep, where it's kept, and who ca
 # Change it together with dpa.md.
 ---
 
-Last updated: 21 December 2026
+Last updated: 22 December 2026
 
 This policy covers Slipwatch™, an app for Jira Cloud, and this website. Both are made by Morriblaze Ltd, a company registered in England and Wales (company number 16410763). Its registered office is 82A James Carter Road, Mildenhall, IP28 7DE, United Kingdom. Questions about privacy go to support@slipwatch.app.
 
@@ -98,7 +98,7 @@ When your organization subscribes through the Atlassian Marketplace, Atlassian h
 
 ## This website
 
-slipwatch.app sets no cookies and has no analytics or trackers. It remembers two things, only in your own browser: whether you chose the light or dark look and, until you close the tab, how you left the menu. To make it forget the look, choose **Auto**, or clear this site's data in your browser. GitHub hosts the site and keeps a log of visitors' IP addresses for security. GitHub's privacy statement covers that.
+slipwatch.app sets no cookies and has no analytics or trackers. It remembers three things, only in your own browser: whether you chose the light or dark look and, until you close the tab, how you left the menu and what you tried on the front page (the dates you moved, the reasons you picked and the reports you opened). To make it forget the look, choose **Auto**, or clear this site's data in your browser. GitHub hosts the site and keeps a log of visitors' IP addresses for security. GitHub's privacy statement covers that.
 
 ## If you contact us
 

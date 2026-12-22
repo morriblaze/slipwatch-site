@@ -1,0 +1,756 @@
+---
+// The front page of slipwatch.app. It has its own look (src/front/front.css), apart from the help pages, which are
+// Starlight's. Every claim is in the help too: when the app changes, change both. AGENTS.md, "How the front page
+// works", says how the parts fit together.
+//
+// The seven reports are live (src/front/live.js): a made-up team's work, counted on the page the way the app counts
+// it, with the visitor's own move in it. src/content/docs/index.mdx lists the screens the page shows, for the monthly
+// help check.
+import '../front/front.css';
+import '../front/live.css';
+import demoSource from '../front/demo.js?raw';
+import liveSource from '../front/live.js?raw';
+import logo from '../assets/slipwatch-logo-and-name-on-dark.svg';
+
+// Slipwatch's page in Atlassian's shop: every "Try it free" leads there.
+const MARKETPLACE = 'https://marketplace.atlassian.com/apps/2392903511';
+
+const title = 'Who moved the due date, and why? Slipwatch for Jira';
+const description =
+	'The moment someone moves a due date in your Jira, Slipwatch asks them why. You get the answer: who moved it, how far, and why.';
+
+// The email to the Jira admin: the links open it, and "Copy the note" copies the same words.
+const noteSubject = 'Can we try Slipwatch in our Jira?';
+const note = [
+	'Hi,',
+	'',
+	'Can we try Slipwatch in our Jira? When someone moves a due date, it asks them why. And it shows who moved each date and how far, what is overdue, and how late our work really is.',
+	'',
+	'Nothing changes for anyone when it\u2019s installed: it only records. We switch the question on for our own team when we\u2019re ready.',
+	'',
+	'It\u2019s free for 30 days. After that it\u2019s $1.50 per user a month, on our Atlassian bill, or free if our Jira has up to 10 users. Everything it keeps stays in our own Jira site, on Atlassian\u2019s cloud.',
+	'',
+	'Here it is: https://slipwatch.app/',
+];
+const askAdmin = `mailto:?subject=${encodeURIComponent(noteSubject)}&body=${encodeURIComponent(note.join('\r\n'))}`;
+
+// The card and the reports as they stand before their script starts: the script's own functions draw them. The
+// visitor gets the two files without their comments.
+const bare = (source) => source.replace(/^\s*\/\*\*[\s\S]*?\*\/\s*\n/gm, '').replace(/^\s*\/\/.*\n/gm, '');
+const pageScript = `${bare(demoSource)}\n${bare(liveSource)}`;
+const demo = new Function(
+	`${pageScript}\nreturn { demoStory, demoWho, demoSum, demoTurn, demoSlip, demoCalendar, demoLog, demoDate, demoRail, demoEcho, demoRows, liveNumbers, liveReport, liveSpace, liveTrend, liveEcho, liveBars };`,
+)();
+const story = demo.demoStory(new Date());
+const echo = { ...demo.demoEcho(story), ...demo.liveEcho(story) };
+const numbers = demo.liveNumbers(story);
+// The card's first line and the report Trend name the same day: the day the space's oldest move was made.
+if (demo.liveTrend(demo.liveSpace(story)).since !== story.setBy.at) throw new Error('The card and the report Trend start on different days: see setBy in demo.js.');
+
+const reports = [
+	{ id: 'reasons', question: 'Why do our dates move?', text: 'Your team’s reasons, added up: how many dates each cause moved, and how many days that cost. Now you know which cause to fix first.' },
+	{ id: 'overdue', question: 'What is late right now?', text: 'Your list for the next team meeting: all the open work that is past its date. For each task: days overdue, and how often its date has already moved.' },
+	{ id: 'changes', question: 'How much of our work has slipped?', text: 'One number: how much of your work is now later than first planned. Under it, every single move, with its reason. Filter it to the last 7 days, and you see what moved this week.' },
+	{ id: 'delivery', question: 'Do we finish on time?', text: 'How much of your work finished early, on time or late, and how late it usually is. Every finish is measured against the first date. It also tells you if your dates are set too tight or too loose.' },
+	{ id: 'trend', question: 'Where is our end date going?', text: 'For work with a finish line, like a project or an epic: how far its end date has moved from the first plan, whether it is still slipping, and when it will likely be done.' },
+	{ id: 'most-moved', question: 'Which work keeps slipping?', text: 'The tasks, epics and kinds of work whose dates slip most. Start there.' },
+	{ id: 'people', question: 'Who moves the dates?', text: 'Who moves dates most, and how many of those moves were on someone else’s work. Only the people you choose can open this report.' },
+];
+
+const answers = [
+	{
+		q: 'What does my team have to do?',
+		a: 'At first, nothing. Slipwatch records in the background, and you already see what is overdue, how late your work is, and who moved which date. Asking why is your choice: switch a space to Ask, and people pick a reason when they move a date. It takes seconds.',
+	},
+	{
+		q: 'What if someone skips the question?',
+		a: 'The move is still recorded. It waits in the report and on the task until the reason is added: by the person who moved the date, or by someone else on the team.',
+	},
+	{
+		q: 'Can we require a reason?',
+		a: 'Yes, in company-managed spaces on Jira’s Standard plan or higher. Lock a space’s due dates, and a date there changes only with a reason. While the lock is on, the order of tasks on that space’s board and backlog is locked too. Moving a task to another column still works. Lift the lock, and everyone has their permission back, exactly as before.',
+	},
+	{
+		q: 'Can the reports leave out people’s names?',
+		a: 'Yes. You choose who sees the reports, and whether each person sees names or the team’s totals only.',
+	},
+	{
+		q: 'Can a date typed by mistake be left out?',
+		a: 'Yes. Mark it <b>Correction</b>, and it is left out of every number.',
+	},
+	{
+		q: 'Which dates does Slipwatch follow?',
+		a: 'Jira’s <b>Due date</b> field, in every space of your Jira. That one field is its whole job.',
+	},
+	{
+		q: 'Which Jira does it work with?',
+		a: 'Jira Cloud, on every plan, the Free plan too. Only the lock needs more: Jira’s Standard plan or higher, and a company-managed space.',
+	},
+	{
+		q: 'What can Slipwatch see in our Jira?',
+		a: 'Your tasks and their history, people’s names (never email addresses), your Jira plan and each space’s permissions. Atlassian lists what Slipwatch asks for before you install it. <a href="/help/what-slipwatch-can-see-and-change/">The full list</a>',
+	},
+	{
+		q: 'What can Slipwatch change in our Jira?',
+		a: 'Two things, and only where you use the lock. It sets the new date when someone changes a locked due date. And it changes that one space’s permissions to lock or unlock: other spaces keep theirs. That is all it changes.',
+	},
+	{
+		q: 'Where is our data?',
+		a: 'In your own Jira site, on Atlassian’s cloud. Slipwatch has no servers of its own, and we don’t see what it keeps. We see only the app’s technical logs, which hold no people’s names and no reasons, and a site admin can switch that off. <a href="/privacy/">Privacy policy</a>',
+	},
+	{
+		q: 'What happens after the 30 days?',
+		a: 'With up to 10 users, Slipwatch stays free. With more, you pay for it on your Atlassian bill, next to Jira. If you cancel, Slipwatch pauses and keeps everything it recorded, ready for when you start again.',
+	},
+	{
+		q: 'Who makes Slipwatch, and who helps us?',
+		a: 'Morriblaze Ltd, a company registered in England and Wales. Support works Monday to Friday, UK time. You get a first reply within 1 working day if Slipwatch can’t be used or shows wrong numbers, and within 3 for everything else.',
+	},
+];
+
+const gains = [
+	'The answer, when a client or your boss asks why.',
+	'What is overdue right now, and how late your work really is.',
+	'The causes that cost you the most days, counted, so you can fix the biggest one first.',
+	'An on-time number you can trust, measured against the first date.',
+	'A lock for the dates that are promises.',
+	'Reports for every space in your Jira, with the dates that moved before you installed it.',
+	'One plan, on your Atlassian bill, next to Jira.',
+	'Cancel when you like. Slipwatch pauses and keeps everything it recorded, ready for when you start again.',
+];
+
+// The free trial's first two cards: real moves of the made-up team, by the task's number. Never the card's own task (12),
+// so they stay the same when the visitor moves its date. The third card, the bars, comes from liveBars.
+const { moves } = demo.liveSpace(story);
+const pick = (n, reason) => {
+	const move = moves.filter((m) => m.item.n === n && (!reason || m.reason === reason)).sort((a, b) => b.days - a.days)[0];
+	if (!move) throw new Error(`The free trial's cards: task ${n} has no such move in LIVE_WORK (live.js).`);
+	return { task: move.item.name, who: move.who, by: `+${move.days} days`, reason };
+};
+const found = [pick(26), pick(15), pick(31)];
+const recorded = [pick(17, 'Waiting on another team'), pick(9, 'Scope added')];
+
+const first = `(() => {
+	const root = document.documentElement;
+	let kept = null;
+	try { kept = localStorage.getItem('starlight-theme'); } catch {}
+	const dark = kept ? kept === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+	root.dataset.theme = dark ? 'dark' : 'light';
+	root.dataset.js = 'on';
+	let back = null;
+	try { back = history.state && history.state.slipwatch; } catch {}
+	if (!back) root.dataset.story = 'play';
+})()`;
+const runDemo = `(() => {
+${pageScript}
+	// The page is built once, and the visitor's month may be a later one: the first screen's two dates come at once.
+	const words = (s) => {
+		const echo = { ...demoEcho(s), ...liveEcho(s) };
+		for (const part of document.querySelectorAll('[data-echo]')) part.textContent = echo[part.dataset.echo];
+		return echo;
+	};
+	words(demoStory(new Date()));
+	// The parts further down show the visitor's move, too. The page is built once, and the visitor's month may be a later
+	// one, so they are drawn when the page has come.
+	// A visitor on a slow line can move the date before the rest of the page has come: it is shown when it has.
+	let reports = null;
+	let last = null;
+	let start = null;
+	const show = (s) => {
+		last = s;
+		if (document.readyState === 'loading') return;
+		reports = reports ? (reports(s), reports) : liveRun(document.querySelector('.tour'), s);
+		// Beside each question: what its number was before the visitor's own moves, where they changed it.
+		start ??= liveNumbers(demoStory(new Date()));
+		const now = liveNumbers(s);
+		const mine = demoYours(s);
+		for (const part of document.querySelectorAll('[data-was]')) {
+			const was = start[part.dataset.was];
+			const is = now[part.dataset.was];
+			const other = mine > 0 && (was.number !== is.number || was.label !== is.label);
+			part.textContent = other ? 'Before your move' + (mine > 1 ? 's' : '') + ': ' + was.number + (was.label === is.label ? '' : ' ' + was.label) : '';
+			part.hidden = !other;
+		}
+		// Under the report Trend: the fix can go back to its first date, and the story can start again.
+		const dare = document.querySelector('[data-dare]');
+		const held = dare.contains(document.activeElement);
+		const line =
+			demoSlip(s)
+				? 'Try it: <button type="button" data-demo="back">Move the fix back to ' + demoDate(s.first, { day: 'numeric', month: 'long' }) + '</button> and see what this report still expects.'
+				: '<button type="button" data-demo="again">Start again</button>';
+		// Written only when it changes, so that a screen reader says it once.
+		if (dare.innerHTML !== line) {
+			dare.innerHTML = line;
+			if (held) dare.querySelector('button').focus({ preventScroll: true });
+		}
+		dare.hidden = false;
+		const echo = words(s);
+		document.querySelector('[data-bars]').innerHTML = liveBars(s);
+		for (const rail of document.querySelectorAll('[data-rail]')) rail.innerHTML = demoRail(s, rail.dataset.rail === 'first');
+		document.querySelector('.judged').dataset.way = Math.sign(demoSlip(s));
+		document.querySelector('.ways').dataset.way = Math.sign(demoBy(s.moves[s.moves.length - 1]));
+		document.querySelector('.close .yours').hidden = !echo.yours;
+	};
+	demoRun(document.querySelector('.demo'), show);
+	document.addEventListener('DOMContentLoaded', () => show(last ?? demoStory(new Date())));
+})()`;
+const runPage = `(() => {
+	// The reports: on a wide window the questions stand on the left and one report is open beside them, and the part is as
+	// high as that report. On a phone they stand one under the other, and any number of them can be open.
+	const tour = document.querySelector('.tour');
+	const reports = [...tour.querySelectorAll('details')];
+	const wide = matchMedia('(min-width: 72rem)');
+	const fit = () => {
+		const open = wide.matches && reports.find((r) => r.open);
+		tour.style.setProperty('--open', open ? open.querySelector('.shot').offsetHeight + 'px' : '0px');
+	};
+	const sort = () => {
+		for (const r of reports) wide.matches ? r.setAttribute('name', 'report') : r.removeAttribute('name');
+		if (wide.matches && !reports.some((r) => r.open)) reports[0].open = true;
+		fit();
+	};
+	// A visitor who reads a help page and comes back finds the reports they had open. The page keeps their names in this
+	// tab's history entry: no cookie, no storage.
+	const name = (r) => r.querySelector('[data-report]').dataset.report;
+	const keep = () => {
+		try {
+			const open = reports.filter((r) => r.open).map(name);
+			const kept = history.state && history.state.slipwatch;
+			if (!kept && open.join() === name(reports[0])) return;
+			history.replaceState({ ...history.state, slipwatch: { ...kept, open } }, '');
+		} catch {}
+	};
+	try {
+		const kept = history.state && history.state.slipwatch;
+		if (kept && Array.isArray(kept.open) && kept.open.length) for (const r of reports) r.open = kept.open.includes(name(r));
+	} catch {}
+	sort();
+	wide.addEventListener('change', sort);
+	// When the page has been read, the reports are drawn again for the visitor's own day, with their controls, and the
+	// open one gets higher: measure it again at once, not a moment later.
+	document.addEventListener('DOMContentLoaded', fit);
+	// The open report stands at the top of the part. On a short window a visitor who clicks one of the lower questions
+	// would find it under the bar: the page then moves up just enough to show its top.
+	const bar = document.querySelector('header.bar');
+	let asked = null;
+	for (const r of reports) {
+		r.querySelector('summary').addEventListener('click', (e) => {
+			if (!wide.matches) return;
+			if (r.open) e.preventDefault();
+			for (const other of reports) if (other !== r) other.open = false;
+			asked = r;
+		});
+		r.addEventListener('toggle', () => {
+			fit();
+			keep();
+			if (asked !== r || !r.open) return;
+			asked = null;
+			const hidden = r.querySelector('.shot').getBoundingClientRect().top - bar.getBoundingClientRect().bottom - 16;
+			if (hidden < 0) scrollBy({ top: hidden, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+		});
+		new ResizeObserver(fit).observe(r.querySelector('.shot'));
+	}
+	addEventListener('hashchange', keep);
+	// From the card's link "See it": the report Changes by reason opens, with the visitor's reason counted in it.
+	document.addEventListener('click', (e) => {
+		const go = e.target.closest('[data-go]');
+		const report = go && reports.find((r) => name(r) === go.dataset.go);
+		if (!report) return;
+		e.preventDefault();
+		if (wide.matches) for (const other of reports) if (other !== report) other.open = false;
+		report.open = true;
+		fit();
+		(wide.matches ? tour : report).scrollIntoView({ block: 'start' });
+		report.querySelector('summary').focus({ preventScroll: true });
+	});
+
+	// The price: free up to 10 users. From 11, every user counts, the first 10 too.
+	const users = document.querySelector('#users');
+	const show = () => {
+		const n = Number(users.value);
+		const cost = n > 10 ? n * 1.5 : 0;
+		const dollars = '$' + (cost % 1 ? cost.toFixed(2) : cost);
+		document.querySelector('[data-users]').textContent = n + (n === 1 ? ' user' : ' users');
+		document.querySelector('[data-cost]').textContent = cost ? dollars : 'Free';
+		document.querySelector('[data-per]').textContent = cost ? 'a month' : 'always';
+		users.style.setProperty('--at', (n - 1) / 99);
+		users.setAttribute('aria-valuetext', n + (n === 1 ? ' user: ' : ' users: ') + (cost ? dollars + ' a month' : 'free'));
+	};
+	users.addEventListener('input', show);
+	// A browser that brings the visitor back puts the slider where they left it.
+	addEventListener('pageshow', show);
+	show();
+
+	// The email to the Jira admin, copied with one button. Where the browser refuses, its words are shown, selected.
+	const copy = document.querySelector('[data-copy]');
+	const note = document.querySelector('[data-note]');
+	const said = document.querySelector('[data-copied]');
+	const label = copy.textContent;
+	let back;
+	copy.hidden = false;
+	copy.addEventListener('click', async () => {
+		let done = false;
+		copy.style.minWidth = copy.style.minWidth || copy.offsetWidth + 'px';
+		try {
+			await navigator.clipboard.writeText(note.value);
+			done = true;
+		} catch {}
+		note.hidden = done;
+		if (!done) {
+			note.focus();
+			note.select();
+			try { done = document.execCommand('copy'); } catch {}
+			if (done) {
+				note.hidden = true;
+				copy.focus();
+			}
+		}
+		copy.textContent = done ? 'Copied' : label;
+		said.textContent = done ? 'The note is copied.' : 'The note is selected. Copy it with your keyboard.';
+		clearTimeout(back);
+		back = setTimeout(() => (copy.textContent = label), 2500);
+	});
+})()`;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href="https://slipwatch.app/" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<meta property="og:title" content={title} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://slipwatch.app/" />
+		<meta property="og:locale" content="en" />
+		<meta property="og:description" content={description} />
+		<meta property="og:site_name" content="Slipwatch" />
+		<meta property="og:image" content="https://slipwatch.app/front/link-preview.png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Who moved my deadline? And why? Three cards: 1. Tom moves a due date. 2. Slipwatch asks why. 3. You have the answer: Tom, 14 days later, waiting on another team." />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="preload" href="/fonts/league-spartan-700.woff2" as="font" type="font/woff2" crossorigin />
+		<script is:inline set:html={first} />
+		<noscript><style>.count input { display: none }</style></noscript>
+	</head>
+	<body>
+		<a class="skip" href="#main">Skip to the page</a>
+		<header class="bar">
+			<div class="wrap">
+				<a class="logo" href="/" aria-label="Slipwatch, front page"><img src={logo.src} width="175" height="36" alt="Slipwatch" /></a>
+				<nav aria-label="This page">
+					<a class="far" href="#how-it-works">How it works</a>
+					<a class="far" href="#reports">Reports</a>
+					<a class="far" href="#price">Price</a>
+					<a class="far" href="#questions">Questions</a>
+					<a href="/start-here/">Help</a>
+					<a class="button small" href={MARKETPLACE}>Try it free</a>
+				</nav>
+			</div>
+		</header>
+
+		<main id="main">
+			<section class="hero">
+				<div class="wrap">
+					<p class="kind">An app for Jira Cloud</p>
+					<h1>
+						<span class="line"><span>Who <span class="moved">moved</span></span> <span>my deadline?</span></span>{' '}
+						<span class="line why">And why?</span>
+					</h1>
+					<div class="opening">
+						<p class="lead">
+							The moment someone moves a due date in your Jira, Slipwatch™ asks them why. You get the answer: who moved it, how far, and why.
+						</p>
+						<p class="buttons">
+							<a class="button" href={MARKETPLACE}>Try it free for 30 days</a>
+							<a class="plain" href="#how-it-works">See how it works</a>
+						</p>
+						<p class="small"><a href="#price"><b>FREE</b> up to 10 users</a></p>
+					</div>
+					<ol class="picture">
+						<li class="card one">
+							<p class="name"><i aria-hidden="true">1</i> <span>Tom moves a due date.</span></p>
+							<div class="inside">
+								<p class="task">Fix login timeout</p>
+								<p class="label">Due date</p>
+								<p class="dates"><del data-echo="planned">{echo.planned}</del> <ins data-echo="moved">{echo.moved}</ins></p>
+							</div>
+						</li>
+						<li class="card two-of-three">
+							<p class="name"><i aria-hidden="true">2</i> <span>Slipwatch asks why.</span></p>
+							<div class="inside">
+								<p class="task">Why did it change?</p>
+								<ul>
+									<li>Scope changed</li>
+									<li class="picked">Waiting on another team</li>
+									<li>Customer rescheduled</li>
+								</ul>
+							</div>
+						</li>
+						<li class="card three">
+							<p class="name"><i aria-hidden="true">3</i> <span>You have the answer.</span></p>
+							<dl class="inside">
+								<div><dt>Who</dt><dd>Tom</dd></div>
+								<div><dt>How far</dt><dd>14 days later</dd></div>
+								<div class="reason"><dt>Why</dt><dd>Waiting on another team</dd></div>
+							</dl>
+						</li>
+						<li class="light" aria-hidden="true"></li>
+					</ol>
+				</div>
+			</section>
+
+			<section class="problem">
+				<div class="wrap two">
+					<h2>Three days here, a week there.</h2>
+					<p class="lead">
+						Deadlines are rarely missed in one go. They slide: three days on Monday, a week on Thursday. Each move looks harmless, so nobody adds them
+						up. Then the questions come:
+					</p>
+				</div>
+				<ul class="wrap quotes">
+					<li>
+						<p class="bubble">“Why is our fix two weeks late?”</p>
+						<p class="from">Your client</p>
+					</li>
+					<li>
+						<p class="bubble">“Why does everything take longer than you said?”</p>
+						<p class="from">Your boss</p>
+					</li>
+					<li class="mine">
+						<p class="bubble">“Who moved this date, and why?”</p>
+						<p class="from">You</p>
+					</li>
+				</ul>
+				<p class="wrap lead answers">
+					<b>Slipwatch answers all three.</b> And you see every move in the week it happens: one list shows what moved in the last 7 days, who moved it, how
+					far, and why.
+				</p>
+			</section>
+
+			<section class="how" id="how-it-works">
+				<div class="wrap">
+					<div class="words">
+						<h2>Slipwatch asks why, while people still remember.</h2>
+						<p>
+							Ask why a date moved a month ago, and nobody remembers. So Slipwatch asks at once. When someone on your team moves a due date, a small box
+							opens in Jira: “Why did it change?” They pick a reason from your list, add a few words if they like, and get on with their work. The box
+							opens right where they changed the date: on the task, in the list or on the board.
+						</p>
+						<p>It takes seconds, right inside Jira. The new date is already saved, so nothing waits. And the reason stays with the date for good.</p>
+						<p>
+							Your list comes ready with the usual reasons: scope changed, waiting on another team, customer rescheduled, leave or absence. Change it to
+							fit your team.
+						</p>
+						<p>When a task is finished late, Slipwatch asks why too.</p>
+					</div>
+
+					<section class="demo" data-way="1" aria-label="Try Slipwatch on an example task">
+						<div class="face" data-part="face">
+							<div class="record">
+								<p class="item"><b>APP-12</b> Fix login timeout</p>
+								<p class="asks">Who moved it?</p>
+								<p class="answer" data-part="who">{demo.demoWho(story)}</p>
+								<p class="sum" data-part="sum">{demo.demoSum(story)}</p>
+							</div>
+							<div class="calendar">
+								<p class="turn" data-part="turn" hidden>{demo.demoTurn(story)}</p>
+								<p class="top"><b data-part="month">{demo.demoDate(story.month, { month: 'long', year: 'numeric' })}</b> <button type="button" class="again" data-part="again" hidden>Start again</button></p>
+								<p class="week" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></p>
+								<div class="days" data-part="days" data-rows={demo.demoRows(story)} role="group" aria-label="Due date" set:html={demo.demoCalendar(story)} />
+								<p class="key" aria-hidden="true"><span class="ringed">First planned</span><span class="dotted">Due date now</span></p>
+							</div>
+							<ul class="log" aria-label="Who moved it" data-part="log" set:html={demo.demoLog(story)} />
+						</div>
+						<div class="box" data-part="box" role="dialog" aria-modal="true" aria-labelledby="demo-asks" hidden></div>
+						<p class="sr" role="status" data-part="said"></p>
+					</section>
+					<script is:inline set:html={runDemo} />
+
+					<div class="choice">
+						<h3>Asking is your choice.</h3>
+						<p>
+							Slipwatch calls it Ask, and you switch it on one space at a time, so each team starts when it’s ready. Rather not ask? Slipwatch still records
+							who moved each date and how far, and shows you what is overdue and how late your work really is. Need a reason every time? Lock the dates.{' '}
+							<a href="#levels">See all three levels</a>
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="scene" id="reports">
+				<div class="wrap two">
+					<h2>What keeps delaying you? Now you can prove it.</h2>
+					<div>
+						<p>
+							Your boss or a client asks why you’re late. Today, you open one task after another and read its history. Slipwatch has already done that work.
+							It adds a tab next to your board, with seven reports on your team’s due dates. They show what is late right now, how late your work really is,
+							who moved what, and why.
+						</p>
+					</div>
+				</div>
+				<div class="wrap">
+					<p class="pick-one">Pick a question:</p>
+					<div class="tour">
+						{
+							reports.map((r, i) => (
+								<details name="report" open={i === 0}>
+									<summary>
+										<span class="question">{r.question}</span>
+										<span class="number">
+											<b data-number={r.id}>{numbers[r.id].number}</b> <span data-label={r.id}>{numbers[r.id].label}</span>
+										</span>
+										<span class="was" data-was={r.id} hidden />
+									</summary>
+									<div class="shot">
+										<div class="sheet">
+											<div class="tabs">
+												<p aria-hidden="true">
+													<span class="far">Summary</span><span class="far">Timeline</span><span class="near">Board</span><span class="far">Calendar</span><span class="near">List</span><span class="on"><img src="/favicon.svg" width="16" height="16" alt="" />Slipwatch</span>
+												</p>
+												<p class="example">Example data</p>
+											</div>
+											<div class="live" data-report={r.id} set:html={demo.liveReport(r.id, story)} />
+										</div>
+										{r.id === 'reasons' && <p class="cause" data-echo="cause">{echo.cause}</p>}
+										<p>{r.text}</p>
+										{r.id === 'trend' && <p class="dare" data-dare aria-live="polite" hidden />}
+									</div>
+								</details>
+							))
+						}
+					</div>
+				</div>
+				<div class="wrap proof">
+					<p class="large">“Who” gives you a name. <span>“Why” gives you something to fix.</span></p>
+					<p>
+						A client asks about one fix? Open the task. Its Slipwatch panel lists every move of its date: who, when, how far, and why. Need it for a
+						meeting? Every report downloads as a file for Excel or Google Sheets.
+					</p>
+					<p>
+						Your own numbers are there on day one: Slipwatch reads Jira’s history and finds every date your team has already moved.
+					</p>
+					<p class="buttons"><a class="button" href={MARKETPLACE}>Try it free for 30 days</a></p>
+				</div>
+			</section>
+
+			<section class="hide">
+				<div class="wrap two">
+					<h2>Late is late, even when the date was <span class="moved">moved.</span></h2>
+					<p class="lead" data-echo="fix">{echo.fix}</p>
+				</div>
+				<div class="wrap judged" data-way="1">
+					<div class="judge">
+						<p class="against">Against its last due date</p>
+						<div class="rail" aria-hidden="true" data-rail="last" set:html={demo.demoRail(story, false)} />
+						<p class="verdict">On time</p>
+					</div>
+					<div class="judge real">
+						<p class="against">Against its first planned date</p>
+						<div class="rail" aria-hidden="true" data-rail="first" set:html={demo.demoRail(story, true)} />
+						<p class="verdict" data-echo="verdict">{echo.verdict}</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="ways" id="levels" data-way="1">
+				<div class="wrap">
+					<div class="head">
+						<h2>Just watch. Ask why. Or lock the date.</h2>
+						<p class="lead">You choose how far Slipwatch goes, for each space. Change it when you like.</p>
+					</div>
+					<div class="way watch">
+						<h3>Watch</h3>
+						<p class="lead">Nobody is asked.</p>
+						<p class="more">
+							Slipwatch records every move of a due date: who, when and how far. You see what is overdue, and how late your work is against the first
+							plan. Every space starts here.
+						</p>
+						<dl class="slip">
+							<div><dt>Overdue now</dt><dd data-echo="overdue">{echo.overdue}</dd></div>
+							<div><dt>Later than first planned</dt><dd data-echo="slipped">{echo.slipped}</dd></div>
+						</dl>
+					</div>
+					<div class="way ask">
+						<h3>Ask</h3>
+						<p class="lead">One question, when a date moves.</p>
+						<p class="more">
+							Slipwatch also asks why. People pick a reason from your list, or answer later. Now your reports show what keeps delaying you.
+						</p>
+						<div class="slip">
+							<p class="row"><b data-echo="who">{echo.who}</b> <b class="by" data-echo="by">{echo.by}</b></p>
+							<p class="asked"><b>Why did it change?</b> <span data-echo="asked">{echo.asked}</span></p>
+						</div>
+					</div>
+					<div class="way enforce">
+						<h3>Enforce</h3>
+						<p class="lead">Some dates are promises. Lock them.</p>
+						<p class="more">
+							A client delivery. A go-live. An audit. Lock a space’s due dates, and a date there changes only through Slipwatch, and only with a reason.
+							No reason, no new date.
+						</p>
+						<dl class="slip">
+							<div>
+								<dt>Due date</dt>
+								<dd>
+									<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h.5A1.5 1.5 0 0 1 14 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-5A1.5 1.5 0 0 1 3.5 7Zm2 0h4V5a2 2 0 0 0-4 0Z" fill="currentColor"></path></svg>
+									<span class="whole"><span data-echo="from">{echo.from}</span>,</span> locked
+								</dd>
+							</div>
+							<div><dt>New due date</dt><dd data-echo="to">{echo.to}</dd></div>
+							<div><dt>Reason</dt><dd data-echo="reason">{echo.reason}</dd></div>
+						</dl>
+					</div>
+					<p class="lock quiet">
+						A Jira admin sets the lock in a few clicks. Before anything is locked, Slipwatch shows what the lock will change for the team. The lock works
+						in company-managed spaces, on Jira’s Standard plan and higher.
+					</p>
+					<div class="sum-up">
+						<p class="lead">Every level is included in the one price.</p>
+						<p class="large">Strict where dates are promises, relaxed everywhere else.</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="trial" id="trial">
+				<div class="wrap">
+					<h2>Try it on your own Jira. <span>Free for 30 days.</span></h2>
+					<div class="month">
+						<div class="track" aria-hidden="true"><i class="fill" /><i class="stop" /><i class="stop" /><i class="stop" /></div>
+						<ol class="days-of-trial">
+							<li>
+								<h3>Day 1</h3>
+								<p class="what">
+									Install Slipwatch and open its tab. That’s all the setup there is. Your first report fills in by itself with the dates your team already
+									moved: which ones, who moved them, and how far. You see what is overdue, and how late your work really is. Your team works as usual:
+									nobody is asked anything.
+								</p>
+								<p class="example">Example data</p>
+								<div class="glimpse">
+									<h4>Your first report</h4>
+									<ul class="moved-dates">
+										{found.map(({ task, who, by }) => <li><span class="task">{task}</span> <span class="person">{who}</span> <b class="far-off">{by}</b></li>)}
+									</ul>
+									<p class="caption">Read from Jira’s history</p>
+								</div>
+							</li>
+							<li>
+								<h3>Week 1</h3>
+								<p class="what">
+									Want the reasons too? Switch one space to Ask. From now on, the people who move its dates are asked why, and the reasons start to come
+									in.
+								</p>
+								<div class="glimpse">
+									<h4>The reasons come in</h4>
+									<ul class="moved-dates">
+										{recorded.map(({ task, who, by, reason }) => <li><span class="task">{task}</span> <span class="person">{who}</span> <b class="far-off">{by}</b> <span class="chip">{reason}</span></li>)}
+									</ul>
+									<p class="caption">Recorded as it happens</p>
+								</div>
+							</li>
+							<li>
+								<h3>Day 30</h3>
+								<p class="what">
+									You have three weeks of answers: which dates move, who moves them, how far, and why. And which cause costs you the most days. Keep
+									Slipwatch, and it goes on your Atlassian bill, next to Jira. With up to 10 users, it stays free. Or cancel before the trial ends, and pay
+									nothing.
+								</p>
+								<div class="glimpse">
+									<h4>What costs you the most days</h4>
+									<ul class="bars" data-bars set:html={demo.liveBars(story)} />
+									<p class="caption">Added up for you</p>
+								</div>
+							</li>
+						</ol>
+					</div>
+					<p class="buttons"><a class="button" href={MARKETPLACE}>Try it free for 30 days</a></p>
+					<p class="small">Not the admin of your Jira? <a href={askAdmin}>Send your admin this page.</a></p>
+				</div>
+			</section>
+
+			<section class="price" id="price">
+				<div class="wrap two">
+					<div>
+						<h2>30 days free. Then $1.50 per user a month.</h2>
+						<p class="lead">Always free up to 10 users.</p>
+					</div>
+					<div class="count">
+						<label for="users">How many users does your Jira have?</label>
+						<input id="users" type="range" min="1" max="100" value="25" style="--at:.2424" />
+						<p class="cost"><span data-users>25 users</span> <b data-cost>$37.50</b> <span data-per>a month</span></p>
+						<p class="worth">What does one late delivery cost you?</p>
+						<p class="quiet beyond">
+							More than 100 users? Every user above 100 costs less. Your exact price is on <a href={MARKETPLACE}>the Atlassian Marketplace</a>.
+						</p>
+						<p class="buttons"><a class="button" href={MARKETPLACE}>Try it free for 30 days</a></p>
+					</div>
+					<div class="gains">
+						<h3>What you get:</h3>
+						<ul>{gains.map((gain) => <li>{gain}</li>)}</ul>
+					</div>
+				</div>
+			</section>
+
+			<section class="admin" id="questions">
+				<h2 class="wrap">Questions and answers</h2>
+				<div class="wrap questions">
+					{
+						[answers.slice(0, 6), answers.slice(6)].map((column, c) => (
+							<div>
+								{column.map(({ q, a }, i) => (
+									<details open={c + i === 0}>
+										<summary>{q}</summary>
+										<p set:html={a} />
+									</details>
+								))}
+							</div>
+						))
+					}
+				</div>
+				<p class="wrap more"><a href="/help/faq/">More answers in the help</a></p>
+			</section>
+
+			<section class="close">
+				<div class="wrap">
+					<h2>The next time a deadline <span class="moved">moves,</span> you’ll know who moved it, how far, <span class="why">and why.</span></h2>
+					<p class="yours lead" data-echo="yours" hidden></p>
+					<p class="buttons">
+						<a class="button" href={MARKETPLACE}>Try it free for 30 days</a>
+						<a class="plain" href="/get-started/install-slipwatch/">How to install it</a>
+					</p>
+					<p class="small other">
+						<span>Not the admin of your Jira?</span>
+						<a class="plain" href={askAdmin}>Send your admin this page.</a>
+						<button type="button" class="plain" data-copy hidden>Copy the note</button>
+						<span class="sr" role="status" data-copied />
+					</p>
+					<textarea class="note" data-note aria-label="The note" readonly rows="12" hidden>{note.join('\n')}</textarea>
+				</div>
+			</section>
+		</main>
+
+		<footer>
+			<div class="wrap">
+				<nav aria-label="More">
+					<a href="/start-here/">Help</a>
+					<a href="/help/support/">Support</a>
+					<a href="/privacy/">Privacy policy</a>
+					<a href="/dpa/">Data processing agreement</a>
+				</nav>
+				<p class="who">
+					© {new Date().getFullYear()} Morriblaze Ltd. Registered in England and Wales, company number 16410763. Registered office: 82A James Carter Road, Mildenhall, IP28
+					7DE, United Kingdom.
+				</p>
+				<p class="who">Jira and Atlassian are trademarks of Atlassian.</p>
+			</div>
+		</footer>
+		<script is:inline set:html={runPage} />
+	</body>
+</html>
