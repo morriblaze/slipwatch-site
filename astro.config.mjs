@@ -16,6 +16,7 @@ const menu = [
 		items: [
 			'get-started/install-slipwatch',
 			'get-started/free-trial-and-subscription',
+			'get-started/order-slipwatch-if-you-pay-yearly',
 			'get-started/remove-slipwatch',
 		],
 	},

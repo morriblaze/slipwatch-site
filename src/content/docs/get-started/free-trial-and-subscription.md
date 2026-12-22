@@ -11,6 +11,7 @@ title: "Free trial and subscription"
 # as Atlassian Administration showed it in her test site that day, and as Atlassian's own help says
 # (support.atlassian.com/organization-administration/docs/managing-an-installed-app/, "View an app").
 # The bold message above "While it's paused" is the app's own words (src/licence-words.js) and stays as the app shows it.
+# 22 Dec 2026: two lines on a Jira that is paid by the year. Its facts are in order-slipwatch-if-you-pay-yearly.md.
 ---
 
 Atlassian bills for Slipwatch, as for every app in its Marketplace. Slipwatch starts with a free trial. For prices, plans, invoices and licences, see [Atlassian's own help](https://support.atlassian.com/).
@@ -18,6 +19,8 @@ Atlassian bills for Slipwatch, as for every app in its Marketplace. Slipwatch st
 ## Before the trial ends
 
 In the trial's last 7 days, Jira admins and space admins see a line on the report and on the settings page, for example **Slipwatch's free trial ends on 10 Dec 2026. Without a subscription, Slipwatch then pauses, and any due dates it locked are unlocked.** Nobody else sees it.
+
+If you pay for Jira yearly, don't wait for this line. Slipwatch doesn't go on your bill by itself: someone has to order it, and that takes time. See [Order Slipwatch if you pay for Jira yearly](/get-started/order-slipwatch-if-you-pay-yearly/).
 
 ## If the subscription ends
 
@@ -36,7 +39,7 @@ While it's paused:
 
 ## Start again
 
-A site admin starts Slipwatch again in Atlassian Administration: select **Apps**, then **Sites**, then your site, then **Connected apps**.
+A site admin starts Slipwatch again in Atlassian Administration: select **Apps**, then **Sites**, then your site, then **Connected apps**. If you pay for Jira yearly, someone has to order it instead: see [Order Slipwatch if you pay for Jira yearly](/get-started/order-slipwatch-if-you-pay-yearly/).
 
 Within the hour, Slipwatch reads the history of every space that isn't paused, so the dates that moved meanwhile appear. They come without reasons: nobody was asked. Everything recorded before is still there.
 

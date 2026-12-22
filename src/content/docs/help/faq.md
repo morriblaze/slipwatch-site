@@ -11,6 +11,7 @@ title: "FAQ"
 # 9 Dec 2026: the way to Connected apps is Apps, then Sites, then the site, then Connected apps in the site's menu,
 # as Atlassian Administration showed it in her test site that day, and as Atlassian's own help says
 # (support.atlassian.com/organization-administration/docs/managing-an-installed-app/, "View an app").
+# 22 Dec 2026: one line on a Jira that is paid by the year, in the answer on the ended subscription.
 ---
 
 - [Why don't I see a Slipwatch tab?](#why-dont-i-see-a-slipwatch-tab)
@@ -113,7 +114,7 @@ Slipwatch unlocks them by itself, so people can change due dates again in the us
 
 ## What does "Slipwatch's subscription has ended" mean?
 
-Your site's Slipwatch subscription, or its free trial, has ended. **Slipwatch is paused on this site. Everything it recorded is kept.** A site admin can start it again in Atlassian Administration: select **Apps**, then **Sites**, then your site, then **Connected apps**.
+Your site's Slipwatch subscription, or its free trial, has ended. **Slipwatch is paused on this site. Everything it recorded is kept.** A site admin can start it again in Atlassian Administration: select **Apps**, then **Sites**, then your site, then **Connected apps**. If you pay for Jira yearly, someone has to order it instead: see [Order Slipwatch if you pay for Jira yearly](/get-started/order-slipwatch-if-you-pay-yearly/).
 
 During a free trial, admins see when it ends, for example **Slipwatch's free trial ends on 10 Dec 2026. Without a subscription, Slipwatch then pauses, and any due dates it locked are unlocked.** See [Free trial and subscription](/get-started/free-trial-and-subscription/).
 
