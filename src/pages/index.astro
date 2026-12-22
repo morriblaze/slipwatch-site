@@ -401,7 +401,7 @@ const runPage = `(() => {
 							<div class="inside">
 								<ul>
 									<li>Scope changed</li>
-									<li class="picked">Waiting on another team</li>
+									<li class="picked">Waiting on another team<span class="sr"> (Tom’s answer)</span></li>
 									<li>Technical issue</li>
 								</ul>
 							</div>
@@ -409,7 +409,7 @@ const runPage = `(() => {
 						<li class="card three">
 							<p class="name"><i aria-hidden="true">3</i> <span>You know what to fix first.</span></p>
 							<div class="inside">
-								<p class="example">Example, after a month:</p>
+								<p class="example">Example, days added up:</p>
 								<ul class="causes" set:html={demo.liveBars(story)} />
 							</div>
 						</li>

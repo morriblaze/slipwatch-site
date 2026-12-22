@@ -183,7 +183,7 @@ const liveReasons = ({ moves }) =>
 		.sort((a, b) => (a.id === 'No reason given') - (b.id === 'No reason given') || liveMost(a, b));
 
 /** The kinds of reason, the one that cost the most days first. The first question's number, the sentence under its report
- * and the bars in the free trial all start here, so they never disagree. */
+ * and the bars on the first screen and in the free trial all start here, so they never disagree. */
 const liveCostly = (space) => liveReasons(space).filter((r) => r.rows.length).sort((a, b) => b.later - a.later);
 
 const livePeople = ({ moves }, by) => {
@@ -243,7 +243,7 @@ function liveEcho(s) {
 	};
 }
 
-/** The free trial's third card: the three kinds of reason that cost the most days, as bars. */
+/** The first screen's third card and the free trial's: the three kinds of reason that cost the most days, as bars. */
 function liveBars(s) {
 	const three = liveCostly(liveSpace(s)).slice(0, 3);
 	return three.map((r) => `<li><span>${LIVE_CAUSES[r.id][1]}</span> <b>${liveMany(r.later, 'day')}</b><i aria-hidden="true"><i style="width:${((r.later / three[0].later) * 100).toFixed(1)}%"></i></i></li>`).join('');

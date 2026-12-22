@@ -62,14 +62,14 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
   front page keeps anything more, add it there and put that day's date in the page's "Last updated" line.
 - **Words.** The page calls a work item a "task". Inside the seven reports the words are the app's own ("work items").
   "Slipwatch™" carries the mark only in the first sentence under the headline.
-- **The first screen** fits a laptop window of 1366 by 650 and a phone of 390 by 844, all three cards included: the
-  headline's size follows the window's height (`vh`) as well as its width. On a phone, cards 1 and 2 are their title line
+- **The first screen** fits a laptop window of 1366 by 650, a small one of 1280 by 600 and a phone of 390 by 844, all
+  three cards included: the headline's size follows the window's height (`vh`) as well as its width. On a phone, cards 1 and 2 are their title line
   only. The cards' movement is CSS only, once, under five seconds. It runs only where the first script has set
   `data-story="play"` on the page: not for a visitor who comes back. With scripts off or less movement asked for, the
   cards show their last state. Every word can be read from the first moment.
 - **The first screen's three cards** (22 Dec 2026). A visitor whose dates keep moving needs one thing most: what keeps
   making the work late, added up in days. So card 3 is "You know what to fix first." with the three causes that cost the
-  most days. `liveBars()` draws them when the site is built; like the two dates in card 1, they stay the story's own when
+  most days. The line above them says the days are added up: without it, 71 days look like the lateness of one task. `liveBars()` draws them when the site is built; like the two dates in card 1, they stay the story's own when
   the visitor moves a date. The three reasons in card 2 are of the same three kinds as the bars, so the cards tell one
   story. The lock stays off the first screen: it needs Jira's Standard plan or higher and a company-managed space, and
   the free price stands beside the cards.
@@ -129,7 +129,7 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
   their controls, and the open one gets higher: `fit()` runs again at once (`DOMContentLoaded`), so nothing below it
   moves a moment later.
 - **Class names.** Everything in `live.css` stands under `.live`. A rule in `front.css` on a bare, common class name
-  (`.number`, `.bar`, `.key`, `.head`, `.you`, `.later`, `.line`) reaches into the reports, so tie every rule to its
+  (`.number`, `.bar`, `.key`, `.head`, `.you`, `.later`, `.line`, `.month`) reaches into the reports, so tie every rule to its
   part of the page (`.tour summary .number`, `header.bar`, `.trial .buttons`).
 - `animation-timeline` needs a rule of its own in `front.css`, without `animation` in the same rule: in one rule, the
   build folds the two together and browsers drop the line.

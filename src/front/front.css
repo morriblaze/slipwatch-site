@@ -598,12 +598,42 @@ h1 .moved {
 		padding-inline: 1.25rem;
 	}
 }
+/* A small laptop: the words get more of the width, so the whole first screen fits a window of 1280 by 600. */
+@media (min-width: 75rem) and (max-width: 82.49rem) {
+	.hero .wrap {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 45rem);
+		column-gap: 2rem;
+	}
+	.picture {
+		--gap: 1.25rem;
+	}
+	.card.three {
+		padding-inline: 1.25rem;
+	}
+}
 @media (max-width: 74.99rem) {
 	.opening {
 		max-width: 42rem;
 	}
 	.picture {
 		margin-top: 2.5rem;
+	}
+}
+/* An upright tablet: every cause stays on one line. */
+@media (min-width: 44rem) and (max-width: 54.99rem) {
+	.picture {
+		--gap: 1.25rem;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr) minmax(0, 1.5fr);
+	}
+	.card.three {
+		padding-inline: 1.125rem;
+	}
+	.three .causes li {
+		column-gap: 0.5rem;
+		font-size: 0.9375rem;
+	}
+	.three .causes li:first-child {
+		font-size: 1.125rem;
 	}
 }
 /* A phone: three titles, and the answer in full. */
