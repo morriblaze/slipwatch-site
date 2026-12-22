@@ -8,7 +8,7 @@ description: "How Morriblaze Ltd handles the personal data Slipwatch keeps for y
 # Change it together with privacy.md.
 ---
 
-Last updated: 21 December 2026
+Last updated: 22 December 2026
 
 This data processing agreement (DPA) is between Morriblaze Ltd ("we", "us"), a company registered in England and Wales (company number 16410763) with its registered office at 82A James Carter Road, Mildenhall, IP28 7DE, United Kingdom, and the organization that installs Slipwatch™ on its Jira site ("you"). It covers the personal data Slipwatch keeps in your Jira site for you. Our [privacy policy](/privacy/) describes the same data in everyday words.
 
@@ -139,7 +139,7 @@ Slipwatch keeps no email addresses and no profile pictures.
 **Ours:**
 
 - Slipwatch runs only on Atlassian's cloud. It has no servers of its own and sends nothing outside Atlassian's cloud.
-- We don't see your Slipwatch data. Atlassian shows us only the app's logs, for 30 days, so we can find and fix faults. Slipwatch doesn't write people's names or reasons to them, and a site admin can turn off our access to them: see [Support](/help/support/#logs).
+- We don't see your Slipwatch data. Atlassian shows us only the app's logs, for 30 days, so we can find and fix faults. Slipwatch doesn't write people's names or reasons to them, and a site admin can turn off our access to them: see [Logs](/help/support/#logs).
 - At first, only space admins and Jira admins can open a space's Slipwatch report. They choose who else can, and whether those people see team totals only or numbers for each person.
 - Once a week, Slipwatch asks Atlassian about every person it names, and replaces the names of closed accounts with "Former user".
 - Every change to Slipwatch passes automatic tests before it's released.

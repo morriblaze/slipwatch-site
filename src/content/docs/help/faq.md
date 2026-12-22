@@ -124,4 +124,4 @@ A space admin can change every setting of their own space. Three things are for 
 
 ---
 
-Didn't find your answer? Go to [Support](/help/support/).
+Didn't find your answer? <a href="https://morriblaze.atlassian.net/servicedesk/customer/portal/1" target="_blank" rel="noopener" aria-label="Contact support (opens in a new tab)">Contact support</a>.

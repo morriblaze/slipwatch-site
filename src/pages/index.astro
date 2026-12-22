@@ -11,6 +11,7 @@ import '../front/live.css';
 import demoSource from '../front/demo.js?raw';
 import liveSource from '../front/live.js?raw';
 import logo from '../assets/slipwatch-logo-and-name-on-dark.svg';
+import { SUPPORT_PORTAL } from '../support.mjs';
 
 // Slipwatch's page in Atlassian's shop: every "Try it free" leads there.
 const MARKETPLACE = 'https://marketplace.atlassian.com/apps/2392903511';
@@ -756,7 +757,7 @@ const runPage = `(() => {
 			<div class="wrap">
 				<nav aria-label="More">
 					<a href="/start-here/">Help</a>
-					<a href="/help/support/">Support</a>
+					<a href={SUPPORT_PORTAL} target="_blank" rel="noopener" aria-label="Support (opens in a new tab)">Support</a>
 					<a href="/privacy/">Privacy policy</a>
 					<a href="/dpa/">Data processing agreement</a>
 				</nav>

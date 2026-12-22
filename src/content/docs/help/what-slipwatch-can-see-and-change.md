@@ -29,6 +29,6 @@ Everything Slipwatch keeps stays in your site's Slipwatch installation, inside A
 
 Once a week, Slipwatch asks Atlassian whether any of the people it names have closed their account. If so, it replaces that person's name with **Former user** everywhere. See the [privacy policy](/privacy/).
 
-Jira also shares Slipwatch's logs with us, to help with support. A site admin can turn this off: see [Support](/help/support/#logs).
+Jira also shares Slipwatch's logs with us, to help with support. A site admin can turn this off: see [Logs](/help/support/#logs).
 
 **Next:** [FAQ](/help/faq/)

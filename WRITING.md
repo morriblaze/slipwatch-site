@@ -24,6 +24,9 @@ page on 2026-10-12. A page that breaks any rule here goes back before she sees i
    could hit one links there in one line. Notes (`:::note`) hold text only, never a picture.
 9. **The title must match what the page delivers.** "Get your first report" ends with the report and
    what its columns mean, not just with a button pressed.
+10. **A link opens the thing it names.** "Support" and "Contact support" open the support portal
+    itself, in a new tab, never the help page about it (Joanna, 2026-12-22). A link to that page is
+    called "How support works", or by the name of the part it leads to, for example "Logs".
 
 ## How it is written
 

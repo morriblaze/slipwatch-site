@@ -3,19 +3,23 @@
 # search the help for its name to find the pages to update. Screenshot files use
 # the same names, for example report-empty.png.
 screens: [help-menu]
-title: "Support"
+title: "How support works"
 # New 7 Dec 2026 (step 9), from the Support Build Brief, Part C, and the portal as it is (vault: Claude Operations/Support.md).
 # 9 Dec 2026: the way to Connected apps is Apps, then Sites, then the site, then Connected apps in the site's menu,
 # as Atlassian Administration showed it in her test site that day, and as Atlassian's own help says
 # (support.atlassian.com/organization-administration/docs/managing-an-installed-app/, "View an app").
 # On that page, View app details, the Details tab: Logs access, Enabled, and its button Disable log access.
+# 22 Dec 2026: called "How support works", because every link named Support opens the support portal itself. The address
+# stays: the store page links here for how fast we reply, and three pages link to Logs. No Next button: it would be
+# the portal again.
+next: false
 ---
 
 The help pages and the [FAQ](/help/faq/) answer most questions. If yours isn't there, contact us.
 
 ## Contact us
 
-1. In Slipwatch, select **Help** (the **?** at the top right of the report page or the settings page), then **Contact support**. Or go straight to the [Slipwatch Support portal](https://morriblaze.atlassian.net/servicedesk/customer/portal/1).
+1. In Slipwatch, select **Help** (the **?** at the top right of the report page or the settings page), then **Contact support**. Or go straight to the <a href="https://morriblaze.atlassian.net/servicedesk/customer/portal/1" target="_blank" rel="noopener" aria-label="Slipwatch Support portal (opens in a new tab)">Slipwatch Support portal</a>.
 
    <img src="/screenshots/help-menu.png" width="244" height="186" alt="Slipwatch's Help menu: Documentation, Contact support (outlined) and the version line.">
 

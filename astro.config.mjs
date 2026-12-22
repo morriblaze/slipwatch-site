@@ -2,13 +2,16 @@
 import fs from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { SUPPORT_PORTAL } from './src/support.mjs';
 
-// The help menu, in order. Each entry is a page file in src/content/docs (without ".md"), or a group of them.
+// The help menu, in order. Each entry is a page file in src/content/docs (without ".md"), or a group of them. One entry
+// is a link to another place: Support opens the support portal.
 // Step 9 (7 Dec 2026): the report's pages are grouped as "Reports" (their addresses keep /watch/, which the app
 // and old links use); Settings follows the settings page's own order; Support is last in Help.
 // 8 Dec 2026 (the complete help): "Install and subscription" comes right after Start here; each report has its own
 // page, in the report's own order, in a group inside Reports that opens by itself on those pages; "Reference" comes
 // before Help, so Support stays last.
+// 22 Dec 2026: Support is the portal itself; the page about it, help/support, is called How support works.
 const menu = [
 	'start-here',
 	{
@@ -71,7 +74,16 @@ const menu = [
 	},
 	{
 		label: 'Help',
-		items: ['help/faq', 'help/what-slipwatch-can-see-and-change', 'help/support'],
+		items: [
+			'help/faq',
+			'help/what-slipwatch-can-see-and-change',
+			'help/support',
+			{
+				label: 'Support',
+				link: SUPPORT_PORTAL,
+				attrs: { target: '_blank', rel: 'noopener', 'aria-label': 'Support (opens in a new tab)' },
+			},
+		],
 	},
 ];
 
@@ -96,13 +108,15 @@ function isWritten(slug) {
 }
 
 /**
- * @typedef {string | { label: string, collapsed?: boolean, items: MenuEntry[] }} MenuEntry
+ * @typedef {{ label: string, link: string, attrs?: Record<string, string> }} MenuLink
+ * @typedef {string | MenuLink | { label: string, collapsed?: boolean, items: MenuEntry[] }} MenuEntry
  * @param {MenuEntry[]} entries
  * @returns {MenuEntry[]}
  */
 function publicMenu(entries) {
 	return entries.flatMap((entry) => {
 		if (typeof entry === 'string') return isPreview || isWritten(entry) ? [entry] : [];
+		if ('link' in entry) return [entry];
 		const items = publicMenu(entry.items);
 		return items.length > 0 ? [{ ...entry, items }] : [];
 	});

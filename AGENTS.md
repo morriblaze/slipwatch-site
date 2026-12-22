@@ -16,6 +16,7 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
 - **Read `WRITING.md` before writing or changing any page.** It holds the writing and screenshot
   rules from Joanna's review.
 - Pages live in `src/content/docs`. The menu and its order are in `astro.config.mjs`.
+- "Support", in both footers and in the menu, opens the support portal in a new tab: its address is in `src/support.mjs`.
 - Each page starts with `screens:`, the list of screens it shows. Readers never see it. When a
   screen changes, search for its name to find the pages to update.
 - Screenshots live in `public/screenshots`, each named after its screen: PNG at double size,

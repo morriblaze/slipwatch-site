@@ -40,4 +40,4 @@ Every space has its own settings.
 - **"Slipwatch asked me for a reason"**: [When Slipwatch asks you for a reason](/ask/when-slipwatch-asks-you-for-a-reason/)
 - **"I can't change a due date"**: [Change a due date when it's locked](/enforce/change-a-due-date-when-its-locked/)
 
-Have a question? See the [FAQ](/help/faq/). A word you don't know? See [Words Slipwatch uses](/reference/words-slipwatch-uses/). Still stuck? See [Support](/help/support/).
+Have a question? See the [FAQ](/help/faq/). A word you don't know? See [Words Slipwatch uses](/reference/words-slipwatch-uses/). Still stuck? <a href="https://morriblaze.atlassian.net/servicedesk/customer/portal/1" target="_blank" rel="noopener" aria-label="Contact support (opens in a new tab)">Contact support</a>.
