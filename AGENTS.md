@@ -33,9 +33,9 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
   trial (`#trial`), the price (`#price`), questions and answers (`#questions`), the ending (`.close`). The bar's links
   and the links inside the page use these names.
 - **`MARKETPLACE`**, at the top of `index.astro`, is Slipwatch's address on the Atlassian Marketplace. Every "Try it
-  free" and the link to the price above 1,000 users lead there. These links are written `{...SHOP}`: they open in a new
-  tab, so the website stays open behind the shop (Joanna, 22 Dec 2026), and carry "(opens in a new tab)" in their name
-  (`aria-label`). The page is written for an app that is on sale.
+  free" leads there. These links are written `{...SHOP}`: they open in a new tab, so the website stays open behind the
+  shop (Joanna, 22 Dec 2026), and carry "(opens in a new tab)" in their name (`aria-label`). The page is written for an
+  app that is on sale.
 - **Launch day**, in this order:
   1. Open the address in `MARKETPLACE`: it must show Slipwatch's listing to somebody who is not signed in.
   2. In the help, delete the first line of `src/content/docs/get-started/install-slipwatch.md` ("Slipwatch is not on
@@ -43,12 +43,13 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
      leads there.
   3. Read the price on the listing and compare every price line on the page with it: "FREE forever for up to 10 users"
      on the first screen, the part `#price` (its headline "30 days free." and the price line under it, "Free
-     forever for up to 10 users. Bigger teams pay $1.50 per user a month, with volume discounts.", the slider's
-     sums in the page's last script: free up to 10; $1.50 for each of the first 100 users, $1.00 for users 101 to 250,
-     $0.50 for users 251 to 1,000; the line under the bill, "$1.50 for each of your ... users.", above 100 users "That
-     is ... per user."; the lines "Every user above 100 costs less." and about more than 1,000 users), "Day 30" in the
-     trial, the answer "What happens after the 30 days?" ("$1.50 per user a month, with volume discounts") and the
-     email to the Jira admin (`note`, "at most $1.50").
+     forever for up to 10 users. Bigger teams pay $1.50 per user a month, with volume discounts.", the bill's
+     sums in the page's last script, `bands`: free up to 10; $1.50 for each of the first 100 users, $1.00 for users 101
+     to 250, $0.50 for users 251 to 1,000, $0.30 for users 1,001 to 2,500, $0.20 for users 2,501 to 5,000, $0.15 for
+     every user above 5,000; the line under the bill, "$1.50 for each of your ... users.", above 100 users "That is ...
+     per user."; the line "Every user above 100 costs less."), "Day 30" in the trial, the answer "What happens after the
+     30 days?" ("$1.50 per user a month, with volume discounts") and the email to the Jira admin (`note`, "at most
+     $1.50").
   4. Open the help page `order-slipwatch-if-you-pay-yearly.md`, and try its two links that need the listing: "Slipwatch's
      prices" must open the listing's Pricing tab, with **Annually** on it, and Atlassian's form must find Slipwatch under
      "Which apps do you want to include in your quote" (look only, send nothing).
@@ -58,6 +59,13 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
   and keep them friendly: "you pay for all of them, the first 10 too" read like a warning. Not "Then $1.50" after the
   free line: that reads as if the first 10 stay free. Not "or less": "with volume discounts" is what buyers know. Say
   "users", not "a team of up to 10": every user of the Jira counts, not one team.
+- **The number of users has a box and a slider** (Joanna, 22 Dec 2026: "add a box to type in the team size"), always in
+  step. The box takes any number from 1 to 100,000, where our price list ends. The slider ends at 1,000: it goes one user
+  at a time up to 100, then 25 at a time, so a typed number between two of its places puts it on the nearest one, and a
+  bigger one at its end. The bill is always the typed number's. In the box only digits count ("1,500" and "1 500 users"
+  are 1500), a click marks the whole number, and while it is empty the last bill stays. With scripts off both are hidden,
+  the hint about the box too, and "25 users" stands in their place. A long bill ("$1,125.20") gets smaller letters, by
+  its number of signs (`--signs`), in a line of the same height. Nothing typed is kept or sent anywhere.
 - **The privacy page** (`src/content/docs/privacy.md`) names everything the site remembers in the visitor's browser:
   the light or dark look, the menu, and what the visitor tried on the front page (see "Coming back" below). Before the
   front page keeps anything more, add it there and put that day's date in the page's "Last updated" line.

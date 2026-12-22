@@ -267,33 +267,82 @@ const runPage = `(() => {
 		report.querySelector('summary').focus({ preventScroll: true });
 	});
 
-	// The price: free up to 10 users. From 11, every user counts, the first 10 too: $1.50 a month for each of the first
-	// 100 users, $1.00 for each of users 101 to 250, $0.50 for each of users 251 to 1,000.
-	// The slider moves one user at a time up to 100, then 25 at a time. So its value is a place, not a number of users.
+	// The price: free up to 10 users. From 11, every user counts, the first 10 too. What each one adds to the month's bill,
+	// in cents: $1.50 for each of the first 100 users, $1.00 for users 101 to 250, $0.50 for users 251 to 1,000, $0.30 for
+	// users 1,001 to 2,500, $0.20 for users 2,501 to 5,000 and $0.15 for every user above 5,000.
+	const bands = [[100, 150], [250, 100], [1000, 50], [2500, 30], [5000, 20], [Infinity, 15]];
+	// The number of users has two controls. The box takes any number, up to 100,000: our price list ends there. The slider
+	// goes to 1,000, one user at a time up to 100, then 25 at a time, so its value is a place, not a number of users. A
+	// typed number between two places puts the slider on the nearest one, and the price stays the typed number's.
+	const size = document.querySelector('#size');
 	const users = document.querySelector('#users');
+	const most = 100000;
+	const placeOf = (n) => (n > 100 ? Math.min(136, 100 + Math.round((n - 100) / 25)) : n);
+	const usersAt = (place) => (place > 100 ? 100 + (place - 100) * 25 : place);
+	const grouped = (number) => number.toLocaleString('en-US');
+	let n;
 	const show = () => {
-		const place = Number(users.value);
-		const n = place > 100 ? 100 + (place - 100) * 25 : place;
-		const cost = n > 10 ? 1.5 * Math.min(n, 100) + Math.max(0, Math.min(n, 250) - 100) + 0.5 * Math.max(0, n - 250) : 0;
-		const dollars = '$' + (cost % 1 ? cost.toFixed(2) : cost);
-		const people = n.toLocaleString('en-US') + (n === 1 ? ' user' : ' users');
+		let cents = 0;
+		let from = 0;
+		if (n > 10) for (const [to, price] of bands) {
+			cents += Math.max(0, Math.min(n, to) - from) * price;
+			from = to;
+		}
+		const dollars = '$' + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: cents % 100 ? 2 : 0 });
+		const people = grouped(n) + (n === 1 ? ' user' : ' users');
 		// Where the bill comes from. Up to 100 users: the one price, for every user. Above: the bill for one user, to the
 		// cent, with "about" where it had to be rounded.
-		const cents = cost * 100;
 		const average = 'That is ' + (cents % n ? 'about $' : '$') + (Math.round(cents / n) / 100).toFixed(2) + ' per user.';
-		const each = !cost ? '' : n > 100 ? average : '$1.50 for each of your ' + people + '.';
-		document.querySelector('[data-users]').textContent = people;
-		document.querySelector('[data-cost]').textContent = cost ? dollars : 'Free';
-		document.querySelector('[data-per]').textContent = cost ? 'a month' : 'forever';
-		document.querySelector('.cost').classList.toggle('free', !cost);
+		const each = !cents ? '' : n > 100 ? average : '$1.50 for each of your ' + people + '.';
+		const cost = document.querySelector('[data-cost]');
+		cost.textContent = cents ? dollars : 'Free';
+		cost.style.setProperty('--signs', cost.textContent.length);
+		cost.parentElement.classList.toggle('free', !cents);
+		document.querySelector('[data-per]').textContent = cents ? 'a month' : 'forever';
 		document.querySelector('[data-each]').textContent = each;
-		users.style.setProperty('--at', (place - 1) / 135);
-		users.setAttribute('aria-valuetext', people + ': ' + (cost ? dollars + ' a month. ' + each : 'free forever'));
+		users.style.setProperty('--at', (users.value - 1) / 135);
+		users.setAttribute('aria-valuetext', people + ': ' + (cents ? dollars + ' a month. ' + each : 'free forever'));
 	};
-	users.addEventListener('input', show);
-	// A browser that brings the visitor back puts the slider where they left it.
-	addEventListener('pageshow', show);
-	show();
+	const slide = () => {
+		n = usersAt(Number(users.value));
+		size.value = grouped(n);
+		show();
+	};
+	users.addEventListener('input', slide);
+	// In the box only the digits count, so "1,500" and "1 500 users" are 1500 too. While it is empty, the last price stays.
+	const bill = document.querySelector('[data-bill]');
+	let soon;
+	size.addEventListener('input', () => {
+		const typed = size.value;
+		const digits = typed.replace(/\\D/g, '');
+		const text = Number(digits) > most ? String(most) : digits;
+		if (text !== typed) {
+			const caret = typed.slice(0, size.selectionStart).replace(/\\D/g, '').length;
+			size.value = text;
+			size.setSelectionRange(caret, caret);
+		}
+		if (!Number(text)) return;
+		n = Number(text);
+		users.value = placeOf(n);
+		show();
+		// Read aloud once the visitor stops typing. The slider says its own.
+		clearTimeout(soon);
+		soon = setTimeout(() => (bill.textContent = users.getAttribute('aria-valuetext')), 700);
+	});
+	size.addEventListener('blur', () => (size.value = grouped(n)));
+	// A click marks the whole number, so the next one typed takes its place. A part marked by dragging stays marked.
+	size.addEventListener('click', () => {
+		if (size.selectionStart === size.selectionEnd) size.select();
+	});
+	// "Done" on a phone's keyboard closes it, and the price is in sight.
+	size.addEventListener('keydown', (e) => {
+		if (e.key === 'Enter') size.blur();
+	});
+	// A browser that brings the visitor back puts the slider where they left it: the box follows.
+	addEventListener('pageshow', () => {
+		if (Number(users.value) !== placeOf(n)) slide();
+	});
+	slide();
 
 	// The email to the Jira admin, copied with one button. Where the browser refuses, its words are shown, selected.
 	const copy = document.querySelector('[data-copy]');
@@ -352,7 +401,7 @@ const runPage = `(() => {
 		<meta name="twitter:card" content="summary_large_image" />
 		<link rel="preload" href="/fonts/league-spartan-700.woff2" as="font" type="font/woff2" crossorigin />
 		<script is:inline set:html={first} />
-		<noscript><style>.count input { display: none }</style></noscript>
+		<noscript><style>.count input, .count .beyond span { display: none }</style></noscript>
 	</head>
 	<body>
 		<a class="skip" href="#main">Skip to the page</a>
@@ -698,14 +747,19 @@ const runPage = `(() => {
 						<p class="lead">Free forever for up to 10 users. <span>Bigger teams pay $1.50 per user a month, with volume discounts.</span></p>
 					</div>
 					<div class="count">
-						<label for="users">How many users does your Jira have?</label>
-						<input id="users" type="range" min="1" max="136" value="25" style="--at:.1778" />
-						<p class="cost"><span data-users>25 users</span> <b data-cost>$37.50</b> <span data-per>a month</span></p>
+						<div class="seats">
+							<label for="size" id="how-many">How many users does your Jira have?</label>
+							<input id="size" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" value="25" />
+							<noscript>25 users</noscript>
+						</div>
+						<input id="users" type="range" min="1" max="136" value="25" aria-labelledby="how-many" style="--at:.1778" />
+						<p class="cost"><b data-cost>$37.50</b> <span data-per>a month</span></p>
 						<p class="each" data-each>$1.50 for each of your 25 users.</p>
 						<p class="worth">What does one late delivery cost you?</p>
 						<p class="quiet beyond">
-							Every user above 100 costs less. More than 1,000 users? Your exact price is on <a {...SHOP} aria-label="the Atlassian Marketplace (opens in a new tab)">the Atlassian Marketplace</a>.
+							Every user above 100 costs less. <span>Over 1,000 users? Type your number in the box.</span>
 						</p>
+						<p class="sr" role="status" data-bill />
 						<p class="buttons"><a class="button" {...SHOP} aria-label="Try it free for 30 days (opens in a new tab)">Try it free for 30 days</a></p>
 					</div>
 					<div class="gains">
