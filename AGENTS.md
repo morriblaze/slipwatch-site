@@ -32,16 +32,20 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
   trial (`#trial`), the price (`#price`), questions and answers (`#questions`), the ending (`.close`). The bar's links
   and the links inside the page use these names.
 - **`MARKETPLACE`**, at the top of `index.astro`, is Slipwatch's address on the Atlassian Marketplace. Every "Try it
-  free" and the link to the price above 100 users lead there. The page is written for an app that is on sale.
+  free" and the link to the price above 1,000 users lead there. These links are written `{...SHOP}`: they open in a new
+  tab, so the website stays open behind the shop (Joanna, 22 Dec 2026), and carry "(opens in a new tab)" in their name
+  (`aria-label`). The page is written for an app that is on sale.
 - **Launch day**, in this order:
   1. Open the address in `MARKETPLACE`: it must show Slipwatch's listing to somebody who is not signed in.
   2. In the help, delete the first line of `src/content/docs/get-started/install-slipwatch.md` ("Slipwatch is not on
      the Atlassian Marketplace yet. These steps work from the day it is."). The front page's link "How to install it"
      leads there.
   3. Read the price on the listing and compare every price line on the page with it: "FREE up to 10 users" on the first
-     screen, the part `#price` (its headline, "Always free up to 10 users.", the slider's sums in the page's last script,
-     the line about more than 100 users), "Day 30" in the trial, the answer "What happens after the 30 days?" and the
-     email to the Jira admin (`note`).
+     screen, the part `#price` (its headline "$1.50 per user a month, or less", "Always free up to 10 users.", the
+     slider's sums in the page's last script: free up to 10; $1.50 for each of the first 100 users, $1.00 for users 101
+     to 250, $0.50 for users 251 to 1,000; the line "That is ... per user", the line about more than 1,000 users),
+     "Day 30" in the trial, the answer "What happens after the 30 days?" and the email to the Jira admin (`note`, "at
+     most $1.50").
 - **The privacy page** (`src/content/docs/privacy.md`) names everything the site remembers in the visitor's browser:
   the light or dark look, the menu, and what the visitor tried on the front page (see "Coming back" below). Before the
   front page keeps anything more, add it there and put that day's date in the page's "Last updated" line.

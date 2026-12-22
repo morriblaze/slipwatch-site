@@ -14,6 +14,8 @@ import logo from '../assets/slipwatch-logo-and-name-on-dark.svg';
 
 // Slipwatch's page in Atlassian's shop: every "Try it free" leads there.
 const MARKETPLACE = 'https://marketplace.atlassian.com/apps/2392903511';
+// Every link to the Marketplace opens in a new tab, so slipwatch.app stays open behind the shop (Joanna, 22 Dec 2026).
+const SHOP = { href: MARKETPLACE, target: '_blank', rel: 'noopener' };
 
 const title = 'Who moved the due date, and why? Slipwatch for Jira';
 const description =
@@ -28,7 +30,7 @@ const note = [
 	'',
 	'Nothing changes for anyone when it\u2019s installed: it only records. We switch the question on for our own team when we\u2019re ready.',
 	'',
-	'It\u2019s free for 30 days. After that it\u2019s $1.50 per user a month, on our Atlassian bill, or free if our Jira has up to 10 users. Everything it keeps stays in our own Jira site, on Atlassian\u2019s cloud.',
+	'It\u2019s free for 30 days. After that it\u2019s at most $1.50 per user a month, on our Atlassian bill, or free if our Jira has up to 10 users. Everything it keeps stays in our own Jira site, on Atlassian\u2019s cloud.',
 	'',
 	'Here it is: https://slipwatch.app/',
 ];
@@ -264,17 +266,25 @@ const runPage = `(() => {
 		report.querySelector('summary').focus({ preventScroll: true });
 	});
 
-	// The price: free up to 10 users. From 11, every user counts, the first 10 too.
+	// The price: free up to 10 users. From 11, every user counts, the first 10 too: $1.50 a month for each of the first
+	// 100 users, $1.00 for each of users 101 to 250, $0.50 for each of users 251 to 1,000.
+	// The slider moves one user at a time up to 100, then 25 at a time. So its value is a place, not a number of users.
 	const users = document.querySelector('#users');
 	const show = () => {
-		const n = Number(users.value);
-		const cost = n > 10 ? n * 1.5 : 0;
+		const place = Number(users.value);
+		const n = place > 100 ? 100 + (place - 100) * 25 : place;
+		const cost = n > 10 ? 1.5 * Math.min(n, 100) + Math.max(0, Math.min(n, 250) - 100) + 0.5 * Math.max(0, n - 250) : 0;
 		const dollars = '$' + (cost % 1 ? cost.toFixed(2) : cost);
-		document.querySelector('[data-users]').textContent = n + (n === 1 ? ' user' : ' users');
+		const people = n.toLocaleString('en-US') + (n === 1 ? ' user' : ' users');
+		// What that is for one user, to the cent: "about" where it had to be rounded.
+		const cents = cost * 100;
+		const each = (cents % n ? 'about $' : '$') + (Math.round(cents / n) / 100).toFixed(2) + ' per user';
+		document.querySelector('[data-users]').textContent = people;
 		document.querySelector('[data-cost]').textContent = cost ? dollars : 'Free';
 		document.querySelector('[data-per]').textContent = cost ? 'a month' : 'always';
-		users.style.setProperty('--at', (n - 1) / 99);
-		users.setAttribute('aria-valuetext', n + (n === 1 ? ' user: ' : ' users: ') + (cost ? dollars + ' a month' : 'free'));
+		document.querySelector('[data-each]').textContent = cost ? 'That is ' + each + '.' : '';
+		users.style.setProperty('--at', (place - 1) / 135);
+		users.setAttribute('aria-valuetext', people + ': ' + (cost ? dollars + ' a month, ' + each : 'free'));
 	};
 	users.addEventListener('input', show);
 	// A browser that brings the visitor back puts the slider where they left it.
@@ -351,7 +361,7 @@ const runPage = `(() => {
 					<a class="far" href="#price">Price</a>
 					<a class="far" href="#questions">Questions</a>
 					<a href="/start-here/">Help</a>
-					<a class="button small" href={MARKETPLACE}>Try it free</a>
+					<a class="button small" {...SHOP} aria-label="Try it free (opens in a new tab)">Try it free</a>
 				</nav>
 			</div>
 		</header>
@@ -369,7 +379,7 @@ const runPage = `(() => {
 							The moment someone moves a due date in your Jira, Slipwatch™ asks them why. You get the answer: who moved it, how far, and why.
 						</p>
 						<p class="buttons">
-							<a class="button" href={MARKETPLACE}>Try it free for 30 days</a>
+							<a class="button" {...SHOP} aria-label="Try it free for 30 days (opens in a new tab)">Try it free for 30 days</a>
 							<a class="plain" href="#how-it-works">See how it works</a>
 						</p>
 						<p class="small"><a href="#price"><b>FREE</b> up to 10 users</a></p>
@@ -537,7 +547,7 @@ const runPage = `(() => {
 					<p>
 						Your own numbers are there on day one: Slipwatch reads Jira’s history and finds every date your team has already moved.
 					</p>
-					<p class="buttons"><a class="button" href={MARKETPLACE}>Try it free for 30 days</a></p>
+					<p class="buttons"><a class="button" {...SHOP} aria-label="Try it free for 30 days (opens in a new tab)">Try it free for 30 days</a></p>
 				</div>
 			</section>
 
@@ -670,7 +680,7 @@ const runPage = `(() => {
 							</li>
 						</ol>
 					</div>
-					<p class="buttons"><a class="button" href={MARKETPLACE}>Try it free for 30 days</a></p>
+					<p class="buttons"><a class="button" {...SHOP} aria-label="Try it free for 30 days (opens in a new tab)">Try it free for 30 days</a></p>
 					<p class="small">Not the admin of your Jira? <a href={askAdmin}>Send your admin this page.</a></p>
 				</div>
 			</section>
@@ -678,18 +688,19 @@ const runPage = `(() => {
 			<section class="price" id="price">
 				<div class="wrap two">
 					<div>
-						<h2>30 days free. Then $1.50 per user a month.</h2>
+						<h2>30 days free. Then $1.50 per user a month, or less.</h2>
 						<p class="lead">Always free up to 10 users.</p>
 					</div>
 					<div class="count">
 						<label for="users">How many users does your Jira have?</label>
-						<input id="users" type="range" min="1" max="100" value="25" style="--at:.2424" />
+						<input id="users" type="range" min="1" max="136" value="25" style="--at:.1778" />
 						<p class="cost"><span data-users>25 users</span> <b data-cost>$37.50</b> <span data-per>a month</span></p>
+						<p class="each" data-each>That is $1.50 per user.</p>
 						<p class="worth">What does one late delivery cost you?</p>
 						<p class="quiet beyond">
-							More than 100 users? Every user above 100 costs less. Your exact price is on <a href={MARKETPLACE}>the Atlassian Marketplace</a>.
+							Every user above 100 costs less. More than 1,000 users? Your exact price is on <a {...SHOP} aria-label="the Atlassian Marketplace (opens in a new tab)">the Atlassian Marketplace</a>.
 						</p>
-						<p class="buttons"><a class="button" href={MARKETPLACE}>Try it free for 30 days</a></p>
+						<p class="buttons"><a class="button" {...SHOP} aria-label="Try it free for 30 days (opens in a new tab)">Try it free for 30 days</a></p>
 					</div>
 					<div class="gains">
 						<h3>What you get:</h3>
@@ -722,7 +733,7 @@ const runPage = `(() => {
 					<h2>The next time a deadline <span class="moved">moves,</span> you’ll know who moved it, how far, <span class="why">and why.</span></h2>
 					<p class="yours lead" data-echo="yours" hidden></p>
 					<p class="buttons">
-						<a class="button" href={MARKETPLACE}>Try it free for 30 days</a>
+						<a class="button" {...SHOP} aria-label="Try it free for 30 days (opens in a new tab)">Try it free for 30 days</a>
 						<a class="plain" href="/get-started/install-slipwatch/">How to install it</a>
 					</p>
 					<p class="small other">
