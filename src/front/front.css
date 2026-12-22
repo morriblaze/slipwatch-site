@@ -2110,7 +2110,7 @@ dl.slip svg {
 	font-weight: 600;
 	text-wrap: balance;
 }
-/* Who pays from 11 users on: a line of its own under the free one. */
+/* What bigger teams pay: a line of its own under the free one. */
 .price .lead span {
 	display: block;
 	font-weight: 400;

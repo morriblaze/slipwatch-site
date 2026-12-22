@@ -42,15 +42,16 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
      leads there.
   3. Read the price on the listing and compare every price line on the page with it: "FREE forever for up to 10 users"
      on the first screen, the part `#price` (its headline "$1.50 per user a month, or less", "Free forever for up to
-     10 users. With 11 or more, you pay for all of them, the first 10 too.", the slider's sums in the page's last
-     script: free up to 10; $1.50 for each of the first 100 users, $1.00 for users 101 to 250, $0.50 for users 251 to
-     1,000; the line under the bill, "$1.50 for each of your ... users.", above 100 users "That is ... per user."; the
-     line about more than 1,000 users), "Day 30" in the trial, the answer "What happens after the 30 days?" and the
-     email to the Jira admin (`note`, "at most $1.50").
-- **The price answers two questions a first reader had** (22 Dec 2026). Free for a month or for good? "Forever": on the
-  first screen, under the price's headline, beside the big "Free", on the trial's day 30 and in the questions. Why do 11
-  users cost $16.50? "You pay for all of them, the first 10 too", and under the bill "$1.50 for each of your 11 users."
-  Keep both answers when the words change.
+     10 users. Bigger teams pay $1.50 per user, or less.", the slider's sums in the page's last script: free up to 10;
+     $1.50 for each of the first 100 users, $1.00 for users 101 to 250, $0.50 for users 251 to 1,000; the line under
+     the bill, "$1.50 for each of your ... users.", above 100 users "That is ... per user."; the line about more than
+     1,000 users), "Day 30" in the trial, the answer "What happens after the 30 days?" ("$1.50 per user a month, or
+     less") and the email to the Jira admin (`note`, "at most $1.50").
+- **The price answers two questions a first reader had** (22 Dec 2026). Free for a month or for good? "Forever": on
+  the first screen, under the price's headline, beside the big "Free", on the trial's day 30 and in the questions. Why
+  do 11 users cost $16.50? Under the bill: "$1.50 for each of your 11 users." Keep both answers when the words change,
+  and keep them friendly: "you pay for all of them, the first 10 too" read like a warning. Say "users", not "a team of
+  up to 10": every user of the Jira counts, not one team.
 - **The privacy page** (`src/content/docs/privacy.md`) names everything the site remembers in the visitor's browser:
   the light or dark look, the menu, and what the visitor tried on the front page (see "Coming back" below). Before the
   front page keeps anything more, add it there and put that day's date in the page's "Last updated" line.
