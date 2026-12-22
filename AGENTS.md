@@ -67,6 +67,12 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
   only. The cards' movement is CSS only, once, under five seconds. It runs only where the first script has set
   `data-story="play"` on the page: not for a visitor who comes back. With scripts off or less movement asked for, the
   cards show their last state. Every word can be read from the first moment.
+- **The first screen's three cards** (22 Dec 2026). A visitor whose dates keep moving needs one thing most: what keeps
+  making the work late, added up in days. So card 3 is "You know what to fix first." with the three causes that cost the
+  most days. `liveBars()` draws them when the site is built; like the two dates in card 1, they stay the story's own when
+  the visitor moves a date. The three reasons in card 2 are of the same three kinds as the bars, so the cards tell one
+  story. The lock stays off the first screen: it needs Jira's Standard plan or higher and a company-managed space, and
+  the free price stands beside the cards.
 - **Two scripts, each run twice.** `src/front/demo.js` is the card with the calendar. `src/front/live.js` draws the
   seven reports and counts their numbers. `index.astro` runs both when the site is built, so the page is complete with
   scripts off, and puts the same code into the page, so the dates follow the visitor's month and never get old. In both
@@ -76,7 +82,7 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
   (40 work items, the table `LIVE_WORK`) around it, and APP-12 is the last date of its plan, so the report Trend follows
   it. Every date and number about this team comes from the two files: `demoEcho()` for the task's dates and words,
   `liveNumbers()` for the numbers beside the seven questions, `liveEcho()` for the sentence under the first report and the
-  two numbers in the Watch card, `liveBars()` for the trial's third card. Type none by hand. Two places hold the story's fixed words: the first screen's cards and
+  two numbers in the Watch card, `liveBars()` for the bars on the first screen's third card and on the trial's. Type none by hand. Two places hold the story's fixed words: the first screen's cards and
   `share.mjs` ("Tom", "14 days later", "Waiting on another team"). The build stops if the card's first day and the report
   Trend's "since" are different days.
 - **The visitor's move goes through the whole page.** A new due date in the card calls `show(s)` in `index.astro`, which
@@ -110,7 +116,8 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
   and the build stops if `LIVE_WORK` no longer holds such a move. Card 3 is drawn by `liveBars()` and follows the
   visitor's move.
 - **One answer to "Why do our dates move?"** The number beside the first question, the sentence under its report and the
-  bars in the trial all start from `liveCostly()` in `live.js`, and their names from `LIVE_CAUSES`.
+  bars on the first screen and in the trial all start from `liveCostly()` in `live.js`, and their names from
+  `LIVE_CAUSES`.
 - **The reports are written by hand**, from what the help says and its pictures show. `live.js` and `live.css` hold
   none of the app's code, and none may be copied into them. Each carries the tag "Example data". The page must not say
   that they are the app. A work item's key is a link in the app; here it leads nowhere, so it is not drawn as one.
