@@ -2110,6 +2110,11 @@ dl.slip svg {
 	font-weight: 600;
 	text-wrap: balance;
 }
+/* Who pays from 11 users on: a line of its own under the free one. */
+.price .lead span {
+	display: block;
+	font-weight: 400;
+}
 .count label {
 	display: block;
 	font-size: 1.25rem;
@@ -2170,22 +2175,33 @@ dl.slip svg {
 	font: 700 clamp(4rem, 2.5rem + 5vw, 7rem) / 1 var(--big);
 	letter-spacing: -0.03em;
 }
+/* Up to 10 users: "Free forever" reads as one phrase. */
+.cost.free [data-per] {
+	color: var(--head);
+	font-size: 1.5rem;
+	font-weight: 650;
+}
 /* The narrowest phones: "a month" stays beside the widest bills. */
 @media (max-width: 22rem) {
 	.cost {
 		column-gap: 0.5rem;
 	}
 }
-/* What the bill is per user: close under the bill (both names, to win over ".two > div > p + p"). */
+/* Where the bill comes from: close under the bill (both names, to win over ".two > div > p + p"). */
 .cost + .each {
 	margin-top: 0.25rem;
-	color: var(--quiet);
 	font-size: 1.25rem;
 	font-variant-numeric: tabular-nums;
 }
 /* Up to 10 users the line is empty: it keeps its height, so nothing below it jumps. */
 .each:empty::before {
 	content: '\200b';
+}
+/* The narrowest phones: "$1.50 for each of your 100 users." stays on one line. */
+@media (max-width: 22rem) {
+	.cost + .each {
+		font-size: 1.125rem;
+	}
 }
 
 .worth {

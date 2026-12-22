@@ -30,7 +30,7 @@ const note = [
 	'',
 	'Nothing changes for anyone when it\u2019s installed: it only records. We switch the question on for our own team when we\u2019re ready.',
 	'',
-	'It\u2019s free for 30 days. After that it\u2019s at most $1.50 per user a month, on our Atlassian bill, or free if our Jira has up to 10 users. Everything it keeps stays in our own Jira site, on Atlassian\u2019s cloud.',
+	'It\u2019s free for 30 days. After that it\u2019s at most $1.50 per user a month, on our Atlassian bill. If our Jira has up to 10 users, it\u2019s free forever. Everything it keeps stays in our own Jira site, on Atlassian\u2019s cloud.',
 	'',
 	'Here it is: https://slipwatch.app/',
 ];
@@ -102,7 +102,7 @@ const answers = [
 	},
 	{
 		q: 'What happens after the 30 days?',
-		a: 'With up to 10 users, Slipwatch stays free. With more, you pay for it on your Atlassian bill, next to Jira. If you cancel, Slipwatch pauses and keeps everything it recorded, ready for when you start again.',
+		a: 'With up to 10 users, Slipwatch stays free forever. With 11 or more, you pay for all of them, the first 10 too, on your Atlassian bill, next to Jira. If you cancel, Slipwatch pauses and keeps everything it recorded, ready for when you start again.',
 	},
 	{
 		q: 'Who makes Slipwatch, and who helps us?',
@@ -276,15 +276,18 @@ const runPage = `(() => {
 		const cost = n > 10 ? 1.5 * Math.min(n, 100) + Math.max(0, Math.min(n, 250) - 100) + 0.5 * Math.max(0, n - 250) : 0;
 		const dollars = '$' + (cost % 1 ? cost.toFixed(2) : cost);
 		const people = n.toLocaleString('en-US') + (n === 1 ? ' user' : ' users');
-		// What that is for one user, to the cent: "about" where it had to be rounded.
+		// Where the bill comes from. Up to 100 users: the one price, for every user. Above: the bill for one user, to the
+		// cent, with "about" where it had to be rounded.
 		const cents = cost * 100;
-		const each = (cents % n ? 'about $' : '$') + (Math.round(cents / n) / 100).toFixed(2) + ' per user';
+		const average = 'That is ' + (cents % n ? 'about $' : '$') + (Math.round(cents / n) / 100).toFixed(2) + ' per user.';
+		const each = !cost ? '' : n > 100 ? average : '$1.50 for each of your ' + people + '.';
 		document.querySelector('[data-users]').textContent = people;
 		document.querySelector('[data-cost]').textContent = cost ? dollars : 'Free';
-		document.querySelector('[data-per]').textContent = cost ? 'a month' : 'always';
-		document.querySelector('[data-each]').textContent = cost ? 'That is ' + each + '.' : '';
+		document.querySelector('[data-per]').textContent = cost ? 'a month' : 'forever';
+		document.querySelector('.cost').classList.toggle('free', !cost);
+		document.querySelector('[data-each]').textContent = each;
 		users.style.setProperty('--at', (place - 1) / 135);
-		users.setAttribute('aria-valuetext', people + ': ' + (cost ? dollars + ' a month, ' + each : 'free'));
+		users.setAttribute('aria-valuetext', people + ': ' + (cost ? dollars + ' a month. ' + each : 'free forever'));
 	};
 	users.addEventListener('input', show);
 	// A browser that brings the visitor back puts the slider where they left it.
@@ -382,7 +385,7 @@ const runPage = `(() => {
 							<a class="button" {...SHOP} aria-label="Try it free for 30 days (opens in a new tab)">Try it free for 30 days</a>
 							<a class="plain" href="#how-it-works">See how it works</a>
 						</p>
-						<p class="small"><a href="#price"><b>FREE</b> up to 10 users</a></p>
+						<p class="small"><a href="#price"><b>FREE forever</b> for up to 10 users</a></p>
 					</div>
 					<ol class="picture">
 						<li class="card one">
@@ -669,7 +672,7 @@ const runPage = `(() => {
 								<h3>Day 30</h3>
 								<p class="what">
 									You have three weeks of answers: which dates move, who moves them, how far, and why. And which cause costs you the most days. Keep
-									Slipwatch, and it goes on your Atlassian bill, next to Jira. With up to 10 users, it stays free. Or cancel before the trial ends, and pay
+									Slipwatch, and it goes on your Atlassian bill, next to Jira. With up to 10 users, it stays free forever. Or cancel before the trial ends, and pay
 									nothing.
 								</p>
 								<div class="glimpse">
@@ -689,13 +692,13 @@ const runPage = `(() => {
 				<div class="wrap two">
 					<div>
 						<h2>30 days free. Then $1.50 per user a month, or less.</h2>
-						<p class="lead">Always free up to 10 users.</p>
+						<p class="lead">Free forever for up to 10 users. <span>With 11 or more, you pay for all of them, the first 10 too.</span></p>
 					</div>
 					<div class="count">
 						<label for="users">How many users does your Jira have?</label>
 						<input id="users" type="range" min="1" max="136" value="25" style="--at:.1778" />
 						<p class="cost"><span data-users>25 users</span> <b data-cost>$37.50</b> <span data-per>a month</span></p>
-						<p class="each" data-each>That is $1.50 per user.</p>
+						<p class="each" data-each>$1.50 for each of your 25 users.</p>
 						<p class="worth">What does one late delivery cost you?</p>
 						<p class="quiet beyond">
 							Every user above 100 costs less. More than 1,000 users? Your exact price is on <a {...SHOP} aria-label="the Atlassian Marketplace (opens in a new tab)">the Atlassian Marketplace</a>.
