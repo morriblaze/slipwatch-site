@@ -10,6 +10,29 @@
 /* Column names in tables stay on one line. */
 .sl-markdown-content td:first-child { white-space: nowrap; }
 
+/* The privacy page's box "Don't count my visits" (public/count.js). */
+.count {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem 1.5rem;
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.5rem;
+}
+.count button {
+	padding: 0.5rem 1.125rem;
+	border: 1px solid var(--sl-color-text-accent);
+	border-radius: 999rem;
+	background: var(--sl-color-text-accent);
+	color: var(--sl-color-black);
+	font: inherit;
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	cursor: pointer;
+}
+
 /* A page without the "On this page" list keeps its text and the search box where every other help page has them.
    The kit would centre both. The search box: the header counts on the list's width as usual. The text: the space the
    list would take becomes its right margin. */

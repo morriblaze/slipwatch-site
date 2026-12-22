@@ -401,6 +401,7 @@ const runPage = `(() => {
 		<meta name="twitter:card" content="summary_large_image" />
 		<link rel="preload" href="/fonts/league-spartan-700.woff2" as="font" type="font/woff2" crossorigin />
 		<script is:inline set:html={first} />
+		<script is:inline src="/count.js" defer></script>
 		<noscript><style>.count input, .count .beyond span { display: none }</style></noscript>
 	</head>
 	<body>
@@ -815,6 +816,7 @@ const runPage = `(() => {
 					<a href="/privacy/">Privacy policy</a>
 					<a href="/dpa/">Data processing agreement</a>
 				</nav>
+				<p class="who">We count visits, without cookies. <a href="/privacy/#counting-visits">You can say no</a>.</p>
 				<p class="who">
 					© {new Date().getFullYear()} Morriblaze Ltd. Registered in England and Wales, company number 16410763. Registered office: 82A James Carter Road, Mildenhall, IP28
 					7DE, United Kingdom.

@@ -143,6 +143,8 @@ export default defineConfig({
 			// Click-to-enlarge for screenshots (public/zoom.js). A local file, nothing from other sites.
 			head: [
 				{ tag: 'script', attrs: { src: '/zoom.js', defer: true } },
+				// Counts visits, without cookies, and runs the privacy page's button "Don't count my visits" (public/count.js).
+				{ tag: 'script', attrs: { src: '/count.js', defer: true } },
 				// The same icon for browsers that can't read favicon.svg, and for a phone's home screen.
 				{ tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '32x32' } },
 				{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },

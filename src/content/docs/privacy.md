@@ -5,6 +5,9 @@ description: "What Slipwatch and slipwatch.app keep, where it's kept, and who ca
 # and 21; Data Protection Act 2018, section 164A, on complaints) and Atlassian's pages: the Forge Data Processing Addendum,
 # data residency (the stored data moves with the site; the logs can't be pinned to a place), the hosted storage lifecycle
 # (no single number of days after removal, so none here) and the Marketplace Partner Agreement (8.4 e).
+# "Counting visits" (22 Dec 2026): UK law (PECR, Schedule A1, paragraph 5) lets a website count visits without a consent
+# box if it tells its visitors and lets them say no. What it says comes from Cloudflare's pages on Web Analytics and its
+# customers' data processing addendum. The button is public/count.js: change the two together.
 # Change it together with dpa.md.
 ---
 
@@ -17,7 +20,7 @@ This policy covers Slipwatch™, an app for Jira Cloud, and this website. Both a
 - Slipwatch runs on Atlassian's own cloud. It has no servers of its own, and it sends nothing outside Atlassian's cloud.
 - It keeps what it needs to show how due dates moved and why: which work item, who changed the date, when, by how many days, and the reason, if someone gave one.
 - We don't see your Slipwatch data. The only thing we see is the app's logs, described below.
-- We don't sell data, and we don't use it for ads. There are no trackers. The few companies that help us are [named below](#who-helps-us-and-where).
+- We don't sell data, and we don't use it for ads. This website counts visits, without cookies, and you can [say no](#counting-visits). The few companies that help us are [named below](#who-helps-us-and-where).
 
 ## What Slipwatch keeps
 
@@ -90,7 +93,7 @@ Your organization decides to install Slipwatch and how to use it. So for the dat
 
 A record of due-date changes is only useful if it shows who moved each date, so Slipwatch keeps names and account IDs.
 
-For the logs, support requests, emails and subscription details, Morriblaze Ltd is the controller. We use them only to keep Slipwatch working, to answer you and to look after your subscription. The law lets us do that because we have a legitimate interest in running and supporting Slipwatch. The logs come from your Jira site, and the subscription details come from Atlassian.
+For the logs, support requests, emails, subscription details and visits to this website, Morriblaze Ltd is the controller. We use them only to keep Slipwatch working, to answer you, to look after your subscription and to make this website better. The law lets us do that because we have a legitimate interest in running and supporting Slipwatch and its website. The logs come from your Jira site, and the subscription details come from Atlassian.
 
 ## Subscriptions
 
@@ -98,7 +101,24 @@ When your organization subscribes through the Atlassian Marketplace, Atlassian h
 
 ## This website
 
-slipwatch.app sets no cookies and has no analytics or trackers. It remembers three things, only in your own browser: whether you chose the light or dark look and, until you close the tab, how you left the menu and what you tried on the front page (the dates you moved, the reasons you picked and the reports you opened). To make it forget the look, choose **Auto**, or clear this site's data in your browser. GitHub hosts the site and keeps a log of visitors' IP addresses for security. GitHub's privacy statement covers that.
+slipwatch.app sets no cookies. It remembers four things, only in your own browser: whether you chose the light or dark look, whether you told us not to count your visits and, until you close the tab, how you left the menu and what you tried on the front page (the dates you moved, the reasons you picked and the reports you opened). To make it forget the look, choose **Auto**, or clear this site's data in your browser. GitHub hosts the site and keeps a log of visitors' IP addresses for security. GitHub's privacy statement covers that.
+
+### Counting visits
+
+We count visits to this website, to see which pages people read and what to make better. Cloudflare counts them for us with its tool Web Analytics, which sets no cookies.
+
+When you open a page, your browser tells Cloudflare which page it is, which page you came from, how fast it loaded, how much memory it took, and which browser, system and type of device you use. Cloudflare works out your country from your IP address, and leaves the address out of the count.
+
+Cloudflare keeps these records for 7 days, then only some of them. We see totals for the last six months, such as how many visits a page had. They don't show who you are, and Cloudflare promises not to follow you from website to website.
+
+Cloudflare also keeps records of the traffic on its own network, which can include your IP address, to run it, keep it safe and improve its services. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener" aria-label="Cloudflare’s privacy policy (opens in a new tab)">Cloudflare's privacy policy</a> covers that.
+
+You can say no at any time. Your answer is kept in this browser only, until you clear this site's data. Some browsers, such as Safari, forget it after a week without a visit here. Then say no again.
+
+<div class="count not-content" data-count>
+<p role="status">If no button shows here, your browser blocks our counter, and your visits aren’t counted.</p>
+<button type="button" hidden></button>
+</div>
 
 ## If you contact us
 
@@ -106,11 +126,12 @@ Our support desk runs on Atlassian's Jira Service Management. What you send us t
 
 ## Who helps us, and where
 
-A few companies help us with the logs, support requests, emails and subscription details. They handle them only for us:
+A few companies help us with the logs, support requests, emails, subscription details and visits to this website. They handle them only for us, apart from the records Cloudflare keeps of its own network:
 
 - **Atlassian** keeps the app's logs and runs our support desk.
 - **IONOS** and **Microsoft** run our email. Microsoft also keeps our files.
 - **Anthropic** runs Claude, the AI assistant we use to read support requests and draft replies. A person reads every reply before it's sent.
+- **Cloudflare** counts visits to this website.
 
 We give the data to nobody else, unless a law makes us.
 
@@ -120,7 +141,7 @@ Some of these companies handle data outside the UK and the EU, mainly in the Uni
 
 Under UK and EU data protection law, you can ask for a copy of the personal data held about you. You can also ask to have it corrected or deleted, or to limit how it's used.
 
-**You can object.** Where we use your personal data because of our legitimate interest (the logs, support requests, emails and subscription details), you can object at any time. Email support@slipwatch.app.
+**You can object.** Where we use your personal data because of our legitimate interest (the logs, support requests, emails, subscription details and visits to this website), you can object at any time. Email support@slipwatch.app. To stop us counting your visits, press the button under [Counting visits](#counting-visits).
 
 Slipwatch's data sits in your organization's Jira site, and your organization decides how it's used. So for that data, start with your Jira admin. We'll help them. For everything else, email support@slipwatch.app. We answer within one month.
 

@@ -6,6 +6,7 @@ import { SUPPORT_PORTAL } from '../support.mjs';
 
 <Default />
 <p class="copyright" data-pagefind-ignore>© 2026 Morriblaze Ltd · <a href="/privacy/">Privacy policy</a> · <a href={SUPPORT_PORTAL} target="_blank" rel="noopener" aria-label="Support (opens in a new tab)">Support</a></p>
+<p class="copyright visits" data-pagefind-ignore>We count visits, without cookies. <a href="/privacy/#counting-visits">You can say no</a>.</p>
 
 <style>
 	.copyright {
@@ -13,6 +14,9 @@ import { SUPPORT_PORTAL } from '../support.mjs';
 		text-align: center;
 		font-size: var(--sl-text-sm);
 		color: var(--sl-color-gray-3);
+	}
+	.copyright.visits {
+		margin-top: 0.5rem;
 	}
 	.copyright a {
 		color: var(--sl-color-text-accent);

@@ -7,7 +7,8 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
 
 - **This repository is public.** Never copy anything from `C:\Dev\slipwatch` (the app's code,
   which stays private) into it.
-- **No analytics, cookies, trackers, or scripts or fonts loaded from other sites.**
+- **No cookies, no trackers, and no scripts or fonts loaded from other sites.** One exception: Cloudflare's visit
+  counter (see "How visits are counted").
 - **Every line on the site is a promise to customers.** Do not add claims.
 - Nothing is pushed or published without Joanna's go.
 
@@ -24,6 +25,27 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
   image step re-saves them as WebP (found 2026-10-12).
 - A page with `draft: true` shows in the preview but is left out of the public site and its
   menu. Delete that line when the page is written.
+
+## How visits are counted
+
+- **Cloudflare Web Analytics** counts visits, without cookies (Joanna, 22 Dec 2026). The numbers are in the company's
+  Cloudflare account, under Web analytics.
+- **`public/count.js`** is on every page and is the only place that loads Cloudflare's script. It counts people on the real
+  website only: no preview, no browser that a program drives (our own checks), nobody who said no, and no browser that asks
+  websites not to track its owner. The privacy page itself is never counted.
+- **It needs no consent box as long as three things stay true** (UK law, PECR, Schedule A1, paragraph 5): the privacy page's
+  part "Counting visits" tells visitors what is sent, to whom and for how long; its button "Don't count my visits" works and
+  stops everything; and the line "We count visits, without cookies. You can say no." stands at the bottom of every page.
+- So change `count.js` and "Counting visits" (`src/content/docs/privacy.md`) together. Counting anything more, or a second tool
+  such as Google Analytics, can need a consent box: check the law first, and ask Joanna.
+- **One page opened is one message.** Cloudflare's script would send a second one when a visitor leaves (how fast the page
+  answered clicks, and which part was clicked), and the privacy page doesn't tell of it. So after the first message
+  `count.js` takes the script's settings away and asks the browser to refuse any other (a Content-Security-Policy line, added
+  to the page at that moment), also from a later version of the script. From then on the page can ask only slipwatch.app for
+  data: think of that before adding something that talks to another website.
+- **The check:** `count.mjs` in the vault's `Claude Operations/Website front page` tries all of this in Chrome, Firefox and
+  Safari's engine, on a built copy, with the script Cloudflare gives out that day, and names anything in the message that
+  visitors aren't told. Run it before every change of the website goes online: Cloudflare can change its script at any time.
 
 ## How the front page works
 
@@ -67,8 +89,9 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
   the hint about the box too, and "25 users" stands in their place. A long bill ("$1,125.20") gets smaller letters, by
   its number of signs (`--signs`), in a line of the same height. Nothing typed is kept or sent anywhere.
 - **The privacy page** (`src/content/docs/privacy.md`) names everything the site remembers in the visitor's browser:
-  the light or dark look, the menu, and what the visitor tried on the front page (see "Coming back" below). Before the
-  front page keeps anything more, add it there and put that day's date in the page's "Last updated" line.
+  the light or dark look, a no to counting visits, the menu, and what the visitor tried on the front page (see "Coming
+  back" below). Before the front page keeps anything more, add it there and put that day's date in the page's "Last
+  updated" line.
 - **Words.** The page calls a work item a "task". Inside the seven reports the words are the app's own ("work items").
   "Slipwatch™" carries the mark only in the first sentence under the headline.
 - **The first screen** fits a laptop window of 1366 by 650, a small one of 1280 by 600 and a phone of 390 by 844, all
@@ -108,7 +131,8 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
   history entry, so Back still leaves the page in one press. Nothing goes into the address, its hash or its query.
   The state holds the day (a whole day, no time), each move's new date and reason, and the open reports' names:
   nothing about the visitor. Nothing goes into `localStorage`, `sessionStorage`, cookies or IndexedDB (the first
-  script only reads Starlight's choice of the light or dark look, which the help pages write).
+  script only reads Starlight's choice of the light or dark look, which the help pages write, and `count.js` the
+  visitor's no to counting, which the privacy page writes).
 - **The card keeps its height.** `.days` carries `data-rows` (a month has 4 to 6 weeks) and a month of six weeks gets
   shorter rows. The line above the calendar has room for two lines: keep its sentences that short. The list under the
   days shows the newest two lines.
