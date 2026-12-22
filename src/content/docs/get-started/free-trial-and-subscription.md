@@ -12,6 +12,7 @@ title: "Free trial and subscription"
 # (support.atlassian.com/organization-administration/docs/managing-an-installed-app/, "View an app").
 # The bold message above "While it's paused" is the app's own words (src/licence-words.js) and stays as the app shows it.
 # 22 Dec 2026: two lines on a Jira that is paid by the year. Its facts are in order-slipwatch-if-you-pay-yearly.md.
+# The app's message says it too since the version after 4.0.0, with the same link (src/licence-words.js, ENDED_LINES).
 ---
 
 Atlassian bills for Slipwatch, as for every app in its Marketplace. Slipwatch starts with a free trial. For prices, plans, invoices and licences, see [Atlassian's own help](https://support.atlassian.com/).
@@ -28,7 +29,7 @@ When the trial ends without a subscription, or the subscription stops, every Sli
 
 **Slipwatch's subscription has ended**<br>
 **Slipwatch is paused on this site. Everything it recorded is kept.**<br>
-**A site admin can start it again in Atlassian Administration, under Apps, then Sites, then your site, then Connected apps.**
+**A site admin can start it again in Atlassian Administration, under Apps, then Sites, then your site, then Connected apps. If you pay for Jira yearly, someone has to order it instead.** [How to order Slipwatch](/get-started/order-slipwatch-if-you-pay-yearly/)
 
 While it's paused:
 

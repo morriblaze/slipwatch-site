@@ -50,6 +50,8 @@ Nothing else changes. **Unlock due dates** puts the permission back exactly as i
 
 If a step fails, Slipwatch stops there and says what it has done so far. Until the lock finishes, the space stays as it was, on **Watch** or **Ask**. Select **Try again** to carry on from where it stopped, or **Undo changes** to give back what was removed.
 
+If Jira's words name a field with a "deprecated type", Jira doesn't accept permission rules that use that field anymore. In the space's permission scheme, replace those rules with a group or a space role, then select **Try again**.
+
 ## The message for your team
 
 This is the message, here for a space called Fleet Tracking:

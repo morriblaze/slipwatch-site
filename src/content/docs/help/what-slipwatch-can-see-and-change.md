@@ -13,7 +13,7 @@ When Slipwatch is installed, Atlassian lists the permissions it asks for. This i
 
 - **Work items and their history.** Slipwatch reads the history of work items in your spaces and keeps the due-date changes: the old and new date, who changed it and when, and the work item's key, summary, work type and parent. It also notes when a work item finishes, and who had it, so it can tell whether it finished late.
 - **People's names** ("View user profiles"). Slipwatch reads the name of whoever moves a date, gives a reason or has the work item. It never reads email addresses.
-- **Your Jira plan and permission schemes.** Slipwatch reads which plan your site is on, and each space's permission scheme, so it can say whether due dates can be locked and whether they are.
+- **Your Jira plan and permission schemes.** Slipwatch reads which plan your site is on, and each space's permission scheme, so it can say whether due dates can be locked and whether they are. If Jira refuses to give someone the permission back, Slipwatch checks whether that group, space role, field or person still exists.
 
 ## What it changes
 
