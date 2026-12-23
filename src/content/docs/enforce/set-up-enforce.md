@@ -28,7 +28,7 @@ Enforce locks due dates in a space. After the lock, people can change a due date
 - Your Jira needs the Standard plan or higher. On the Free plan, Jira doesn't let anyone change permissions, so due dates can't be locked. **Watch** and **Ask** work on every plan.
 - Enforce is not available in team-managed spaces: they have no permissions to lock. **Watch** and **Ask** work as usual there.
 - The space can't be on Jira's **Default Permission Scheme**. New business spaces start on it, and Slipwatch can't lock due dates there. Give the space a copy of the scheme first: see [If the space uses the Default Permission Scheme](#if-the-space-uses-the-default-permission-scheme).
-- Slipwatch must be running in the space. If it's paused, nobody can change a due date there after the lock. See [Pause Slipwatch in a space](/settings/pause-slipwatch/#switch-it-back-on).
+- Slipwatch must be running in the space. If you lock due dates while it's paused, nobody can change them, not even with a reason, until someone [switches it back on](/settings/pause-slipwatch/#switch-it-back-on).
 - Open the space's Slipwatch report once, and let it finish reading. Otherwise, when someone edits a work item that finished late long ago, Slipwatch may ask why.
 
 If your plan or your kind of space stops you, the **Enforce** card says **Not available** and tells you why.
