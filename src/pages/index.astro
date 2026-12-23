@@ -71,7 +71,7 @@ const answers = [
 	},
 	{
 		q: 'Can we require a reason?',
-		a: 'Yes, in company-managed spaces on Jira’s Standard plan or higher. Lock a space’s due dates, and a date there changes only with a reason. While the lock is on, the order of tasks on that space’s board and backlog is locked too. Moving a task to another column still works. Lift the lock, and everyone has their permission back, exactly as before.',
+		a: 'Yes, in company-managed spaces on Jira’s Standard plan or higher. Lock a space’s due dates, and people can change a date there only with a reason. If an automation moves one, the move is recorded and waits for a reason. While the lock is on, the order of tasks on that space’s board and backlog is locked too. So are its sprints: tasks can’t be added or taken out, and a sprint can be completed only when all its tasks are done. Moving a task to another column still works. Lift the lock, and everyone has their permission back, exactly as before.',
 	},
 	{
 		q: 'Can the reports leave out people’s names?',
@@ -540,7 +540,8 @@ const runPage = `(() => {
 						<h3>Asking is your choice.</h3>
 						<p>
 							Slipwatch calls it Ask, and you switch it on one space at a time, so each team starts when it’s ready. Rather not ask? Slipwatch still records
-							who moved each date and how far, and shows you what is overdue and how late your work really is. Need a reason every time? Lock the dates.{' '}
+							who moved each date and how far, and shows you what is overdue and how late your work really is. Want people to give a reason every
+							time? Lock the dates.{' '}
 							<a href="#levels">See all three levels</a>
 						</p>
 					</div>
@@ -660,8 +661,8 @@ const runPage = `(() => {
 							<h3>Enforce</h3>
 							<p class="lead">Some dates are promises. Lock them.</p>
 							<p class="more">
-								A client delivery. A go-live. An audit. Lock a space’s due dates, and a date there changes only through Slipwatch, and only with a reason.
-								No reason, no new date.
+								A client delivery. A go-live. An audit. Lock a space’s due dates, and people can change a date there only through Slipwatch, and only
+								with a reason.
 							</p>
 						</div>
 						<dl class="slip">
@@ -676,8 +677,8 @@ const runPage = `(() => {
 						</dl>
 					</div>
 					<p class="lock quiet">
-						A Jira admin sets the lock in a few clicks. Before anything is locked, Slipwatch shows what the lock will change for the team. The lock works
-						in company-managed spaces, on Jira’s Standard plan and higher.
+						A Jira admin sets and lifts the lock in a few clicks. While it is on, the order of tasks and the sprints are locked too. The lock works in
+						company-managed spaces, on Jira’s Standard plan and higher.
 					</p>
 					<div class="sum-up">
 						<p class="lead">Every level is included in the one price.</p>
