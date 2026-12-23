@@ -39,6 +39,8 @@ prev: false
 
 Slipwatch starts recording at once, in every space: who changes a due date, when, and by how many days. Nobody is asked anything yet: every space starts on **Watch**.
 
+Everyone can see that Slipwatch is there: in each space, and as a panel on each work item. At first, only space admins and Jira admins can open the report. See [Who can do what](/reference/who-can-do-what/).
+
 The first time you open a Slipwatch page after the install, it can take up to a minute to load.
 
 Slipwatch's page **Get started with Slipwatch** shows the first steps. To open it, go to Atlassian Administration, select **Apps**, then **Sites**, then your site, then **Connected apps**. Open the **⋯** menu beside Slipwatch, and select **Get Started**.

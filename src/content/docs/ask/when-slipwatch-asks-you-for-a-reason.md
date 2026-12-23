@@ -51,5 +51,6 @@ If several work items finish late at once, Slipwatch asks about one of them only
 - A reason is never overwritten. If you give a new one later, the box keeps the old one under **Earlier reason**.
 - Slipwatch never stops you from changing a date in Ask. It only asks.
 - If Jira is open in several browser tabs, the box opens in each of them. Save the reason in one, and select **Not now** in the others.
+- If the box asks about a date you moved long ago, give the reason if you remember it, or select **Not now**. Why it asks: see the [FAQ](/help/faq/#why-does-slipwatch-ask-about-a-date-i-moved-long-ago).
 
 **Next:** [Fill in missing reasons](/ask/fill-in-missing-reasons/)

@@ -14,7 +14,7 @@ title: "Get your first report"
 
 Every space has its own report. There is no report over several spaces.
 
-1. Open your space and select the **Slipwatch** tab. With many tabs, it sits under **More**. The first time after the install, the page can take up to a minute to load.
+1. Open your space and select the **Slipwatch** tab. With many tabs, it sits under **More**. In a service space, it's in the menu on the left instead, under the space's name. The first time after the install, the page can take up to a minute to load.
 
    <img src="/screenshots/project-tab-slipwatch.png" width="749" height="116" alt="A Jira space's tabs, with the Slipwatch tab outlined.">
 
@@ -38,7 +38,7 @@ Every space has its own report. There is no report over several spaces.
    - [**Most moved**](/watch/most-moved/): the work items, epics or work types whose dates moved most.
    - [**People**](/watch/people/): who moved dates, and whose work it was.
 
-   Each report starts with one big number that sums it up, then its table. Each report's own page explains its numbers. What holds for all of them: [What the numbers mean](/watch/what-the-numbers-mean/).
+   Each report starts with a big number or a short line that sums it up, then its table. Each report's own page explains its numbers. What holds for all of them: [What the numbers mean](/watch/what-the-numbers-mean/).
 
    Next to each report's title, **How to read this report** opens a short guide inside the report: what it shows, its big number, each column, how it is counted, and an example. Its last line, **Learn more about this report**, opens the report's page in this help. To close the guide, select **×**, or **How to read this report** again.
 

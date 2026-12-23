@@ -9,6 +9,9 @@ title: "How Slipwatch reads a space's history"
 # Read again), settings/settings-rules.js (the messages, 15 minutes), report/read-rules.js (100,000 changes),
 # enforce/licence-check.js (paying again).
 # 23 Dec 2026 (the help read once more): what the settings say before the first read, once something is recorded.
+# 23 Dec 2026: the report before Ask, tried in a real Jira. In two spaces whose history had not been read, Ask was turned on and a
+# label put on a work item: after 3 to 5 seconds the box asked about a date moved weeks before. In a space already read: no box.
+# The late finish: from the app's rules.
 ---
 
 Jira keeps the history of every work item: each change, who made it and when. From the day it's installed, Slipwatch records due-date changes as they happen. The changes from before that, it reads from this history.
@@ -27,6 +30,8 @@ It never reads a paused space.
 Every work item in the space, and every due-date change in its history: the old and new date, who changed it, and when. It also notes who had the work item at the time, and when it finished.
 
 Jira's history holds no reasons, so these changes come without one, and nobody is asked about them. You can add a reason later: see [Fill in missing reasons](/ask/fill-in-missing-reasons/).
+
+**Open the report before you turn on Ask or Enforce**, and let it finish reading. Otherwise, when someone edits an older work item, Slipwatch may ask why its date moved or why it finished late, even if that was months ago.
 
 ## While it reads
 

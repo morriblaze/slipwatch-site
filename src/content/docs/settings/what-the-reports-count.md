@@ -44,7 +44,7 @@ Which work items every report counts:
 | **Epics** | **Epics, and work items with no epic. Their children are left out.** |
 | **Both** | **Epics and work items. One delay can count twice.** |
 
-**Subtasks** never count on their own. In **All due-date changes**, **Changes by reason**, **Most moved** and **People**, a subtask's date changes count as its parent's. The **Trend**, **Delivery** and **Overdue** leave subtasks out. With **Epics**, they are left out everywhere.
+**Subtasks** never count on their own. In **All due-date changes**, **Changes by reason**, **Most moved** and **People**, a subtask's date changes count as its parent's. **Overdue** never lists a subtask, but counts its date changes in its parent's row. The **Trend** and **Delivery** leave subtasks out. With **Epics**, they are left out everywhere.
 
 The top of the report page says which one is on, for example **Counting work items except epics**.
 

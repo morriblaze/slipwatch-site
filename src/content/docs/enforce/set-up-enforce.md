@@ -25,6 +25,7 @@ Enforce locks due dates in a space. After the lock, people can change a due date
 - Your Jira needs the Standard plan or higher. On the Free plan, Jira doesn't let anyone change permissions, so due dates can't be locked. **Watch** and **Ask** work on every plan.
 - Enforce is not available in team-managed spaces: they have no permissions to lock. **Watch** and **Ask** work as usual there.
 - Slipwatch must be running in the space. If it's paused, nobody can change a due date there after the lock. See [Pause Slipwatch in a space](/settings/pause-slipwatch/#switch-it-back-on).
+- Open the space's Slipwatch report once, and let it finish reading. Otherwise, when someone edits a work item that finished late long ago, Slipwatch may ask why.
 
 If your plan or your kind of space stops you, the **Enforce** card says **Not available** and tells you why.
 
@@ -75,12 +76,12 @@ Starting a sprint still works, and so does moving a work item to another column 
 If a step fails, Slipwatch stops there and says what it has done so far. Until the lock finishes, the space stays on **Watch** or **Ask**. But some people may have lost the permission already, and they can't change due dates now. So finish the lock, or undo it. The box offers what fits:
 
 - **Try again** carries on from where it stopped.
-- **Undo changes** gives back what was removed. You see it only if something was.
+- **Undo changes** gives back what was removed: in the box that opens, select **Unlock due dates**. You see it only if something was removed.
 - If there is only **Close**, close the box and select **Lock due dates** again.
 
 If you closed the box too early, the **Enforce** card says **An earlier lock didn't finish**. Select **Unlock due dates** there to give the permission back.
 
-If Jira's words name a field with a "deprecated type", Jira doesn't accept permission rules that use that field anymore. In the space's permission scheme, replace those rules with a group or a space role, then select **Try again**.
+If Jira's words name a field with a "deprecated type", Jira doesn't accept permission rules that use that field anymore. In the space's permission scheme, replace those rules with a group or a space role, then select **Try again**. If other spaces use the same scheme, this changes it for them too.
 
 ## The message for your team
 

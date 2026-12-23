@@ -17,6 +17,8 @@ title: "Remove Slipwatch"
 # 23 Dec 2026 (the help read once more): a space locked in Jira by hand stays locked after the removal.
 # The same day, after a strict check: the two choices for a paid app, read that day on Atlassian's page (managing-an-installed-app,
 # "Uninstall an app"). Nobody has seen that screen yet: AGENTS.md, "Launch day".
+# The same day, after a third strict check: a new install starts empty (seen on the clean test site on 4 Dec 2026, and Atlassian's page on app
+# data says so); **Suspend app** in the words of Atlassian's page of that day.
 ---
 
 **Before you begin:** Atlassian lets an organization admin or a site admin remove (uninstall) apps.
@@ -36,10 +38,12 @@ Go to Atlassian Administration, select **Apps**, then **Sites**, then your site,
 If you pay for Slipwatch, Atlassian then lets you choose:
 
 - **Uninstall immediately** removes Slipwatch now. You lose the rest of the subscription.
-- **Suspend app** cancels the subscription at the end of the billing period. Slipwatch then pauses, and Atlassian removes it 60 days later.
+- **Suspend app** cancels the subscription at the end of the billing period. Atlassian removes Slipwatch 60 days after that. Until then, you can select **Undo suspension** on Slipwatch's details page.
 
 ## What stays, and what goes
 
 - Your work items, their due dates and Jira's own history stay as they are.
 - If the lock gave a space its own copy of the permission scheme, for example **FLT - Slipwatch Enforce**, the space keeps it.
 - What Slipwatch recorded stays inside Atlassian's cloud for a while after the removal, then Atlassian deletes it. How long is Atlassian's rule: see <a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/" target="_blank" rel="noopener" aria-label="Atlassian's page on app data (opens in a new tab)">Atlassian's page on app data</a>.
+- If you install Slipwatch again later, it starts as new. It reads the due-date changes from Jira's history again, but the reasons and the settings don't come back.
+- If you set up [emails when a due date moves](/watch/get-an-email-when-a-due-date-moves/), they go on: Jira sends them, not Slipwatch. To stop them, switch that flow off.

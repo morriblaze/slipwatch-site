@@ -20,6 +20,8 @@ The panel opens on **No reason yet** when some changes still need a reason. A fi
 
 ## For a whole space
 
+At first, only space admins and Jira admins can open the report: see [Who can see the reports](/settings/who-can-see-the-reports/). If you can't open it, look at one work item at a time, as above.
+
 1. Open the space and select the **Slipwatch** tab.
 2. Select **Filter**, then choose a filter from the list. For example, choose **Changed on**, then **Last 30 days**.
 
@@ -44,7 +46,7 @@ A tick applies at once: there is no Apply button. Each filter you set shows as a
 | **Work type** | Work items of these types, for example Task or Bug. |
 | **Parent** | Work items under these parents, for example an epic. Type a name or key to find one. |
 | **Changed on** | Changes made in **Last 7 days**, **Last 30 days**, **This month** or **Last month**, or between two days you choose. |
-| **Days moved** | **Later**, **Later by 7 days or more**, **Earlier**, **For someone else** (someone moved the date of another person's work item) or **First due dates** (a work item with no due date got one). |
+| **Days moved** | **Later**, **Later by 7 days or more**, **Earlier**, **For someone else** (someone changed the date of another person's work item) or **First due dates** (a work item with no due date got one). |
 | **Reason** | Changes with these reason types. |
 | **Work items** | **All**, **Open** or **Completed** work items. **Completed** means that the status is in Jira's **Done** category. |
 
@@ -57,7 +59,7 @@ With team-level data, **Assignee** and **Changed by** are not offered, because t
 1. On the report, select **⋯**, then **Filter this report**.
 2. A row marked **This report** opens under its title. Choose its filters there. In the reports about changes, **More filters** holds **Days moved** and **Reason**.
 
-The report's own filters win over the page's. The page then says, for example, **1 report uses its own filters:** and names the report. To go back to the page's filters, select **Use page filters** in the report's row.
+A filter you set here wins over the same filter of the page. The page's other filters still apply. The page then says, for example, **1 report uses its own filters:** and names the report. To go back to the page's filters, select **Use page filters** in the report's row.
 
 ## Keep your filters for next time
 

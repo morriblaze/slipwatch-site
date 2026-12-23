@@ -10,7 +10,7 @@ title: "What the numbers mean"
 # 23 Dec 2026 (the help read once more): the buttons of the top bar, and the second grey line.
 ---
 
-The report page holds seven reports, one under the other. Each one starts with a big number that sums it up, then its table. Each report has its own page: [Trend](/watch/trend/), [Delivery](/watch/delivery/), [All due-date changes](/watch/all-due-date-changes/), [Overdue](/watch/overdue/), [Changes by reason](/watch/changes-by-reason/), [Most moved](/watch/most-moved/) and [People](/watch/people/).
+The report page holds seven reports, one under the other. Each one starts with a big number or a short line that sums it up, then its table. Each report has its own page: [Trend](/watch/trend/), [Delivery](/watch/delivery/), [All due-date changes](/watch/all-due-date-changes/), [Overdue](/watch/overdue/), [Changes by reason](/watch/changes-by-reason/), [Most moved](/watch/most-moved/) and [People](/watch/people/).
 
 ## What every number counts
 

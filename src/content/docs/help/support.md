@@ -56,7 +56,7 @@ We work Monday to Friday, UK time.
 
 </div>
 
-A reply is not a fix. A bug with a way round it goes into the next fix. Smaller things are collected for a later version.
+A reply is not a fix. A bug you can work around goes into the next fix. Smaller things are collected for a later version.
 
 ## Logs
 
@@ -70,6 +70,7 @@ Atlassian bills for every app in its Marketplace, so it answers questions about 
 
 - How it works out an app's bill: <a href="https://support.atlassian.com/subscriptions-and-billing/docs/understand-billing-for-cloud-apps/" target="_blank" rel="noopener" aria-label="Understand billing for Marketplace apps (opens in a new tab)">Understand billing for Marketplace apps</a>.
 - Where your invoices are, and how to read one: <a href="https://support.atlassian.com/subscriptions-and-billing/docs/understand-your-invoice/" target="_blank" rel="noopener" aria-label="Understand your invoice (opens in a new tab)">Understand your invoice</a>.
+- Whether you can get your money back: <a href="https://www.atlassian.com/licensing/purchase-licensing" target="_blank" rel="noopener" aria-label="Atlassian's answers on buying (opens in a new tab)">Atlassian's answers on buying</a>, under **Can I get a refund?**
 
 What Slipwatch costs, and what it does when a trial or a subscription ends: [Free trial and subscription](/get-started/free-trial-and-subscription/).
 

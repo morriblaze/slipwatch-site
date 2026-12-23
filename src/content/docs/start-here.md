@@ -16,7 +16,7 @@ Slipwatch is already recording. Since it was installed, it records every due-dat
 
 ## 1. Open the report
 
-Open a space and select the **Slipwatch** tab. With many tabs, it sits under **More**.
+Open a space and select the **Slipwatch** tab. With many tabs, it sits under **More**. In a service space, it's in the menu on the left instead, under the space's name.
 
 <img src="/screenshots/project-tab-slipwatch.png" width="749" height="116" alt="A Jira space's tabs: Summary, Timeline, Kanban board, Calendar, List, Forms and Slipwatch. The Slipwatch tab is outlined.">
 
@@ -34,7 +34,7 @@ In the space, go to **Space settings** > **Apps** > **Slipwatch**. You need to b
 
 ## 3. Repeat in each space that should ask or lock
 
-Every space has its own settings, and its own report.
+Every space has its own settings, and its own report. Start with the report there too, and let it finish reading. Otherwise Slipwatch may ask people about dates they moved long ago.
 
 ## What brings you here?
 

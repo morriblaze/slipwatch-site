@@ -98,7 +98,7 @@ For example:
 > <span>https:</span>//yourcompany.atlassian.net/browse/APP-12
 
 - A minus sign means the date moved earlier, for example **-3**.
-- **none** as the new date means someone cleared the due date. **Days moved** then shows only **-**.
+- **none** as the new date means someone cleared the due date. **Days moved** then shows only **-**. When someone sets a date again after that, no email comes.
 
 ## Good to know
 

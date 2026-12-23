@@ -28,6 +28,8 @@ The table has one row per overdue work item. Select a row's arrow to see every c
 | **Changed by** | Who changed its date last. **+1** means one more person changed it too. |
 | **Against first plan** | Today's due date against the first planned date: **On first date**, or how far it moved, for example **+42 days** (later) or **−5 days** (earlier). |
 
+If a work item has subtasks, their date changes count too: in **Times moved**, in **Changed by** and under the arrow.
+
 With [team-level data](/settings/who-can-see-the-reports/#the-two-levels), **Assignee** and **Changed by** aren't there.
 
 Overdue follows only the **Assignee**, **Work type**, **Parent** and **Work items** filters. See [Which filters each report follows](/watch/what-the-numbers-mean/#which-filters-each-report-follows).

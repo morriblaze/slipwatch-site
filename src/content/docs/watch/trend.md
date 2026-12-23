@@ -58,7 +58,9 @@ Two bars under it compare the **Last 4 weeks** with the **4 weeks before**.
 
 The table lists each move of the end date: **When**, **Days**, **End date**, **Work item**, **What happened** and **Reason**. **What happened** is one of these: **Due date moved later**, **Due date moved earlier**, **New work item with a later date**, **Finished before its date**, **Finished after its date** or **First due date set**. **Reason** says **No reason given** when a due date changed and nobody has said why. It's a dash when a new work item or a finish moved the end date.
 
-Tick **Split by epic** (not offered when [**Count as work items**](/settings/what-the-reports-count/#count-as-work-items) is **Epics**) to see each epic on its own line, with its own end date and state, in the table **Each epic**. If the target has moved, **The target's moves** lists each change of the target, with its reason.
+If the target has moved, **The target's moves** lists each change of the target, with its reason.
+
+Tick **Split by epic** (not offered when [**Count as work items**](/settings/what-the-reports-count/#count-as-work-items) is **Epics**) to see the table **Each epic** instead: each epic on its own line, with its own end date and state.
 
 The Trend follows only the **Parent** filter. See [Which filters each report follows](/watch/what-the-numbers-mean/#which-filters-each-report-follows).
 

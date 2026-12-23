@@ -80,8 +80,9 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
      word. `help/what-slipwatch-can-see-and-change.md` names only two of them: put each line beside the paragraph that
      explains it. From the real screen, never from memory.
   6. On the same clean site, once the app is paid for or its trial is over, look at Atlassian's own screens under
-     **Connected apps**: what to select to start Slipwatch again (`get-started/free-trial-and-subscription.md`, "Start
-     again", and the answer on the ended subscription in `help/faq.md` stop at **Connected apps**), and the two choices
+     **Connected apps** and under Billing (**Subscriptions**, **Inactive**, **Reactivate**), also as a site admin who isn't a
+     billing admin: who can start Slipwatch again, and what they select (`get-started/free-trial-and-subscription.md`,
+     "Start again", stops at **Connected apps** and names a billing admin as the other way), and the two choices
      when a paid app is removed (`get-started/remove-slipwatch.md`, "Remove it", takes them from Atlassian's page).
 - **The price answers two questions a first reader had** (22 Dec 2026). Free for a month or for good? "Forever": on
   the first screen, under the price's headline, beside the big "Free", on the trial's day 30 and in the questions. Why

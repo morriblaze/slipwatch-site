@@ -41,7 +41,7 @@ At first, only space admins and Jira admins can open the report: see [Who can se
 
    <img src="/screenshots/report-add-reason.png" width="784" height="262" alt="The All due-date changes table, filtered to No reason given: each row has an Add button in its Reason column. The first Add is outlined.">
 
-Late finishes with no reason are in **Delivery**: select **Add reason** in its **Reason** column. For two kinds, add the reason in the **Slipwatch** panel on the work item instead:
+Late finishes with no reason are in **Delivery**: with **By** set to **Work item**, select **Add reason** in the **Reason** column. For two kinds, add the reason in the **Slipwatch** panel on the work item instead:
 
 - **Subtasks and epics.** Delivery never lists a subtask, and at first no epic: see [Count as work items](/settings/what-the-reports-count/#count-as-work-items).
 - **A row with a dash.** If the panel says, for example, **Finished 3 days late**, add the reason there. Why that happens: [When the reason is a dash](/watch/delivery/#when-the-reason-is-a-dash).

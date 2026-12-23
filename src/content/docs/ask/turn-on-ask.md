@@ -12,9 +12,13 @@ next:
   link: /settings/edit-the-reason-list/
   label: Edit the reason list
 # The same day, after a second strict check, tried in a real Jira: an automation that runs as a person brings that person the box.
+# The same day, after a third strict check, tried in a real Jira: the report before Ask (the story: how-slipwatch-reads-history.md).
 ---
 
-**Before you begin:** you need to be a space admin of the space, or a Jira admin.
+**Before you begin:**
+
+- You need to be a space admin of the space, or a Jira admin.
+- Open the space's Slipwatch report once, and let it finish reading. Otherwise, when someone edits an older work item, Slipwatch may ask people about dates they moved long ago. See [How Slipwatch reads a space's history](/watch/how-slipwatch-reads-history/#what-it-reads).
 
 1. In the space, go to **Space settings** > **Apps** > **Slipwatch**.
 2. Under **When a due date changes**, select **Ask**. It saves at once, and Jira shows **Saved**.
@@ -23,7 +27,7 @@ next:
 
 From now on, when people change a due date in this space, Slipwatch asks them why. It also asks when someone finishes a work item after its due date. See [When Slipwatch asks you for a reason](/ask/when-slipwatch-asks-you-for-a-reason/), and below for the times it doesn't ask.
 
-Every space has its own settings. Repeat this in each space that should ask.
+Every space has its own settings. Repeat this in each space that should ask, and open its report first there too.
 
 ## What each choice does
 

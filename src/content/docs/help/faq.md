@@ -21,6 +21,8 @@ title: "FAQ"
 next:
   link: /help/support/
   label: How support works
+# The same day, after a third strict check: a service space has no tabs (seen in two test spaces); a question about old dates (it can go
+# when the app stops asking about old changes; the story: how-slipwatch-reads-history.md).
 ---
 
 - [Why don't I see a Slipwatch tab?](#why-dont-i-see-a-slipwatch-tab)
@@ -28,6 +30,7 @@ next:
 - [Why is the report empty, or why are old changes missing?](#why-is-the-report-empty-or-why-are-old-changes-missing)
 - [Why does the report say Slipwatch is paused?](#why-does-the-report-say-slipwatch-is-paused)
 - [Why didn't Slipwatch ask me for a reason?](#why-didnt-slipwatch-ask-me-for-a-reason)
+- [Why does Slipwatch ask about a date I moved long ago?](#why-does-slipwatch-ask-about-a-date-i-moved-long-ago)
 - [Why are old changes waiting for a reason?](#why-are-old-changes-waiting-for-a-reason)
 - [What does "Former user" mean?](#what-does-former-user-mean)
 - [Why does a first due date count as a change but add no days?](#why-does-a-first-due-date-count-as-a-change-but-add-no-days)
@@ -45,7 +48,8 @@ next:
 
 ## Why don't I see a Slipwatch tab?
 
-With many tabs, Slipwatch sits under **More**. If it isn't there either, a space admin can add it for everyone: select **+** at the end of the space's tabs. Under **Apps**, select **Slipwatch**, then **Add to navigation**.
+- **In a service space**, there are no tabs. Slipwatch is in the menu on the left, under the space's name.
+- **In other spaces** with many tabs, Slipwatch sits under **More**. If it isn't there either, a space admin can add it for everyone: select **+** at the end of the space's tabs. Under **Apps**, select **Slipwatch**, then **Add to navigation**.
 
 <img src="/screenshots/project-tabs-add-app.png" width="269" height="162" alt="The bottom of Jira's + menu: Slipwatch, outlined, under Apps.">
 
@@ -73,14 +77,21 @@ A space admin or a Jira admin paused Slipwatch in this space. Nothing new is rec
 - It was the work item's first due date. Nothing moved, so there is nothing to ask.
 - Someone else changed the date, or an automation did. Slipwatch asks only the person who changes it.
 - You changed it in Jira's phone app. Slipwatch doesn't show there.
+- You finished a work item up to 2 days late. That counts as on the date. See [When work finishes late](/ask/when-slipwatch-asks-you-for-a-reason/#when-work-finishes-late).
 - You changed many due dates at once. Slipwatch asks about one of them, then Jira shows a notice about the rest.
 - Slipwatch is paused in the space.
 
 If the date did move, you can still add the reason. See [Fill in missing reasons](/ask/fill-in-missing-reasons/).
 
+## Why does Slipwatch ask about a date I moved long ago?
+
+Slipwatch has just read that work item's history for the first time. This happens in a space that uses **Ask** or **Enforce** when nobody has opened its report yet. Give the reason if you remember it, or select **Not now**.
+
+To stop these questions, a space admin or a Jira admin opens the space's report once, and lets it finish reading. See [How Slipwatch reads a space's history](/watch/how-slipwatch-reads-history/#what-it-reads).
+
 ## Why are old changes waiting for a reason?
 
-Slipwatch read them from Jira's history, which holds no reasons, and nobody is asked about them. Add the reasons you know: see [Fill in missing reasons](/ask/fill-in-missing-reasons/). To leave old changes out of the reports, a space admin can set a day to count from: see [What the reports count](/settings/what-the-reports-count/#count-changes-from).
+Slipwatch read them from Jira's history, which holds no reasons. Add the reasons you know: see [Fill in missing reasons](/ask/fill-in-missing-reasons/). To leave old changes out of the reports, a space admin can set a day to count from: see [What the reports count](/settings/what-the-reports-count/#count-changes-from).
 
 ## What does "Former user" mean?
 
@@ -148,7 +159,7 @@ If someone locked them in Jira by hand, Slipwatch can't unlock them. They stay l
 
 ## What does "Slipwatch's subscription has ended" mean?
 
-Your site's Slipwatch subscription, or its free trial, has ended. **Slipwatch is paused on this site. Everything it recorded is kept.** But nobody can open or download the reports until a subscription starts. A site admin can start it again in Atlassian Administration: select **Apps**, then **Sites**, then your site, then **Connected apps**. If you pay for Jira yearly, someone has to order it instead: see [Order Slipwatch if you pay for Jira yearly](/get-started/order-slipwatch-if-you-pay-yearly/).
+Your site's Slipwatch subscription, or its free trial, has ended. **Slipwatch is paused on this site. Everything it recorded is kept.** But nobody can open or download the reports until a subscription starts. How to start one: see [Start again](/get-started/free-trial-and-subscription/#start-again).
 
 In the last 7 days of a free trial, admins see when it ends, for example **Slipwatch's free trial ends on 10 Dec 2026. Without a subscription, Slipwatch then pauses, and any due dates it locked are unlocked.** See [Free trial and subscription](/get-started/free-trial-and-subscription/).
 

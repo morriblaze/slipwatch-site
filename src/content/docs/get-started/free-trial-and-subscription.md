@@ -19,6 +19,8 @@ title: "Free trial and subscription"
 # deactivates it; paid yearly, a quote and an order), understand-billing-for-cloud-apps (every user of Jira on the site
 # counts), cancel-a-subscription. The price line is agreed word for word. It stands in the FAQ and on the front page too:
 # AGENTS.md, "Launch day", step 3.
+# The same day, after a third strict check, from Atlassian's own pages of that day: in its newer billing pages only a billing admin can
+# reactivate a subscription; deactivating can end a trial at once.
 ---
 
 **Free forever for up to 10 users. Bigger teams pay $1.50 per user a month, with volume discounts.**
@@ -39,7 +41,7 @@ In the trial's last 7 days, Jira admins and space admins see a line on the repor
 
 - **If you pay for Jira monthly** and want to keep Slipwatch, you don't have to do anything.
 - **If you pay for Jira yearly**, don't wait for this line. Slipwatch doesn't go on your bill by itself: someone has to order it, and that takes time.
-- **If you don't want to keep Slipwatch**, cancel it before the trial ends. See <a href="https://support.atlassian.com/subscriptions-and-billing/docs/cancel-a-subscription/" target="_blank" rel="noopener" aria-label="Atlassian's help on deactivating a subscription (opens in a new tab)">Atlassian's help on deactivating a subscription</a>. First [download the reports](/watch/share-the-report/) you want to keep: once the trial has ended, nobody can open or download them.
+- **If you don't want to keep Slipwatch**, cancel it before the trial ends. See <a href="https://support.atlassian.com/subscriptions-and-billing/docs/cancel-a-subscription/" target="_blank" rel="noopener" aria-label="Atlassian's help on deactivating a subscription (opens in a new tab)">Atlassian's help on deactivating a subscription</a>. First [download the reports](/watch/share-the-report/) you want to keep: cancelling can end the trial at once, and then nobody can open or download them.
 
 ## If the subscription ends
 
@@ -58,7 +60,11 @@ While it's paused:
 
 ## Start again
 
-A site admin starts Slipwatch again in Atlassian Administration: select **Apps**, then **Sites**, then your site, then **Connected apps**. If you pay for Jira yearly, someone has to order it instead: see [Order Slipwatch if you pay for Jira yearly](/get-started/order-slipwatch-if-you-pay-yearly/).
+A site admin starts Slipwatch again in Atlassian Administration: select **Apps**, then **Sites**, then your site, then **Connected apps**. If that doesn't work, ask a billing admin: they can reactivate a subscription. See <a href="https://support.atlassian.com/subscriptions-and-billing/docs/reactivate-a-subscription/" target="_blank" rel="noopener" aria-label="Atlassian's help on reactivating a subscription (opens in a new tab)">Atlassian's help on reactivating a subscription</a>.
+
+If you pay for Jira yearly, someone has to order it instead: see [Order Slipwatch if you pay for Jira yearly](/get-started/order-slipwatch-if-you-pay-yearly/).
+
+Don't remove Slipwatch and install it again instead: the reasons and the settings would be gone.
 
 Within the hour, Slipwatch reads the history of every space that isn't paused, so the dates that moved meanwhile appear. They come without reasons: nobody was asked. Everything recorded before is still there. A space made meanwhile is read when someone first opens its report.
 
