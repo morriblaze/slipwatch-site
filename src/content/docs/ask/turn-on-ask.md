@@ -27,7 +27,7 @@ next:
 
 From now on, when people change a due date in this space, Slipwatch asks them why. It also asks when someone finishes a work item after its due date. See [When Slipwatch asks you for a reason](/ask/when-slipwatch-asks-you-for-a-reason/), and below for the times it doesn't ask.
 
-Every space has its own settings. Repeat this in each space that should ask, and open its report first there too.
+Every space has its own settings. Repeat this in each space that should ask, and open the report there first too.
 
 ## What each choice does
 

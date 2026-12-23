@@ -125,7 +125,7 @@ The **Enforce** card says why:
 - **On the Free plan, permissions can't be changed, so due dates can't be locked. Upgrade to Standard or higher. Watch and Ask work on every plan.**
 - **Not available for team-managed spaces: they have no permissions to lock. Watch and Ask work as usual.**
 
-See [Set up Enforce](/enforce/set-up-enforce/).
+If the button is there, but the box then says **Couldn't read FLT's permission scheme.** (with your space's key), the space may use Jira's **Default Permission Scheme**. Give it a copy of that scheme first: see [Set up Enforce](/enforce/set-up-enforce/#if-the-space-uses-the-default-permission-scheme).
 
 ## Why does Jira's history say Slipwatch changed the date?
 

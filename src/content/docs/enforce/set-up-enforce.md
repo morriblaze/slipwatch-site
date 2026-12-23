@@ -15,6 +15,9 @@ title: "Set up Enforce"
 # The same day, after a second strict check, tried in a real Jira: with Due date required, a locked space refuses every new work item
 # ("Due date is required."), with a date and without one; a locked service space still shows Due date on its request form, and
 # refuses a request that has one. A work item can't be made straight in a sprint either.
+# The same day, tried in a real Jira: on the scheme named Default Permission Scheme the lock's box can't start, in a business and in a
+# software space; with Jira's own copy of that scheme it locks and unlocks. (On Default software scheme it always worked.) The
+# section on it goes when the app can do it by itself. Jira's own form in a locked space: no Due date box, and it is sent.
 ---
 
 Enforce locks due dates in a space. After the lock, people can change a due date only through Slipwatch, and only with a reason.
@@ -24,6 +27,7 @@ Enforce locks due dates in a space. After the lock, people can change a due date
 - You need to be a Jira admin. A space admin sees **Only a Jira admin can lock due dates.**
 - Your Jira needs the Standard plan or higher. On the Free plan, Jira doesn't let anyone change permissions, so due dates can't be locked. **Watch** and **Ask** work on every plan.
 - Enforce is not available in team-managed spaces: they have no permissions to lock. **Watch** and **Ask** work as usual there.
+- The space can't be on Jira's **Default Permission Scheme**. New business spaces start on it, and Slipwatch can't lock due dates there. Give the space a copy of the scheme first: see [If the space uses the Default Permission Scheme](#if-the-space-uses-the-default-permission-scheme).
 - Slipwatch must be running in the space. If it's paused, nobody can change a due date there after the lock. See [Pause Slipwatch in a space](/settings/pause-slipwatch/#switch-it-back-on).
 - Open the space's Slipwatch report once, and let it finish reading. Otherwise, when someone edits a work item that finished late long ago, Slipwatch may ask why.
 
@@ -39,7 +43,7 @@ If your plan or your kind of space stops you, the **Enforce** card says **Not av
 
 The lock changes the space's permissions (Jira's list of who may do what) in two ways:
 
-1. **The space gets its own copy of the permission scheme.** If the space shares its permission scheme with other spaces, or uses Jira's default one, Slipwatch makes a copy for this space only, for example **FLT - Slipwatch Enforce**, and moves the space to it. The other spaces keep the original. If the space already has a scheme of its own, Slipwatch uses that.
+1. **The space gets its own copy of the permission scheme.** If the space shares its permission scheme with other spaces, or uses Jira's **Default software scheme**, Slipwatch makes a copy for this space only, for example **FLT - Slipwatch Enforce**, and moves the space to it. The other spaces keep the original. If the space already has a scheme of its own, Slipwatch uses that.
 2. **People lose the permission to change due dates.** Jira calls this permission **Schedule issues**. Slipwatch removes it from everyone who has it. That goes for the first date too: people create a work item without a due date, then set it in the **Slipwatch** panel.
 
 The same permission also controls the order of work items, and sprints. So while dates are locked, nobody can:
@@ -48,7 +52,7 @@ The same permission also controls the order of work items, and sprints. So while
 - put a work item into a sprint, take one out, or create one in a sprint
 - complete a sprint that still has open work items
 
-Starting a sprint still works, and so does moving a work item to another column on the board.
+Starting a sprint still works, and so does moving a work item to another column on the board. Jira's own forms, in the space's **Forms** tab, still work too, but without their **Due date** box.
 
 **Automations and other apps can still change due dates.** The lock takes the permission from people, not from apps, and Jira's own automation counts as an app. Slipwatch records these changes under the app's name, for example **Automation for Jira**, and they wait for a reason. An automation that's set to run as a person can't change a locked date.
 
@@ -82,6 +86,17 @@ If a step fails, Slipwatch stops there and says what it has done so far. Until t
 If you closed the box too early, the **Enforce** card says **An earlier lock didn't finish**. Select **Unlock due dates** there to give the permission back.
 
 If Jira's words name a field with a "deprecated type", Jira doesn't accept permission rules that use that field anymore. In the space's permission scheme, replace those rules with a group or a space role, then select **Try again**. If other spaces use the same scheme, this changes it for them too.
+
+## If the space uses the Default Permission Scheme
+
+When you select **Lock due dates** in such a space, the box says, for example, **Couldn't read FLT's permission scheme.** Give the space a copy of the scheme, then lock. The copy has the same permissions, so nothing changes for people. You need to be a Jira admin.
+
+1. In the space, go to **Space settings** > **Permissions**. The title of the page is the name of the scheme. If it isn't **Default Permission Scheme**, stop here: something else is wrong, so <a href="https://morriblaze.atlassian.net/servicedesk/customer/portal/1" target="_blank" rel="noopener" aria-label="Contact support (opens in a new tab)">contact support</a>.
+2. In Jira's settings, go to **Work items** > **Permission schemes**. Beside **Default Permission Scheme**, select **Copy**.
+3. Back in the space's **Permissions**, select **Actions**, then **Use a different scheme**.
+4. Under **Scheme**, choose **Copy of Default Permission Scheme**, then select **Associate**.
+
+Now lock due dates as [above](#lock-due-dates).
 
 ## The message for your team
 

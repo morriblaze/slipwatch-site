@@ -25,6 +25,17 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
   image step re-saves them as WebP (found 2026-10-12).
 - A page with `draft: true` shows in the preview but is left out of the public site and its
   menu. Delete that line when the page is written.
+- **Help that goes when the app changes** (23 Dec 2026). Two things stand in the help only because of how version 4.1.0
+  works. When a new version no longer needs them, take them out everywhere in one go:
+  - *Open the report before Ask or Enforce* (else Slipwatch may ask about old dates): `ask/turn-on-ask.md` ("Before you
+    begin", and the line "Every space has its own settings"), `enforce/set-up-enforce.md` ("Before you begin"),
+    `watch/how-slipwatch-reads-history.md` ("Open the report before..."), `start-here.md` (step 3), `help/faq.md` ("Why
+    does Slipwatch ask about a date I moved long ago?", and its link at the top) and
+    `ask/when-slipwatch-asks-you-for-a-reason.md` (the last line of "Good to know").
+  - *Jira's Default Permission Scheme can't be locked*: `enforce/set-up-enforce.md` ("Before you begin", the section
+    "If the space uses the Default Permission Scheme", and in "What the lock changes" the words "Default software
+    scheme"), `help/faq.md` ("Why can't I lock due dates?", the last paragraph) and `reference/what-works-where.md`
+    ("Software, business and service spaces").
 
 ## How visits are counted
 

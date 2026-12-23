@@ -13,13 +13,14 @@ title: "What works where"
 # named: a Product Discovery space. The phone app: Atlassian's public list of requests, JRACLOUD-95236, still open that
 # day ("Currently Forge apps are not supported on Jira mobile app"). When that changes, change it here, in the FAQ, on the
 # two Ask pages and on "Change a due date when it's locked".
+# The same day: the lock in a business space tried too (it needs a scheme of its own: see set-up-enforce.md).
 ---
 
 ## Jira
 
 - **Jira Cloud only.** Slipwatch doesn't work with Jira Data Center or Server.
 - **Every Jira plan.** **Watch** and **Ask** work on every plan, Free included. **Enforce** needs Jira's Standard plan or higher: on the Free plan, Jira doesn't let anyone change permissions.
-- **Software, business and service spaces.** **Watch** and **Ask** work in all of them, company-managed or team-managed. **Enforce** works in company-managed spaces only: team-managed spaces have no permissions to lock. In a service space, Slipwatch is in the menu on the left, not in a tab.
+- **Software, business and service spaces.** **Watch** and **Ask** work in all of them, company-managed or team-managed. **Enforce** works in company-managed spaces only: team-managed spaces have no permissions to lock. A space on Jira's **Default Permission Scheme** needs a copy of it first: see [Set up Enforce](/enforce/set-up-enforce/#if-the-space-uses-the-default-permission-scheme). In a service space, Slipwatch is in the menu on the left, not in a tab.
 - **In a browser, not in Jira's phone app.** Atlassian doesn't show apps like Slipwatch in the phone app, so it has no Slipwatch report, no panel and no reason box. A due date changed there is still recorded, and its reason can be added later. A locked due date can't be changed there: open Jira in a browser on a computer.
 
 ## What Slipwatch watches
