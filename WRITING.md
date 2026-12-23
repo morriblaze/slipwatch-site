@@ -37,6 +37,9 @@ page on 2026-10-12. A page that breaks any rule here goes back before she sees i
 - Short sentences, everyday words. Contractions are fine (don't, can't, it's).
 - Talk to the reader ("you"). No sales lines, no "simply", no "just".
 - A limit that can stop someone goes before step 1, not at the end.
+- A table whose first column holds whole sentences stands inside `<div class="sentences">`, with an empty line before
+  and after the table. Everywhere else the first column holds names and stays on one line, and a long one pushes the
+  second column out of sight (found 2026-12-23, on two pages that had been online since 8 Dec).
 
 ## Screenshots
 
@@ -67,7 +70,8 @@ page on 2026-10-12. A page that breaks any rule here goes back before she sees i
 1. Read it as a customer who has never seen FLT or this project.
 2. Check every claim against the app on screen or in the code.
 3. Run the rules above, one by one.
-4. Render the page and check each screenshot shows at its real size.
+4. Render the page and check each screenshot shows at its real size, and each table shows all its columns, on a
+   computer's width and a phone's.
 5. Click each screenshot: it must grow from its place to the middle of the screen, and close on a
    click or Esc.
 6. Give Joanna the page's link every time a page changes (2026-10-13).

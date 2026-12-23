@@ -5,6 +5,8 @@
 screens: [settings-access, access-dialog]
 title: "Who can see the reports"
 # New 7 Dec 2026 (step 9). The app's Access section links here: keep this address.
+# 23 Dec 2026 (the help read once more): the panel on a work item shows names to everyone who can see the work item, and the
+# columns that team-level data hides are all named.
 ---
 
 At first, only space admins and Jira admins can open a space's Slipwatch report. You choose who else can, and how much they see. Every space has its own list.
@@ -15,10 +17,12 @@ At first, only space admins and Jira admins can open a space's Slipwatch report.
 
 | Level | What it shows |
 |---|---|
-| **Can see team-level data** | **Team totals only. Nothing about any single person.** Every report shows totals for the whole team. No number is ever shown next to a person's name: no **People** report, no **Assignee** or **Changed by** filter, and no **Set by** or **Assignee at finish** in **Delivery**. |
+| **Can see team-level data** | **Team totals only. Nothing about any single person.** Every report shows totals for the whole team. No number is ever shown next to a person's name: no **People** report, no **Assignee** or **Changed by** filter, no **Changed by** or **Assignee** column in **All due-date changes** and **Overdue**, and no **Set by** or **Assignee at finish** in **Delivery**. |
 | **Can see user-level data** | **Also numbers per person: who moved which date and how often.** The same reports, with the numbers by person. |
 
 Space admins and Jira admins always see user-level data.
+
+**These levels are only about the report.** The **Slipwatch** panel on a work item is separate: everyone who can see the work item sees there who changed each due date, and who gave each reason. Jira's own history of the work item shows who changed a date too.
 
 **Good to know:** in some countries, HR or the works council (the staff's elected council) must agree before anyone gets user-level data.
 
@@ -50,6 +54,6 @@ In the **Who can see the reports?** box, select **Preview team-level data**. The
 
 They see the Slipwatch tab, but the report says **You don't have access to Slipwatch's reports in this space.** and **Ask a space admin.**
 
-Access is only about the report. Everyone in a space that uses **Ask** or **Enforce** still gets the reason box when they change a due date.
+They still see the **Slipwatch** panel on every work item they can open. And in a space that uses **Ask** or **Enforce**, they still get the reason box when they change a due date.
 
 **Next:** [Edit the reason list](/settings/edit-the-reason-list/)

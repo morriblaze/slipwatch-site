@@ -5,6 +5,7 @@
 screens: [panel-all, report-filter-menu, report-filter-chips]
 title: "Find who moved a deadline"
 # Rewritten 7 Dec 2026 (step 9): the Filter button and chips, ticks that apply at once, a report's own filters.
+# 23 Dec 2026 (the help read once more): what a reader with team-level data does instead.
 ---
 
 ## For one work item
@@ -25,7 +26,7 @@ The panel opens on **No reason yet** when some changes still need a reason. A fi
    <img src="/screenshots/report-filter-menu.png" width="251" height="358" alt="The Filter button, outlined, open on its list of filters: Assignee, Changed by, Work type, Parent, Changed on, Work items, Days moved and Reason.">
 
 3. Add more filters the same way. For example, choose **Days moved**, then **Later**.
-4. Scroll to **All due-date changes**. **Changed by** shows who moved each date. To count who moved most, see the [People](/watch/people/) report.
+4. Scroll to **All due-date changes**. **Changed by** shows who moved each date. To count who moved most, see the [People](/watch/people/) report. With [team-level data](/settings/who-can-see-the-reports/#the-two-levels), you see neither: open the work item instead, as above.
 
 A tick applies at once: there is no Apply button. Each filter you set shows as a chip above the reports, for example **Changed on: Last 30 days**.
 

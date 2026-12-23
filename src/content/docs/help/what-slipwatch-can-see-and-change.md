@@ -5,6 +5,10 @@
 screens: []
 title: "What Slipwatch can see and change"
 # Rewritten 7 Dec 2026 (step 9), from the manifest's scopes and what the app does today.
+# 23 Dec 2026 (the help read once more): the Next button opens the page that the last line names.
+next:
+  link: /help/faq/
+  label: FAQ
 ---
 
 When Slipwatch is installed, Atlassian lists the permissions it asks for. This is what Slipwatch does with them, and what it never does.

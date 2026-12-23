@@ -8,18 +8,24 @@ title: "What works where"
 # 5.8, 5.9, 5.18, 5.20, 5.22): the Due date field only (src/collector), subtasks counted with their parent, levels
 # above epics never counted, a deleted work item's record deleted, 100,000 changes (src/report/read-rules.js).
 # Not here on purpose: a work item moved to another space (not decided yet, test map 5.21).
+# 23 Dec 2026 (the help read once more): the kinds of space by name. Tried that day in a real Jira: a business space, and service
+# spaces of both kinds (the report, the settings, Ask, the panel; the lock in the company-managed one). Not tried, so not
+# named: a Product Discovery space. The phone app: Atlassian's public list of requests, JRACLOUD-95236, still open that
+# day ("Currently Forge apps are not supported on Jira mobile app"). When that changes, change it here, in the FAQ, on the
+# two Ask pages and on "Change a due date when it's locked".
 ---
 
 ## Jira
 
 - **Jira Cloud only.** Slipwatch doesn't work with Jira Data Center or Server.
 - **Every Jira plan.** **Watch** and **Ask** work on every plan, Free included. **Enforce** needs Jira's Standard plan or higher: on the Free plan, Jira doesn't let anyone change permissions.
-- **Every kind of space.** **Watch** and **Ask** work in company-managed and team-managed spaces. **Enforce** works in company-managed spaces only: team-managed spaces have no permissions to lock.
+- **Software, business and service spaces.** **Watch** and **Ask** work in all of them, company-managed or team-managed. **Enforce** works in company-managed spaces only: team-managed spaces have no permissions to lock.
+- **In a browser, not in Jira's phone app.** Atlassian doesn't show apps like Slipwatch in the phone app, so it has no Slipwatch report, no panel and no reason box. A due date changed there is still recorded, and its reason can be added later. A locked due date can't be changed there: open Jira in a browser on a computer.
 
 ## What Slipwatch watches
 
 - **Jira's Due date field only.** Other dates, such as a start date, sprint dates or your own date fields, are not watched.
-- **Every space on your site**, from the day Slipwatch is installed, spaces made later too, unless a space is paused. A space made later may need its Slipwatch tab added: see the [FAQ](/help/faq/#why-dont-i-see-a-slipwatch-tab).
+- **Every space of these kinds**, from the day Slipwatch is installed, spaces made later too, unless a space is paused. A space made later may need its Slipwatch tab added: see the [FAQ](/help/faq/#why-dont-i-see-a-slipwatch-tab).
 - **Changes from before the install**, read from Jira's history. See [How Slipwatch reads a space's history](/watch/how-slipwatch-reads-history/).
 
 ## Work items

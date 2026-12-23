@@ -7,9 +7,12 @@ title: "Who can do what"
 # 8 Dec 2026 (the complete help). From the app (master 48fce64): src/settings/resolver.js (defineWrite: a Jira admin
 # only; defineSpaceWrite: the space's admins too), the access rules (src/report), the panel (src/ask/panel), and the
 # test map's table 4. Install and remove: Atlassian's own page, read 8 Dec 2026 (installing-and-managing-app-access).
+# 23 Dec 2026 (the help read once more): a row for who sees the panel, and who answers the question at a late finish.
 ---
 
 In Jira, a **Jira admin** looks after the whole site, and a **space admin** looks after one space. Slipwatch follows those roles.
+
+<div class="sentences">
 
 | What | Who can do it |
 |---|---|
@@ -19,8 +22,11 @@ In Jira, a **Jira admin** looks after the whole site, and a **space admin** look
 | **Lock due dates**, **Unlock due dates**, **Delete recorded data** | Jira admins only. |
 | See the report | The space's admins and Jira admins, always. Anyone else only once a space admin lets them in. See [Who can see the reports](/settings/who-can-see-the-reports/). |
 | See numbers per person: the **People** report, names in the reports and the files | The space's admins, Jira admins, and anyone given **Can see user-level data**. |
-| Answer the reason box | The person who changed the date. |
+| See the **Slipwatch** panel on a work item, with who changed each due date and who gave each reason | Anyone who can see the work item, with or without access to the report. |
+| Answer the reason box | The person who changed the date. When work finishes late, the person who finished it. |
 | Add or correct a reason in the Slipwatch panel on a work item | Anyone who can see the work item. |
 | Add a reason in the report | With user-level data, on any change. With team-level data, only on your own changes. |
 | Change a locked due date with **Change due date** | Anyone who can edit the work item. See [Change a due date when it's locked](/enforce/change-a-due-date-when-its-locked/). |
 | Save views of the report page | Everyone who can see the report. Each person's views are their own. |
+
+</div>

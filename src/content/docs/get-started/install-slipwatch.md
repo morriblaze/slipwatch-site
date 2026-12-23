@@ -15,6 +15,11 @@ title: "Install Slipwatch"
 # as Atlassian Administration showed it in her test site that day, and as Atlassian's own help says
 # (support.atlassian.com/organization-administration/docs/managing-an-installed-app/, "View an app").
 # The Get Started entry in the ⋯ menu beside Slipwatch: seen again that day.
+# 23 Dec 2026 (the help read once more): the first page can take up to a minute (the app says so itself). The Next button opens the
+# page that the last line names.
+next:
+  link: /start-here/
+  label: Start here
 ---
 
 **Slipwatch is not on the Atlassian Marketplace yet.** These steps work from the day it is.
@@ -32,6 +37,8 @@ title: "Install Slipwatch"
 ## What happens next
 
 Slipwatch starts recording at once, in every space: who changes a due date, when, and by how many days. Nobody is asked anything yet: every space starts on **Watch**.
+
+The first time you open a Slipwatch page after the install, it can take up to a minute to load.
 
 Slipwatch's page **Get started with Slipwatch** shows the first steps. To open it, go to Atlassian Administration, select **Apps**, then **Sites**, then your site, then **Connected apps**. Open the **⋯** menu beside Slipwatch, and select **Get Started**.
 

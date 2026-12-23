@@ -2,9 +2,10 @@
 # The screens this page shows. Readers never see this list. When a screen changes,
 # search the help for its name to find the pages to update. Screenshot files use
 # the same names, for example report-empty.png.
-screens: [report-block-menu]
+screens: [report-block-menu-download]
 title: "Download and share the report"
 # Rewritten 7 Dec 2026 (step 9): Download CSV and Download all (CSV). Export, PDF and Copy link are gone.
+# 23 Dec 2026 (the help read once more): the ZIP's summary file.
 ---
 
 You can download the report's tables as CSV files. A CSV file opens in Excel, Google Sheets or any other spreadsheet.
@@ -20,7 +21,7 @@ The file holds the report's table, with the filters you set. The rows under each
 
 ## Download every report at once
 
-At the top of the page, select **Download all (CSV)**. You get one ZIP file (a file that holds several files) with a CSV file for each report the page shows.
+At the top of the page, select **Download all (CSV)**. You get one ZIP file (a file that holds several files) with a CSV file for each report the page shows. One more file, with **summary** in its name, holds the totals: how many work items, how many moves later and earlier, the target and more.
 
 ## Share the report
 

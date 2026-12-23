@@ -8,13 +8,14 @@ title: "How Slipwatch reads a space's history"
 # (master 48fce64): collector/backfill.js, report/resolver.js (the first open), settings/resolver.js (switch on,
 # Read again), settings/settings-rules.js (the messages, 15 minutes), report/read-rules.js (100,000 changes),
 # enforce/licence-check.js (paying again).
+# 23 Dec 2026 (the help read once more): what the settings say before the first read, once something is recorded.
 ---
 
 Jira keeps the history of every work item: each change, who made it and when. From the day it's installed, Slipwatch records due-date changes as they happen. The changes from before that, it reads from this history.
 
 ## When it reads
 
-- **The first time someone opens the report in a space**, if they can see the report. It doesn't read at install. Until the first read, the settings say **Slipwatch records new changes as they happen. Changes from before Slipwatch was installed haven't been read yet.**
+- **The first time someone opens the report in a space**, if they can see the report. It doesn't read at install. Until the first read, the settings say one of two things. With nothing recorded yet: **Slipwatch records new changes as they happen. Changes from before Slipwatch was installed haven't been read yet.** With changes recorded, for example: **3 due-date changes recorded.**
 - **When a paused space is switched back on.** It picks up the dates that moved while it was paused.
 - **When your subscription starts again** after it ended, in every space that isn't paused.
 - **When a space admin selects Read again** in the settings.

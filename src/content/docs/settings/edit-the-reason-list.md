@@ -5,11 +5,18 @@
 screens: [settings-reasons, settings-comment]
 title: "Edit the reason list"
 # Rewritten 7 Dec 2026 (step 9): Hide (was Retire), the new-space list, space admins can edit it.
+# 23 Dec 2026 (the help read once more): the limits. The Next button opens the page that the last line names.
+next:
+  link: /enforce/set-up-enforce/
+  label: Set up Enforce
 ---
 
 People choose one reason from this list when a due date moves. Reasons are grouped by type. Every space has its own list.
 
-**Before you begin:** you need to be a space admin of the space, or a Jira admin.
+**Before you begin:**
+
+- You need to be a space admin of the space, or a Jira admin.
+- A list can hold up to 12 types, with up to 25 reasons in each. Hidden ones don't count. A name can have up to 64 characters.
 
 1. In the space, go to **Space settings** > **Apps** > **Slipwatch** and scroll to **Reasons**.
 2. Change the list:
@@ -42,7 +49,7 @@ Renaming or hiding never changes a reason already given: it keeps the words it w
 
 ## Require a comment
 
-Under **Comment**, tick **Require a comment with every reason** if every reason must come with a few written words, for example in a regulated team. At first it's off: a reason from the list is enough. **Other** always needs a comment.
+Under **Comment**, tick **Require a comment with every reason** if every reason must come with a few written words, for example in a regulated team. At first it's off: a reason from the list is enough. **Other** always needs a comment. A comment can have up to 1,000 characters.
 
 <img src="/screenshots/settings-comment.png" width="450" height="48" alt="Under Comment: the tick box Require a comment with every reason, not ticked, and the note that Other always needs one.">
 

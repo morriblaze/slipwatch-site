@@ -5,6 +5,12 @@
 screens: [settings-mode-cards]
 title: "Turn on Ask"
 # Rewritten 7 Dec 2026 (step 9): a space starts on Watch; space admins can change it; where the box comes.
+# 23 Dec 2026 (the help read once more): the timeline does bring the box (it is tried in a real Jira every day), and so do the
+# backlog and the calendar, and a cleared date (both tried that day). Also here now: the question at a late finish, an
+# automation, the phone app, a notice for several spaces. The Next button opens the page that the last line names.
+next:
+  link: /settings/edit-the-reason-list/
+  label: Edit the reason list
 ---
 
 **Before you begin:** you need to be a space admin of the space, or a Jira admin.
@@ -14,7 +20,7 @@ title: "Turn on Ask"
 
    <img src="/screenshots/settings-mode-cards.png" width="652" height="255" alt="The three cards under When a due date changes: Watch, Ask (chosen, outlined) and Enforce.">
 
-From now on, when people change a due date in this space, Slipwatch asks them why. See [When Slipwatch asks you for a reason](/ask/when-slipwatch-asks-you-for-a-reason/), and below for the times it doesn't ask.
+From now on, when people change a due date in this space, Slipwatch asks them why. It also asks when someone finishes a work item after its due date. See [When Slipwatch asks you for a reason](/ask/when-slipwatch-asks-you-for-a-reason/), and below for the times it doesn't ask.
 
 Every space has its own settings. Repeat this in each space that should ask.
 
@@ -26,16 +32,16 @@ Every space has its own settings. Repeat this in each space that should ask.
 
 ## Where Ask asks
 
-The reason box opens when someone changes a due date on the work item, in the space's list, or on its board.
+The reason box opens when someone changes or clears a due date on the work item, or in the space's list, board, backlog, timeline or calendar.
 
 It doesn't always open:
 
 - When a work item gets its first due date, nothing moved, so there is nothing to ask.
-- A date dragged on the timeline may get no box.
-- When many due dates change at once, Slipwatch asks about one of them, then Jira shows a notice, for example **3 due dates changed at once**. Its **Open the report** button leads to the others.
-- Someone can select **Not now**.
+- When an automation changes a date, there is nobody to ask.
+- Jira's phone app doesn't show Slipwatch, so no box opens there.
+- When many due dates change at once, Slipwatch asks about one of them, then Jira shows a notice, for example **3 due dates changed at once**. Its **Open the report** button leads to the others. If they are in several spaces, there is no button: open the report in each space.
 
-A change with no reason waits. Anyone who can see the work item can add the reason later, in the Slipwatch panel on the work item. See [Fill in missing reasons](/ask/fill-in-missing-reasons/).
+People can skip the box with **Not now**. A change with no reason waits. Anyone who can see the work item can add the reason later, in the Slipwatch panel on the work item. See [Fill in missing reasons](/ask/fill-in-missing-reasons/).
 
 **Good to know:** while **Enforce** is on, **Watch** and **Ask** can't be chosen. To leave Enforce, unlock due dates first. See [Unlock due dates](/enforce/unlock-due-dates/).
 

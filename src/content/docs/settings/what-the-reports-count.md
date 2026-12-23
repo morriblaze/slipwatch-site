@@ -5,6 +5,8 @@
 screens: [settings-reports]
 title: "What the reports count"
 # New 7 Dec 2026 (step 9): the settings page's Reports section, field by field.
+# 23 Dec 2026 (the help read once more): Delivery and the question at the finish measure from two different dates (tried that day in
+# a real Jira), and the question is asked in Ask and Enforce only; when a comment is needed; the Trend's 4 weeks.
 ---
 
 These settings decide what the report counts in one space. Every space has its own.
@@ -19,7 +21,7 @@ These settings decide what the report counts in one space. Every space has its o
 ## Count changes from
 
 - **All time**: **Every recorded change counts.** This is how a space starts.
-- **From**, then a day: changes before that day are left out. Each work item's first planned date becomes the date it had on that day.
+- **From**, then a day: changes before that day are left out. Each work item's first planned date becomes the date it had on that day. The Trend needs 4 weeks of history: if that day is less than 4 weeks ago, the Trend stays empty until the 4 weeks have passed.
 
 Use **From** to start counting fresh, for example from the start of a new plan. Nothing is deleted: choose **All time** again to count everything.
 
@@ -30,7 +32,7 @@ The date you promised. The Trend report measures the end date against it.
 - **None**: **The Trend measures the end date against the first plan.**
 - **Date**, then the day you promised.
 
-The first target saves at once. When you change it later, Slipwatch asks **Why did the target move?**: choose a reason, add a comment if you like, and select **Save**. The change is recorded with your name, today's date and the reason, and the Trend lists it.
+The first target saves at once. When you change it later, Slipwatch asks **Why did the target move?**: choose a reason, add a comment, and select **Save**. The comment is optional, unless your space requires one or you chose **Other**. The change is recorded with your name, today's date and the reason, and the Trend lists it.
 
 ## Count as work items
 
@@ -48,7 +50,10 @@ The top of the report page says which one is on, for example **Counting work ite
 
 How close to its date a finished work item must be to count as on the date: **A finish counts as on the date up to 2 days early and up to 2 days late (calendar days).** Type other numbers in the two boxes, from 0 to 30.
 
-The **Delivery** report uses this, and so does the question at the finish: a work item that finishes later than this is asked about. See [When Slipwatch asks you for a reason](/ask/when-slipwatch-asks-you-for-a-reason/#when-work-finishes-late).
+Two things use this, and each measures from a different date:
+
+- The **Delivery** report measures from the work item's first planned date. See [Delivery](/watch/delivery/).
+- The question at the finish measures from the due date the work item has when it finishes. In a space that uses **Ask** or **Enforce**, Slipwatch asks why a work item finished later than this. See [When work finishes late](/ask/when-slipwatch-asks-you-for-a-reason/#when-work-finishes-late).
 
 ## Changes from before Slipwatch was installed
 

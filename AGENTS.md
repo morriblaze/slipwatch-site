@@ -71,10 +71,14 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
      every user above 5,000; the line under the bill, "$1.50 for each of your ... users.", above 100 users "That is ...
      per user."; the line "Every user above 100 costs less."), "Day 30" in the trial, the answer "What happens after the
      30 days?" ("$1.50 per user a month, with volume discounts") and the email to the Jira admin (`note`, "at most
-     $1.50").
+     $1.50"). The help says the price too, in the same words: `get-started/free-trial-and-subscription.md` (its first
+     line) and `help/faq.md` ("What does Slipwatch cost, and how long is the free trial?").
   4. Open the help page `order-slipwatch-if-you-pay-yearly.md`, and try its two links that need the listing: "Slipwatch's
      prices" must open the listing's Pricing tab, with **Annually** on it, and Atlassian's form must find Slipwatch under
      "Which apps do you want to include in your quote" (look only, send nothing).
+  5. Install Slipwatch from the shop on the clean test site and copy the lines of Atlassian's permission screen word for
+     word. `help/what-slipwatch-can-see-and-change.md` names only two of them: put each line beside the paragraph that
+     explains it. From the real screen, never from memory.
 - **The price answers two questions a first reader had** (22 Dec 2026). Free for a month or for good? "Forever": on
   the first screen, under the price's headline, beside the big "Free", on the trial's day 30 and in the questions. Why
   do 11 users cost $16.50? Under the bill: "$1.50 for each of your 11 users." Keep both answers when the words change,

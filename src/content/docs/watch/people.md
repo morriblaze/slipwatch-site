@@ -7,6 +7,7 @@ title: "People"
 # 8 Dec 2026: its own page, moved from "What the numbers mean" (checked against the app on 7 Dec). Picture and the big
 # number's example: the kit's FLT on master 48fce64, 8 Dec, made-up names.
 # 19 Dec 2026: the names beside the big number are gone from the app (the table under it names each person).
+# 23 Dec 2026 (the help read once more): the column First due dates set.
 ---
 
 **Before you begin:** People shows only with user-level data. With team-level data, it is hidden, because it puts a number next to a person's name. See [Who can see the reports](/settings/who-can-see-the-reports/).
@@ -22,7 +23,7 @@ Choose **Count by**:
 - **Who changed it**: the moves each person made. **Of which for someone else** counts the moves they made to someone else's work item.
 - **Assignee at the time**: the moves made to each person's work. **Of which by someone else** counts the moves someone else made.
 
-Select a person's arrow to see their moves split the other way.
+Select a person's arrow to see their moves split the other way. To see how many first due dates were set too, select **+** at the end of the headings and add **First due dates set**.
 
 A person whose Atlassian account was closed shows as **Former user**. See the [FAQ](/help/faq/#what-does-former-user-mean).
 

@@ -5,6 +5,11 @@
 screens: [panel-no-reason, report-add-reason]
 title: "Fill in missing reasons"
 # Rewritten 7 Dec 2026 (step 9): Changes with no reason, its pickers and Copy link are gone; Add sits in All due-date changes.
+# 23 Dec 2026 (the help read once more): a late finish that Delivery shows with a dash (tried that day in a real Jira). The Next
+# button opens the page that the last line names.
+next:
+  link: /watch/find-who-moved-a-deadline/
+  label: Find who moved a deadline
 ---
 
 You can add a missing reason in two places: on the work item, or in the report.
@@ -34,7 +39,7 @@ When every change has a reason, the panel says **Every change here has a reason.
 
    <img src="/screenshots/report-add-reason.png" width="784" height="262" alt="The All due-date changes table, filtered to No reason given: each row has an Add button in its Reason column. The first Add is outlined.">
 
-Late finishes with no reason are in **Delivery**: select **Add reason** in its **Reason** column.
+Late finishes with no reason are in **Delivery**: select **Add reason** in its **Reason** column. If you see a dash there, but the work item missed its due date, add the reason in the **Slipwatch** panel on the work item. Why that happens: [When the reason is a dash](/watch/delivery/#when-the-reason-is-a-dash).
 
 **Who sees Add:** with user-level data, you see it on every change that still needs a reason. With team-level data, only on your own changes, and **No reason** on the rest. See [Who can see the reports](/settings/who-can-see-the-reports/).
 

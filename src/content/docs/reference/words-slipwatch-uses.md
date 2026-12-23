@@ -6,6 +6,7 @@ screens: []
 title: "Words Slipwatch uses"
 # 8 Dec 2026 (the complete help). Each meaning is taken from the help page it links to (checked against the app on
 # 7 and 8 Dec). Keep them in step: a meaning that changes there changes here.
+# 23 Dec 2026 (the help read once more): FLT, Late, Left out, Move and Overdue added; Paused says what goes on under Enforce.
 ---
 
 **Ask**: the setting where Slipwatch asks people why they changed a due date. It never stops anyone. See [Turn on Ask](/ask/turn-on-ask/).
@@ -24,15 +25,25 @@ title: "Words Slipwatch uses"
 
 **First planned date**: a work item's first due date. Delivery measures each finish against it. See [Delivery](/watch/delivery/).
 
+**FLT**: the short name of Fleet Tracking, the made-up space in this help's examples and pictures. Jira puts a space's short name in front of the numbers of its work items, such as FLT-18. On your screen, you see your own space's name.
+
 **Former user**: someone whose Atlassian account was closed. See the [FAQ](/help/faq/#what-does-former-user-mean).
 
 **Jira admin**: someone who looks after the whole Jira site. Only a Jira admin can lock and unlock due dates, and delete recorded data. See [Who can do what](/reference/who-can-do-what/).
 
+**Late**: finished after its date, by more days than still count as **On the date**. The question at the finish measures from the due date the work item has on that day. The **Delivery** report measures from its first planned date. See [Delivery](/watch/delivery/#when-the-reason-is-a-dash).
+
+**Left out**: what the report shows beside a change marked **Correction**. No number counts it.
+
 **Lock**: taking the permission to change due dates away from people in a space, so only Slipwatch can change them. See [Set up Enforce](/enforce/set-up-enforce/#what-the-lock-changes).
+
+**Move**: a change from one due date to another. A first due date, or a due date taken away, is a change but not a move.
 
 **On the date**: a finish close enough to the date to count as on time. At first, up to 2 days early or 2 days late. See [What the reports count](/settings/what-the-reports-count/#on-the-date).
 
-**Paused**: Slipwatch is switched off in a space. Nothing new is recorded and nobody is asked, but everything recorded stays. See [Pause Slipwatch in a space](/settings/pause-slipwatch/).
+**Overdue**: still open, with a due date that has passed. See [Overdue](/watch/overdue/).
+
+**Paused**: Slipwatch is switched off in a space. Nothing new is recorded and nobody is asked, but everything recorded stays. One thing goes on: in a space that uses **Enforce**, people still change due dates with **Change due date**, and those changes are recorded. See [Pause Slipwatch in a space](/settings/pause-slipwatch/).
 
 **Reason** and **reason type**: why a date moved, chosen from the space's list. Reasons are grouped by type, such as **Scope** or **Capacity**. See [Edit the reason list](/settings/edit-the-reason-list/).
 

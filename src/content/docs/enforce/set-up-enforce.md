@@ -6,6 +6,9 @@ screens: [settings-enforce-card, wizard-review, wizard-done]
 title: "Set up Enforce"
 # Rewritten 7 Dec 2026 (step 9) from the Lock and Unlock boxes as they are today, with the message for the team.
 # 8 Dec 2026: Unlock has its own page; a lock made in Jira by hand (src/enforce/mode-rules.js, master 48fce64).
+# 23 Dec 2026 (the help read once more): Slipwatch must be running in the space (a lock in a paused space was tried that day in a
+# real Jira: nobody could change a date); the question at a late finish; which buttons a failed lock offers; the report's
+# line stays 14 days.
 ---
 
 Enforce locks due dates in a space. After the lock, a due date changes only through Slipwatch, and only with a reason.
@@ -15,6 +18,7 @@ Enforce locks due dates in a space. After the lock, a due date changes only thro
 - You need to be a Jira admin. A space admin sees **Only a Jira admin can lock due dates.**
 - Your Jira needs the Standard plan or higher. On the Free plan, Jira doesn't let anyone change permissions, so due dates can't be locked. **Watch** and **Ask** work on every plan.
 - Enforce is not available in team-managed spaces: they have no permissions to lock. **Watch** and **Ask** work as usual there.
+- Slipwatch must be running in the space. If it's paused, nobody can change a due date there after the lock. See [Pause Slipwatch in a space](/settings/pause-slipwatch/#switch-it-back-on).
 
 If your plan or your kind of space stops you, the **Enforce** card says **Not available** and tells you why.
 
@@ -42,13 +46,17 @@ Nothing else changes. **Unlock due dates** puts the permission back exactly as i
 
 4. Select **Lock due dates**. Jira may ask you once to allow Slipwatch to act on your behalf. Choose **Allow**.
 5. Keep the page open. Each step gets a tick as it finishes. It takes a few seconds.
-6. When the box says **Due dates in FLT are locked.**, copy the message under **Tell your team**, and send it to your team. Neither Jira nor Slipwatch tells them.
+6. Wait until the box says, for example, **Due dates in FLT are locked.** Then copy the message under **Tell your team**, and send it to your team. Neither Jira nor Slipwatch tells them.
 
    <img src="/screenshots/wizard-done.png" width="624" height="766" alt="The last screen, Done: Due dates in FLT are locked, who locked them and when, and Tell your team, with a message to send and the Copy button, outlined.">
 
 7. Select **Done**. The **Enforce** card now says **On**.
 
-If a step fails, Slipwatch stops there and says what it has done so far. Until the lock finishes, the space stays as it was, on **Watch** or **Ask**. Select **Try again** to carry on from where it stopped, or **Undo changes** to give back what was removed.
+If a step fails, Slipwatch stops there and says what it has done so far. Until the lock finishes, the space stays as it was, on **Watch** or **Ask**. The box then offers what fits:
+
+- **Try again** carries on from where it stopped.
+- **Undo changes** gives back what was removed. You see it only if something was.
+- If there is only **Close**, close the box and select **Lock due dates** again.
 
 If Jira's words name a field with a "deprecated type", Jira doesn't accept permission rules that use that field anymore. In the space's permission scheme, replace those rules with a group or a space role, then select **Try again**.
 
@@ -78,7 +86,8 @@ To copy it again later: on the **Enforce** card, select **Details**, then **Copy
 - **Watch** and **Ask** can't be chosen.
 - **Details** on the **Enforce** card shows who can change due dates, who the permission was removed from, the space's permission scheme, what else is blocked, and when Slipwatch checks.
 - Slipwatch checks the lock when the settings page opens, when you select **Check now**, when someone selects **Change due date**, and every hour.
-- If someone gives people the permission back in Jira, the space goes back to **Ask**. The settings page and the report say so.
+- When someone finishes a work item after its due date, Slipwatch asks why, as it does in **Ask**. See [When work finishes late](/ask/when-slipwatch-asks-you-for-a-reason/#when-work-finishes-late).
+- If someone gives people the permission back in Jira, the space goes back to **Ask**. The settings page says so, and for 14 days the report does too.
 
 ## Unlock due dates
 
@@ -86,9 +95,9 @@ To give people the permission back, a Jira admin selects **Unlock due dates** on
 
 ## If dates were locked outside Slipwatch
 
-If someone takes the permission to change due dates away in Jira's own settings while the space is on **Watch** or **Ask**, Slipwatch notices within the hour. It moves the space to **Enforce** by itself, so **Change due date** works. The **Enforce** card then says, for example, **Locked in FLT's permission scheme, not with Slipwatch.**
+If someone takes the permission to change due dates away in Jira's own settings while the space is on **Watch** or **Ask**, Slipwatch notices within the hour. It moves the space to **Enforce** by itself, so **Change due date** works. The **Enforce** card then says, for example, **Locked in FLT's permission scheme, not with Slipwatch.** If Slipwatch is paused in the space, this happens once it's switched back on.
 
-Slipwatch can't unlock a lock it didn't make. To unlock it, a Jira admin gives **Schedule issues** back in the space's permission scheme, to the people who should change due dates.
+Slipwatch can't unlock a lock it didn't make. To unlock it, see [Unlock due dates](/enforce/unlock-due-dates/#if-dates-were-locked-outside-slipwatch).
 
 ## If you stop paying for Slipwatch, or remove it
 

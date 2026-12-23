@@ -6,6 +6,7 @@ screens: [report-all-changes]
 title: "All due-date changes"
 # 8 Dec 2026: its own page, moved from "What the numbers mean" (checked against the app on 7 Dec; words unchanged).
 # The columns stay on "Get your first report" (WRITING.md, rule 9): this page links there.
+# 23 Dec 2026 (the help read once more): the columns that team-level data hides.
 ---
 
 All due-date changes lists every change to a due date in the space, one per row, newest first.
@@ -16,7 +17,7 @@ Beside it, a bar splits the work items: **Earlier**, **On their first date**, **
 
 <img src="/screenshots/report-all-changes.png" width="784" height="537" alt="The All due-date changes report: its headline, then a table with work item, summary, changed by, assignee, when, old date, new date, days moved and reason.">
 
-**The table** shows who changed each date, when, from which date to which, and the reason. Each column is explained in [Get your first report](/watch/get-your-first-report/#what-each-column-shows-in-all-due-date-changes). To add more columns, select **+** at the end of the headings.
+**The table** shows who changed each date, when, from which date to which, and the reason. Each column is explained in [Get your first report](/watch/get-your-first-report/#what-each-column-shows-in-all-due-date-changes). To add more columns, select **+** at the end of the headings. With [team-level data](/settings/who-can-see-the-reports/#the-two-levels), the table doesn't say who: **Changed by** and **Assignee** aren't there.
 
 A change with no reason shows **Add** in its **Reason** column: select it to give the reason. See [Fill in missing reasons](/ask/fill-in-missing-reasons/#in-the-report).
 

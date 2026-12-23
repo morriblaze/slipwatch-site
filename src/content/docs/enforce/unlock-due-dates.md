@@ -7,6 +7,8 @@ title: "Unlock due dates"
 # 8 Dec 2026: its own page, moved from "Set up Enforce" (checked against the app on 7 Dec; words unchanged), with the
 # card's words for a lock undone outside Slipwatch (src/enforce/mode-rules.js, master 48fce64).
 # 22 Dec 2026: Unlock goes on when Jira refuses someone, and names them (src/enforce/wizard.js, undoLock).
+# 23 Dec 2026 (the help read once more): a lock made in Jira by hand has no Unlock button (the card's own words); what the box says
+# when somebody is left out; an unlock while Slipwatch is paused (tried that day in a real Jira).
 ---
 
 Unlocking gives people back the permission to change due dates, so a space leaves **Enforce**.
@@ -21,9 +23,20 @@ Unlocking gives people back the permission to change due dates, so a space leave
 
 People get the permission to change due dates back, exactly as before the lock. The **Due date** field works again everywhere, and the space goes back to **Ask**. The space stays on its own copy of the permission scheme.
 
-If Jira can't give the permission back to someone, for example to a group that was deleted since the lock, everyone else still gets it. The box then says who didn't.
+If Slipwatch is paused in the space, people get the permission back, but the space goes back to **Ask** only when Slipwatch is switched on again. See [Pause Slipwatch in a space](/settings/pause-slipwatch/#switch-it-back-on).
+
+If Jira can't give the permission back to someone, everyone else still gets it. The box then says who didn't, and why:
+
+- **A person or a group that is no longer in Jira** can't get it back. If nobody else had it, the box says what to do.
+- **If the box offers Try again**, select it. If it fails again, give those people the permission by hand, in the space's permission scheme: the box has a link to it. You can also try again later: the **Enforce** card keeps an **Unlock due dates** button for them.
 
 From **Ask**, you can choose **Watch** if nobody should be asked anymore. See [Turn on Ask](/ask/turn-on-ask/#what-each-choice-does).
+
+## If dates were locked outside Slipwatch
+
+Someone can also lock due dates in Jira's own settings. Slipwatch can't unlock a lock it didn't make, so the **Enforce** card has no **Unlock due dates** button then. It says, for example, **To unlock, give people the permission to change due dates ("Schedule issues") back in FLT's permission scheme. FLT then goes back to Ask by itself.**
+
+On the card, a Jira admin selects **Open FLT's permission scheme** (with your space's name), and gives **Schedule issues** back to the people who should change due dates. Within the hour, the space goes back to **Ask**.
 
 ## If dates were unlocked outside Slipwatch
 

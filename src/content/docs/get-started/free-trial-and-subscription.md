@@ -13,15 +13,33 @@ title: "Free trial and subscription"
 # The bold message above "While it's paused" is the app's own words (src/licence-words.js) and stays as the app shows it.
 # 22 Dec 2026: two lines on a Jira that is paid by the year. Its facts are in order-slipwatch-if-you-pay-yearly.md.
 # The app's message says it too since the version after 4.0.0, with the same link (src/licence-words.js, ENDED_LINES).
+# 23 Dec 2026 (the help read once more): the price, the 30 days and who has to order stand at the top, and the link opens
+# Atlassian's page about an app's bill, not the front door of its help. Read that day on Atlassian's own pages:
+# www.atlassian.com/licensing/purchase-licensing (30 days free; paid monthly, the app goes on the next bill unless somebody
+# deactivates it; paid yearly, a quote and an order), understand-billing-for-cloud-apps (every user of Jira on the site
+# counts), cancel-a-subscription. The price line is agreed word for word. It stands in the FAQ and on the front page too:
+# AGENTS.md, "Launch day", step 3.
 ---
 
-Atlassian bills for Slipwatch, as for every app in its Marketplace. Slipwatch starts with a free trial. For prices, plans, invoices and licences, see [Atlassian's own help](https://support.atlassian.com/).
+**Free forever for up to 10 users. Bigger teams pay $1.50 per user a month, with volume discounts.**
+
+Every user of your Jira counts, not only the people who use Slipwatch. [See the price for your number of users](/#price).
+
+The first 30 days are a free trial. After that:
+
+- **With up to 10 users**, Slipwatch stays free.
+- **If you pay for Jira monthly**, Atlassian adds Slipwatch to your next bill. There's nothing to order.
+- **If you pay for Jira yearly**, someone has to order Slipwatch before the trial ends. See [Order Slipwatch if you pay for Jira yearly](/get-started/order-slipwatch-if-you-pay-yearly/).
+
+Atlassian bills for Slipwatch, as for every app in its Marketplace. How it works out the bill: [Understand billing for Marketplace apps](https://support.atlassian.com/subscriptions-and-billing/docs/understand-billing-for-cloud-apps/).
 
 ## Before the trial ends
 
 In the trial's last 7 days, Jira admins and space admins see a line on the report and on the settings page, for example **Slipwatch's free trial ends on 10 Dec 2026. Without a subscription, Slipwatch then pauses, and any due dates it locked are unlocked.** Nobody else sees it.
 
-If you pay for Jira yearly, don't wait for this line. Slipwatch doesn't go on your bill by itself: someone has to order it, and that takes time. See [Order Slipwatch if you pay for Jira yearly](/get-started/order-slipwatch-if-you-pay-yearly/).
+- **If you pay for Jira monthly** and want to keep Slipwatch, you don't have to do anything.
+- **If you pay for Jira yearly**, don't wait for this line. Slipwatch doesn't go on your bill by itself: someone has to order it, and that takes time.
+- **If you don't want to keep Slipwatch**, cancel it before the trial ends. See [Atlassian's help on deactivating a subscription](https://support.atlassian.com/subscriptions-and-billing/docs/cancel-a-subscription/).
 
 ## If the subscription ends
 

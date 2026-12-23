@@ -13,6 +13,8 @@ title: "How support works"
 # stays: the store page links here for how fast we reply, and three pages link to Logs. No Next button: it would be
 # the portal again.
 next: false
+# 23 Dec 2026 (the help read once more): the links on billing open the page they name, not the front door of Atlassian's help (both
+# pages read that day). The picture shows a real version number.
 ---
 
 The help pages and the [FAQ](/help/faq/) answer most questions. If yours isn't there, contact us.
@@ -45,10 +47,14 @@ Add a screenshot under **Attachments** if you can. The more exact you are, the f
 
 We work Monday to Friday, UK time.
 
+<div class="sentences">
+
 | Your request | First reply |
 |---|---|
 | **Critical**: Slipwatch can't be used, shows wrong numbers or has lost data | Within 1 working day. After that, a note every working day on where it stands. |
 | Everything else: other bugs, questions and ideas | Within 3 working days. |
+
+</div>
 
 A reply is not a fix. A bug with a way round it goes into the next fix. Smaller things are collected for a later version.
 
@@ -60,7 +66,12 @@ A site admin can turn this off. In Atlassian Administration, select **Apps**, th
 
 ## Billing and licences
 
-Atlassian bills for every app in its Marketplace. For invoices, plans and licences, use [Atlassian's own help](https://support.atlassian.com/). What Slipwatch does when a trial or a subscription ends: [Free trial and subscription](/get-started/free-trial-and-subscription/).
+Atlassian bills for every app in its Marketplace, so it answers questions about bills:
+
+- How it works out an app's bill: [Understand billing for Marketplace apps](https://support.atlassian.com/subscriptions-and-billing/docs/understand-billing-for-cloud-apps/).
+- Where your invoices are, and how to read one: [Understand your invoice](https://support.atlassian.com/subscriptions-and-billing/docs/understand-your-invoice/).
+
+What Slipwatch costs, and what it does when a trial or a subscription ends: [Free trial and subscription](/get-started/free-trial-and-subscription/).
 
 ## Your data
 

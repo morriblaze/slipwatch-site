@@ -5,9 +5,13 @@
 screens: [report-trend]
 title: "Trend"
 # 8 Dec 2026: its own page, moved from "What the numbers mean" (checked against the app on 7 Dec; words unchanged).
+# 23 Dec 2026 (the help read once more): the first 4 weeks; the line on a first plan past the target; no Split by epic in a space
+# that counts Epics.
 ---
 
 The Trend shows how the end date of the work has moved since the start. The line under its title says what it is for: **For work with an end date. If new work keeps coming in, the end date moves with it. Delivery is the report for that.**
+
+The Trend needs 4 weeks of history, counted from the space's first due-date change. Changes read from Jira's history count too. Until then it shows one line, for example **Trend appears once there are 4 weeks of history (on 20 Jan 2027).**
 
 Two words first:
 
@@ -20,7 +24,7 @@ Two words first:
 
 It says how far the end date has moved from the first plan, for example **+9 days** and **later than the first plan**. The line under it gives both dates, the work item that holds the end date now, and how many times the end date moved.
 
-If your space has a target date (the date you promised), the big number measures against the target instead, for example **later than the target**. A space admin sets it with **Set a target**, or **Change** once there is one. See [What the reports count](/settings/what-the-reports-count/#target-date).
+If your space has a target date (the date you promised), the big number measures against the target instead, for example **later than the target**. If the first plan was already later than the target, a line says so, for example **The first plan was already 19 days past the target.** A space admin sets the target with **Set a target**, or **Change** once there is one. See [What the reports count](/settings/what-the-reports-count/#target-date).
 
 ## The state
 
@@ -54,7 +58,7 @@ Two bars under it compare the **Last 4 weeks** with the **4 weeks before**.
 
 The table lists each move of the end date: **When**, **Days**, **End date**, **Work item**, **What happened** and **Reason**. **What happened** is one of these: **Due date moved later**, **Due date moved earlier**, **New work item with a later date**, **Finished before its date**, **Finished after its date** or **First due date set**.
 
-Tick **Split by epic** to see each epic on its own line, with its own end date and state, in the table **Each epic**. If the target has moved, **The target's moves** lists each change of the target, with its reason.
+Tick **Split by epic** (not offered in a space that [counts epics](/settings/what-the-reports-count/#count-as-work-items)) to see each epic on its own line, with its own end date and state, in the table **Each epic**. If the target has moved, **The target's moves** lists each change of the target, with its reason.
 
 The Trend follows only the **Parent** filter. See [Which filters each report follows](/watch/what-the-numbers-mean/#which-filters-each-report-follows).
 

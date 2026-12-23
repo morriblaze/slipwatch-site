@@ -5,6 +5,11 @@
 screens: [project-tab-slipwatch]
 title: "Start here"
 # Rewritten 7 Dec 2026 (step 9): the same steps as the app's own Get started page (src/get-started/words.js).
+# 23 Dec 2026 (the help read once more): who can open the settings, and what FLT is. The Next button goes on to the first
+# report: Install Slipwatch, the next page in the menu, sends its reader here.
+next:
+  link: /watch/get-your-first-report/
+  label: Get your first report
 ---
 
 Slipwatch is already recording. Since it was installed, it records every due-date change in every space: who changed the date, when, and by how many days. Nobody is asked anything yet.
@@ -21,7 +26,7 @@ The first time the report opens in a space, Slipwatch reads that space's older d
 
 ## 2. Set up the space
 
-In the space, go to **Space settings** > **Apps** > **Slipwatch**. Space admins can do this too.
+In the space, go to **Space settings** > **Apps** > **Slipwatch**. You need to be a space admin of the space, or a Jira admin.
 
 - **When a due date changes**: **Watch** only records. **Ask** also asks the person for a reason. **Enforce** locks due dates, so they change only with a reason. See [Turn on Ask](/ask/turn-on-ask/) and [Set up Enforce](/enforce/set-up-enforce/).
 - **Access**: who can see the reports. At first, only space admins and Jira admins can. See [Who can see the reports](/settings/who-can-see-the-reports/).
@@ -40,5 +45,7 @@ Every space has its own settings.
 - **"No date may change without a reason"**: [Set up Enforce](/enforce/set-up-enforce/)
 - **"Slipwatch asked me for a reason"**: [When Slipwatch asks you for a reason](/ask/when-slipwatch-asks-you-for-a-reason/)
 - **"I can't change a due date"**: [Change a due date when it's locked](/enforce/change-a-due-date-when-its-locked/)
+
+The examples and pictures in this help show a made-up space called Fleet Tracking, FLT for short. On your screen, you see your own space's name.
 
 Have a question? See the [FAQ](/help/faq/). A word you don't know? See [Words Slipwatch uses](/reference/words-slipwatch-uses/). Still stuck? <a href="https://morriblaze.atlassian.net/servicedesk/customer/portal/1" target="_blank" rel="noopener" aria-label="Contact support (opens in a new tab)">Contact support</a>.

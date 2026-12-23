@@ -6,11 +6,13 @@ screens: [project-tab-slipwatch, project-tabs-add-app, report-reading-history, r
 title: "Get your first report"
 # Rewritten 7 Dec 2026 (step 9) for the report as it is today: seven reports, the history read by itself.
 # 9 Dec 2026: each report's "How to read this report" (step 3); New date and Days moved say what a cleared date shows.
+# 23 Dec 2026 (the help read once more): the first page can take up to a minute; the columns that team-level data hides. The
+# picture of Jira's + menu shows Slipwatch's own icon.
 ---
 
 **Before you begin:** at first, only space admins and Jira admins can open the report. To let others in, see [Who can see the reports](/settings/who-can-see-the-reports/).
 
-1. Open your space and select the **Slipwatch** tab. With many tabs, it sits under **More**.
+1. Open your space and select the **Slipwatch** tab. With many tabs, it sits under **More**. The first time after the install, the page can take up to a minute to load.
 
    <img src="/screenshots/project-tab-slipwatch.png" width="749" height="116" alt="A Jira space's tabs, with the Slipwatch tab outlined.">
 
@@ -57,6 +59,8 @@ Each row is one due-date change, newest first.
 | **New date** | The due date after the change. A dash means it was cleared. |
 | **Days moved** | How far the date moved: a plus is later, a minus is earlier. **First due date set** means the work item got its first due date. **Due date cleared** means the date was removed. |
 | **Reason** | The reason type and the reason given. **Add** means nobody has given one yet: select it to add one. A first due date never waits for a reason: with none given, its cell is empty. With team-level data, you see **Add** only on your own changes, and **No reason** on the rest. **Left out** marks a Correction, which no number counts. |
+
+With [team-level data](/settings/who-can-see-the-reports/#the-two-levels), the **Changed by** and **Assignee** columns aren't there.
 
 More columns are a click away: select **+** at the end of the headings to add **Work type**, **Epic**, **Time**, **For someone else** or **Comment**. To arrange the page your way, see [Arrange the report page](/watch/arrange-the-report-page/).
 

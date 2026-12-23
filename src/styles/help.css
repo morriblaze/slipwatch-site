@@ -7,8 +7,10 @@
 	--sl-text-h4: var(--sl-text-lg);
 }
 
-/* Column names in tables stay on one line. */
+/* Column names in tables stay on one line. A first column that holds whole sentences must wrap, or it pushes the other
+   column out of sight: such a table stands inside <div class="sentences"> (WRITING.md). */
 .sl-markdown-content td:first-child { white-space: nowrap; }
+.sl-markdown-content .sentences td:first-child { white-space: normal; }
 
 /* The privacy page's box "Don't count my visits" (public/count.js). */
 .count {

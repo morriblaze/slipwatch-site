@@ -13,6 +13,14 @@ title: "FAQ"
 # (support.atlassian.com/organization-administration/docs/managing-an-installed-app/, "View an app").
 # 22 Dec 2026: one line on a Jira that is paid by the year, in the answer on the ended subscription; the question on an
 # email when a due date moves.
+# 23 Dec 2026 (the help read once more): the price and the trial have a question (the price line is agreed word for word: AGENTS.md,
+# "Launch day", step 3). Corrected: the pause in a space on Enforce, the timeline (it does bring the box), the Enforce
+# card's own words, a space locked by hand, the last 7 days of a trial. Added: the Trend's 4 weeks, Delivery's empty card,
+# the phone app, a first due date and somebody else's change. The Next button goes on to support: the next page in the
+# menu, What Slipwatch can see and change, sends its reader here.
+next:
+  link: /help/support/
+  label: How support works
 ---
 
 - [Why don't I see a Slipwatch tab?](#why-dont-i-see-a-slipwatch-tab)
@@ -30,6 +38,7 @@ title: "FAQ"
 - [Why does Jira's history say Slipwatch changed the date?](#why-does-jiras-history-say-slipwatch-changed-the-date)
 - [Why did the space go back to Ask?](#why-did-the-space-go-back-to-ask)
 - [Why did the space switch to Enforce by itself?](#why-did-the-space-switch-to-enforce-by-itself)
+- [What does Slipwatch cost, and how long is the free trial?](#what-does-slipwatch-cost-and-how-long-is-the-free-trial)
 - [What happens to locked due dates if we stop paying or remove Slipwatch?](#what-happens-to-locked-due-dates-if-we-stop-paying-or-remove-slipwatch)
 - [What does "Slipwatch's subscription has ended" mean?](#what-does-slipwatchs-subscription-has-ended-mean)
 - [Who can change Slipwatch's settings?](#who-can-change-slipwatchs-settings)
@@ -42,27 +51,31 @@ With many tabs, Slipwatch sits under **More**. If it isn't there either, select 
 
 ## Why can't I open the report?
 
-If the report says **You don't have access to Slipwatch's reports in this space.**, nobody has let you in yet. At first, only space admins and Jira admins can open it. Ask a space admin to add you: see [Who can see the reports](/settings/who-can-see-the-reports/).
+The report says **You don't have access to Slipwatch's reports in this space.** Nobody has let you in yet. At first, only space admins and Jira admins can open it. Ask a space admin to add you: see [Who can see the reports](/settings/who-can-see-the-reports/).
 
 ## Why is the report empty, or why are old changes missing?
 
 - **It's still reading.** The first time someone opens the report in a space, Slipwatch reads the space's older due-date changes from Jira's history. A blue message shows how far it has got. When it's done, the report fills in by itself. See [How Slipwatch reads a space's history](/watch/how-slipwatch-reads-history/).
 - **The space counts from a set day.** If the filter row shows **Counting from**, changes before that day are left out. See [What the reports count](/settings/what-the-reports-count/).
 - **Your filters match nothing.** Select **Clear filters**.
+- **The Trend needs 4 weeks of history.** Until then it shows one line, for example **Trend appears once there are 4 weeks of history (on 20 Jan 2027).** See [Trend](/watch/trend/).
+- **Delivery needs finished work.** It says **Nothing to show yet.** until a work item with a due date is finished.
 - **Old changes are still missing.** A space admin can select **Read again** in the settings. It never counts a change twice. See [How Slipwatch reads a space's history](/watch/how-slipwatch-reads-history/#if-it-stops).
 
 ## Why does the report say Slipwatch is paused?
 
-A space admin or a Jira admin paused Slipwatch in this space. Nothing new is recorded, and nobody is asked for a reason. Everything recorded before stays. To switch it back on, see [Pause Slipwatch in a space](/settings/pause-slipwatch/#switch-it-back-on).
+A space admin or a Jira admin paused Slipwatch in this space. Nothing new is recorded, and nobody is asked for a reason. Everything recorded before stays. One thing goes on: in a space that uses **Enforce**, people still change due dates with **Change due date**, and those changes are recorded with their reasons. To switch Slipwatch back on, see [Pause Slipwatch in a space](/settings/pause-slipwatch/#switch-it-back-on).
 
 ## Why didn't Slipwatch ask me for a reason?
 
 - The space is on **Watch**: nobody is asked. See [Turn on Ask](/ask/turn-on-ask/).
-- You dragged the date on the timeline. That may give no box.
-- You changed many due dates at once. Slipwatch asks about one of them, then Jira shows a notice that leads to the report.
+- It was the work item's first due date. Nothing moved, so there is nothing to ask.
+- Someone else changed the date, or an automation did. Slipwatch asks only the person who changes it.
+- You changed it in Jira's phone app. Slipwatch doesn't show there.
+- You changed many due dates at once. Slipwatch asks about one of them, then Jira shows a notice about the rest.
 - Slipwatch is paused in the space.
 
-A change with no reason still waits for one. See [Fill in missing reasons](/ask/fill-in-missing-reasons/).
+If the date did move, you can still add the reason. See [Fill in missing reasons](/ask/fill-in-missing-reasons/).
 
 ## Why are old changes waiting for a reason?
 
@@ -97,10 +110,10 @@ When a work item is deleted in Jira, Slipwatch deletes what it recorded about it
 The **Enforce** card says why:
 
 - **Only a Jira admin can lock due dates.** A space admin can't.
-- **On the Free plan, permissions can't be changed.** Locking needs Jira's Standard plan or higher.
-- **Team-managed spaces have no permissions to lock.**
+- **On the Free plan, permissions can't be changed, so due dates can't be locked. Upgrade to Standard or higher. Watch and Ask work on every plan.**
+- **Not available for team-managed spaces: they have no permissions to lock. Watch and Ask work as usual.**
 
-**Watch** and **Ask** work in all of these. See [Set up Enforce](/enforce/set-up-enforce/).
+See [Set up Enforce](/enforce/set-up-enforce/).
 
 ## Why does Jira's history say Slipwatch changed the date?
 
@@ -108,21 +121,29 @@ In a space that uses **Enforce**, Slipwatch writes the new due date for you, so 
 
 ## Why did the space go back to Ask?
 
-Someone gave people the permission to change due dates back in Jira, so due dates aren't locked anymore. Slipwatch checks every hour, and then switches the space back to **Ask** by itself. The settings page and the report say so. To lock due dates again, a Jira admin selects **Lock due dates**.
+Someone gave people the permission to change due dates back in Jira, so due dates aren't locked anymore. Slipwatch checks every hour, and then switches the space back to **Ask** by itself. If Slipwatch is paused in the space, this happens once it's switched back on. The settings page says so, and for 14 days the report does too. To lock due dates again, a Jira admin selects **Lock due dates**.
 
 ## Why did the space switch to Enforce by itself?
 
-Someone took the permission to change due dates away in Jira's own settings, so nobody could change a due date in the usual way. Slipwatch noticed within the hour and switched the space to **Enforce**, so **Change due date** works. See [Set up Enforce](/enforce/set-up-enforce/#if-dates-were-locked-outside-slipwatch).
+Someone took the permission to change due dates away in Jira's own settings, so nobody could change a due date in the usual way. Slipwatch noticed within the hour and switched the space to **Enforce**, so **Change due date** works. If Slipwatch is paused in the space, this happens once it's switched back on. See [Set up Enforce](/enforce/set-up-enforce/#if-dates-were-locked-outside-slipwatch).
+
+## What does Slipwatch cost, and how long is the free trial?
+
+**Free forever for up to 10 users. Bigger teams pay $1.50 per user a month, with volume discounts.** Every user of your Jira counts.
+
+The free trial is 30 days. If you pay for Jira monthly, Atlassian then adds Slipwatch to your next bill. If you pay for Jira yearly, someone has to order it before the trial ends. See [Free trial and subscription](/get-started/free-trial-and-subscription/).
 
 ## What happens to locked due dates if we stop paying or remove Slipwatch?
 
-Slipwatch unlocks them by itself, so people can change due dates again in the usual way. If it can't, a Jira admin can give the permission back in the space's permission scheme. See [Free trial and subscription](/get-started/free-trial-and-subscription/#if-the-subscription-ends) and [Remove Slipwatch](/get-started/remove-slipwatch/).
+Slipwatch unlocks the due dates it locked, by itself, so people can change them again in the usual way. If it can't, a Jira admin can give the permission back in the space's permission scheme.
+
+If someone locked them in Jira by hand, Slipwatch can't unlock them. They stay locked until a Jira admin gives the permission back in the space's permission scheme. See [Free trial and subscription](/get-started/free-trial-and-subscription/#if-the-subscription-ends) and [Remove Slipwatch](/get-started/remove-slipwatch/).
 
 ## What does "Slipwatch's subscription has ended" mean?
 
 Your site's Slipwatch subscription, or its free trial, has ended. **Slipwatch is paused on this site. Everything it recorded is kept.** A site admin can start it again in Atlassian Administration: select **Apps**, then **Sites**, then your site, then **Connected apps**. If you pay for Jira yearly, someone has to order it instead: see [Order Slipwatch if you pay for Jira yearly](/get-started/order-slipwatch-if-you-pay-yearly/).
 
-During a free trial, admins see when it ends, for example **Slipwatch's free trial ends on 10 Dec 2026. Without a subscription, Slipwatch then pauses, and any due dates it locked are unlocked.** See [Free trial and subscription](/get-started/free-trial-and-subscription/).
+In the last 7 days of a free trial, admins see when it ends, for example **Slipwatch's free trial ends on 10 Dec 2026. Without a subscription, Slipwatch then pauses, and any due dates it locked are unlocked.** See [Free trial and subscription](/get-started/free-trial-and-subscription/).
 
 ## Who can change Slipwatch's settings?
 

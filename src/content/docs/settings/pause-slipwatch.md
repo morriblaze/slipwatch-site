@@ -5,17 +5,23 @@
 screens: [settings-status-pause, settings-recorded-data]
 title: "Pause Slipwatch in a space"
 # New 7 Dec 2026 (step 9). Replaces "Choose which projects Slipwatch covers" (its address forwards here).
+# 23 Dec 2026 (the help read once more): what a pause does in a space with locked due dates. The page said the opposite.
+# Tried that day in a real Jira with the released version: locked, then paused; paused, then unlocked; paused, then locked;
+# and switched on again after each.
 ---
 
 Slipwatch runs in every space from the day it's installed. You can pause it in one space, and switch it back on at any time.
 
-**Before you begin:** you need to be a space admin of the space, or a Jira admin.
+**Before you begin:**
+
+- You need to be a space admin of the space, or a Jira admin.
+- If the space uses **Enforce**, unlock its due dates first. Pausing doesn't unlock them, and it doesn't stop **Change due date**: people still change due dates there with a reason, and Slipwatch still records it. See [Unlock due dates](/enforce/unlock-due-dates/).
 
 ## Pause a space
 
 1. In the space, go to **Space settings** > **Apps** > **Slipwatch**.
-2. Under **Status**, select the tick next to **Running in FLT.**
-3. Slipwatch asks **Pause Slipwatch in FLT?** and says what pausing means:
+2. Under **Status**, untick the box next to, for example, **Running in FLT.** In place of FLT, you see your own space's short name.
+3. Slipwatch asks, for example, **Pause Slipwatch in FLT?** and says what pausing means:
    - **While paused, nobody is asked for a reason.**
    - **Dates moved meanwhile come back, without reasons, when FLT is switched on again.**
    - **Everything recorded stays.**
@@ -26,11 +32,16 @@ Slipwatch runs in every space from the day it's installed. You can pause it in o
 
 While the space is paused, the report still shows everything recorded before, with a note at the top that Slipwatch is paused.
 
-**If due dates are locked:** unlock them before you pause. While Slipwatch is paused, nobody can change a locked due date, not even through Slipwatch. See [Unlock due dates](/enforce/unlock-due-dates/).
+**While the space is paused, don't lock or unlock its due dates:**
+
+- After a lock, nobody can change a due date there, not even through Slipwatch.
+- After an unlock, people can change due dates as usual again, but the **Slipwatch** panel keeps its **Change due date** button, and the box behind it refuses.
+
+If that has happened, switch Slipwatch back on. Within the hour, the space moves to **Enforce**, or back to **Ask**, by itself.
 
 ## Switch it back on
 
-Under **Status**, tick the box next to **Paused in FLT.** again. Slipwatch switches back on at once, without a question. It reads the space's history again and picks up the dates that moved while it was paused. They come back without reasons. Nothing is counted twice.
+Under **Status**, tick the box next to, for example, **Paused in FLT.** Slipwatch switches back on at once, without a question. It reads the space's history again and picks up the dates that moved while it was paused. They come back without reasons. Nothing is counted twice.
 
 ## Delete what Slipwatch recorded
 
