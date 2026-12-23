@@ -20,6 +20,7 @@ title: "Install Slipwatch"
 next:
   link: /start-here/
   label: Start here
+prev: false
 ---
 
 **Slipwatch is not on the Atlassian Marketplace yet.** These steps work from the day it is.

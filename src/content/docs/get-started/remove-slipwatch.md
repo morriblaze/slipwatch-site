@@ -15,11 +15,15 @@ title: "Remove Slipwatch"
 # (support.atlassian.com/organization-administration/docs/managing-an-installed-app/, "View an app").
 # View app details, then Uninstall (its button at the top right): seen that day.
 # 23 Dec 2026 (the help read once more): a space locked in Jira by hand stays locked after the removal.
+# The same day, after a strict check: the two choices for a paid app, read that day on Atlassian's page (managing-an-installed-app,
+# "Uninstall an app"). Nobody has seen that screen yet: AGENTS.md, "Launch day".
 ---
 
 **Before you begin:** Atlassian lets an organization admin or a site admin remove (uninstall) apps.
 
 ## Before you remove it
+
+Do this while your free trial or subscription still runs. Once it has ended, nobody can download the reports or delete recorded data.
 
 1. **Unlock due dates** in every space that uses **Enforce**. See [Unlock due dates](/enforce/unlock-due-dates/). Slipwatch also tries to unlock them by itself as it's removed, but it has less than a minute then, and no way to tell you if something went wrong. If someone locked a space's due dates in Jira by hand, Slipwatch can't unlock them, so nobody could change them after the removal. See [If dates were locked outside Slipwatch](/enforce/unlock-due-dates/#if-dates-were-locked-outside-slipwatch).
 2. **Download the reports** you want to keep. See [Download and share the report](/watch/share-the-report/).
@@ -28,6 +32,11 @@ title: "Remove Slipwatch"
 ## Remove it
 
 Go to Atlassian Administration, select **Apps**, then **Sites**, then your site, then **Connected apps**. Beside Slipwatch, select **View app details**, then **Uninstall**. Atlassian's own steps are in [Atlassian's help on managing an installed app](https://support.atlassian.com/organization-administration/docs/managing-an-installed-app/).
+
+If you pay for Slipwatch, Atlassian then lets you choose:
+
+- **Uninstall immediately** removes Slipwatch now. You lose the rest of the subscription.
+- **Suspend app** cancels the subscription at the end of the billing period. Atlassian removes Slipwatch 60 days after that.
 
 ## What stays, and what goes
 

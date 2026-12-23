@@ -23,7 +23,7 @@ Choose **Count by**:
 - **Who changed it**: the moves each person made. **Of which for someone else** counts the moves they made to someone else's work item.
 - **Assignee at the time**: the moves made to each person's work. **Of which by someone else** counts the moves someone else made.
 
-Select a person's arrow to see their moves split the other way. To see how many first due dates were set too, select **+** at the end of the headings and add **First due dates set**.
+Select a person's name to filter the page by that person. Select their arrow to see their moves split the other way. To see how many first due dates were set too, select **+** at the end of the headings and add **First due dates set**.
 
 A person whose Atlassian account was closed shows as **Former user**. See the [FAQ](/help/faq/#what-does-former-user-mean).
 

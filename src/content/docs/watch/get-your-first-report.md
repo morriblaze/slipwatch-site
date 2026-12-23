@@ -16,7 +16,7 @@ title: "Get your first report"
 
    <img src="/screenshots/project-tab-slipwatch.png" width="749" height="116" alt="A Jira space's tabs, with the Slipwatch tab outlined.">
 
-   No tab? Select **+** at the end of the space's tabs. Under **Apps**, select **Slipwatch**, then **Add to navigation**.
+   No tab? A space admin can add it for everyone: select **+** at the end of the space's tabs. Under **Apps**, select **Slipwatch**, then **Add to navigation**.
 
    <img src="/screenshots/project-tabs-add-app.png" width="269" height="162" alt="The bottom of Jira's + menu: Slipwatch, outlined, under Apps.">
 
@@ -30,7 +30,7 @@ title: "Get your first report"
 
    - [**Trend**](/watch/trend/): where the end date of the work stands against the first plan.
    - [**Delivery**](/watch/delivery/): whether finished work finished early, on the date or late.
-   - [**All due-date changes**](/watch/all-due-date-changes/): every change, one per row.
+   - [**All due-date changes**](/watch/all-due-date-changes/): due-date changes, one per row.
    - [**Overdue**](/watch/overdue/): open work items past their due date.
    - [**Changes by reason**](/watch/changes-by-reason/): why dates moved.
    - [**Most moved**](/watch/most-moved/): the work items, epics or work types whose dates moved most.
@@ -50,7 +50,7 @@ Each row is one due-date change, newest first.
 
 | Column | What it shows |
 |---|---|
-| **Work item** | The work item whose due date changed. Select it to open the work item. |
+| **Work item** | The work item whose due date changed. For a subtask, it shows the parent. Select it to open the work item. |
 | **Summary** | The work item's summary. |
 | **Changed by** | The person who changed the date. |
 | **Assignee** | Who the work item was assigned to when the date changed. |
@@ -58,7 +58,7 @@ Each row is one due-date change, newest first.
 | **Old date** | The due date before the change. A dash means it had none. |
 | **New date** | The due date after the change. A dash means it was cleared. |
 | **Days moved** | How far the date moved: a plus is later, a minus is earlier. **First due date set** means the work item got its first due date. **Due date cleared** means the date was removed. |
-| **Reason** | The reason type and the reason given. **Add** means nobody has given one yet: select it to add one. A first due date never waits for a reason: with none given, its cell is empty. With team-level data, you see **Add** only on your own changes, and **No reason** on the rest. **Left out** marks a Correction, which no number counts. |
+| **Reason** | The reason type and the reason given. **Add** means nobody has given one yet: select it to add one. A first due date never waits for a reason: with none given, its cell is empty. With team-level data, you see **Add** only on your own changes, and **No reason** on the rest. **Left out** marks a Correction, which doesn't count as a move. |
 
 With [team-level data](/settings/who-can-see-the-reports/#the-two-levels), the **Changed by** and **Assignee** columns aren't there.
 

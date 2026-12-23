@@ -28,7 +28,7 @@ Every space has its own settings. Repeat this in each space that should ask.
 
 - **Watch**: **Nobody is asked. Slipwatch only reports.** Every space starts on Watch.
 - **Ask**: **Asks the person for a reason when they change a date on the work item. Never forces one.**
-- **Enforce**: locks due dates, so they change only with a reason. See [Set up Enforce](/enforce/set-up-enforce/).
+- **Enforce**: locks due dates, so people can change them only with a reason. See [Set up Enforce](/enforce/set-up-enforce/).
 
 ## Where Ask asks
 

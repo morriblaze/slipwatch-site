@@ -39,7 +39,7 @@ A tick applies at once: there is no Apply button. Each filter you set shows as a
 
 | Filter | What it keeps |
 |---|---|
-| **Assignee** | Work assigned to these people. In the reports about changes, it means who had the work item when its date changed. |
+| **Assignee** | Work assigned to these people. In the reports about changes, it means who had the work item when its date changed. In **Delivery**, it means who had it when it finished. |
 | **Changed by** | Changes these people made. |
 | **Work type** | Work items of these types, for example Task or Bug. |
 | **Parent** | Work items under these parents, for example an epic. Type a name or key to find one. |
@@ -55,7 +55,7 @@ With team-level data, **Assignee** and **Changed by** are not offered, because t
 ## Filter one report only
 
 1. On the report, select **⋯**, then **Filter this report**.
-2. A row marked **This report** opens under its title. Choose its filters there. **More filters** holds **Days moved** and **Reason**.
+2. A row marked **This report** opens under its title. Choose its filters there. In the reports about changes, **More filters** holds **Days moved** and **Reason**.
 
 The report's own filters win over the page's. The page then says, for example, **1 report uses its own filters:** and names the report. To go back to the page's filters, select **Use page filters** in the report's row.
 

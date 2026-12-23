@@ -17,10 +17,12 @@ At first, only space admins and Jira admins can open a space's Slipwatch report.
 
 | Level | What it shows |
 |---|---|
-| **Can see team-level data** | **Team totals only. Nothing about any single person.** Every report shows totals for the whole team. No number is ever shown next to a person's name: no **People** report, no **Assignee** or **Changed by** filter, no **Changed by** or **Assignee** column in **All due-date changes** and **Overdue**, and no **Set by** or **Assignee at finish** in **Delivery**. |
+| **Can see team-level data** | **Team totals only. Nothing about any single person.** Every report shows totals for the whole team. No number is ever shown next to a person's name: no **People** report, no **Assignee** or **Changed by** filter, and no column that names a person, such as **Changed by**, **Assignee** or **Set by**. |
 | **Can see user-level data** | **Also numbers per person: who moved which date and how often.** The same reports, with the numbers by person. |
 
 Space admins and Jira admins always see user-level data.
+
+**On Jira's Free plan, everyone may be a space admin.** If your Jira has always been on the Free plan, Jira makes everyone an admin of every space. So everyone sees user-level data, and the choices on this page change nothing. To limit who sees what, your Jira needs the Standard plan or higher.
 
 **These levels are only about the report.** The **Slipwatch** panel on a work item is separate: everyone who can see the work item sees there who changed each due date, and who gave each reason. Jira's own history of the work item shows who changed a date too.
 

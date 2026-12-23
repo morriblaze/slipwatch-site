@@ -20,7 +20,7 @@ Open a space and select the **Slipwatch** tab. With many tabs, it sits under **M
 
 <img src="/screenshots/project-tab-slipwatch.png" width="749" height="116" alt="A Jira space's tabs: Summary, Timeline, Kanban board, Calendar, List, Forms and Slipwatch. The Slipwatch tab is outlined.">
 
-Still no tab? Select **+** at the end of the space's tabs, then **Slipwatch** under **Apps**, then **Add to navigation**.
+Still no tab? A space admin can add it for everyone: select **+** at the end of the space's tabs, then **Slipwatch** under **Apps**, then **Add to navigation**.
 
 The first time the report opens in a space, Slipwatch reads that space's older due-date changes from its history. See [Get your first report](/watch/get-your-first-report/).
 
@@ -28,7 +28,7 @@ The first time the report opens in a space, Slipwatch reads that space's older d
 
 In the space, go to **Space settings** > **Apps** > **Slipwatch**. You need to be a space admin of the space, or a Jira admin.
 
-- **When a due date changes**: **Watch** only records. **Ask** also asks the person for a reason. **Enforce** locks due dates, so they change only with a reason. See [Turn on Ask](/ask/turn-on-ask/) and [Set up Enforce](/enforce/set-up-enforce/).
+- **When a due date changes**: **Watch** only records. **Ask** also asks the person for a reason. **Enforce** locks due dates, so people can change them only with a reason. See [Turn on Ask](/ask/turn-on-ask/) and [Set up Enforce](/enforce/set-up-enforce/).
 - **Access**: who can see the reports. At first, only space admins and Jira admins can. See [Who can see the reports](/settings/who-can-see-the-reports/).
 - **Reasons**: the list people choose from. See [Edit the reason list](/settings/edit-the-reason-list/).
 

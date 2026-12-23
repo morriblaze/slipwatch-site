@@ -38,44 +38,46 @@ Three bars under it count **Early**, **On the date** and **Late**.
 |---|---|
 | **Work item** or **Work type** | A work type, for example **Bug**. |
 | **Epic** | An epic, or **No epic**. |
-| **Reason** | The reason with the most late finishes, or **No reason yet**. Under **Too loose**, a work type. |
+| **Reason** | The reason with the most late finishes, or **No reason yet** when none has a reason. Under **Too loose**, a work type. |
 
-**Nothing** means no group has work off its date. Under **Too few to judge**, it says **not yet**.
+**Nothing** means no group has work off its date. By **Reason**, it means the table has no late finish. Under **Too few to judge**, it says **not yet**.
 
 ## The tiles and the chart
 
-**The three tiles**: **On the date** (how many of the finished work items), **Furthest from its date** (the one that finished furthest from its first planned date) and **No due date** (finished work items the chart can't see).
+**The three tiles**: **Furthest from its date** (the work item that finished furthest from its first planned date), **On the date** (how many of the finished work items) and **No due date** (finished work items the chart can't see).
 
-**The chart**: each dot is one finished work item. Above the line, it finished late. Below it, early. The line through each month is that month's typical gap.
+**The chart**: each dot is one finished work item. Above the line, it finished late. Below it, early. The line through each month is that month's typical gap. The chart shows the last 12 months at most. The numbers count all finished work.
 
 ## The table
 
-The table follows **By**: **Work item**, **Epic** (not offered in a space that [counts epics](/settings/what-the-reports-count/#count-as-work-items)), **Work type** or **Reason**. By **Work item**, it has these columns:
+The table follows **By**: **Work item**, **Epic** (not offered when [**Count as work items**](/settings/what-the-reports-count/#count-as-work-items) is **Epics**), **Work type** or **Reason**. By **Work item**, it has these columns:
 
 | Column | What it shows |
 |---|---|
-| **First planned date** | The work item's first due date. |
-| **Set by** | Who set that first date. **Not recorded** means Jira kept no record of it, for example because the date was set while the work item was being created. |
+| **First planned date** | The work item's first due date, even if it was typed by mistake and put right later. |
+| **Set by** | Who set that first date. **Not recorded** means Slipwatch has no record of it, for example because the date was set while the work item was being created, or before the day in **Count changes from**. |
 | **Assignee at finish** | Who had the work item when it finished. **Unassigned** means nobody had it. A dash means Slipwatch hasn't read it yet: a space admin can select **Read again** in the settings. |
 | **Finished on** | The day it finished. |
 | **Days from first plan** | How far from its first planned date it finished. |
 | **Result** | **Early**, **On the date** or **Late**. |
-| **Reason** | Why a late finish was late. **No reason yet** means nobody has said. Select **Add reason** to give one. With user-level data, you see it on every **No reason yet**. With team-level data, only on your own. What a dash means: [see below](#when-the-reason-is-a-dash). |
+| **Reason** | Why a late finish was late. **No reason yet** means nobody has said. Select **Add reason** to give one. With user-level data, you see it on every **No reason yet**. With team-level data, only where you finished the work item yourself. What a dash means: [see below](#when-the-reason-is-a-dash). |
 
 With [team-level data](/settings/who-can-see-the-reports/#the-two-levels), **Set by** and **Assignee at finish** aren't there.
 
 By **Epic** or **Work type**, each row is one group: how many work items **Finished**, how many of them **Early**, **On the date** and **Late**, and when they **Typically** finished. Select a row's arrow to see its work items.
 
-By **Reason**, the table counts late finishes only: one row per reason type, how many were **Late**, and how late they **Typically** were. The line above it says, for example, **12 late finishes · 9 with a reason**.
+By **Reason**, the table counts late finishes only: one row per reason type, and **No reason yet** at the end, with how many were **Late** and how late they **Typically** were. Select a type's arrow to see its reasons. The line above the table says, for example, **12 late finishes · 9 with a reason**.
 
 Delivery follows only the **Assignee**, **Work type**, **Parent** and **Work items** filters. See [Which filters each report follows](/watch/what-the-numbers-mean/#which-filters-each-report-follows).
 
 ## When the reason is a dash
 
-Most dashes mean that the work item didn't finish late. Two kinds of row can look odd. Delivery measures against the first planned date, but [the question at the finish](/ask/when-slipwatch-asks-you-for-a-reason/#when-work-finishes-late) measures against the due date the work item has when it finishes:
+Most dashes mean that the work item didn't finish late. Some rows can look odd. Delivery measures against the first planned date, but [the question at the finish](/ask/when-slipwatch-asks-you-for-a-reason/#when-work-finishes-late) measures against the due date the work item has when it finishes:
 
-- **Late, with a dash**: the date had moved later, and the work finished in time for the new date. It met its due date, so nobody was asked why.
+- **Late, with a dash**: the date had moved later, and the work finished by the new date, or close enough to it to count as **On the date**. Or the due date had been taken away. So nobody was asked why.
 - **Early** or **On the date**, although Slipwatch asked why it was late: the date had moved earlier, and the work missed the new date. The reason is in the **Slipwatch** panel on the work item. If there is none yet, you can add it there.
+
+Rows can also look odd after a space admin changes [**On the date**](/settings/what-the-reports-count/#on-the-date) in the settings. Delivery uses the new numbers at once, for all finished work. Slipwatch doesn't go back to ask about work that had already finished.
 
 So the **Late** bar can count more work items than the table by **Reason**.
 

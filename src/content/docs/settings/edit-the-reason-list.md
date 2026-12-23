@@ -32,7 +32,7 @@ Each change saves at once, and Jira shows **Saved**. The reason box shows the ne
 
 Renaming or hiding never changes a reason already given: it keeps the words it was saved with.
 
-**Correction** can be renamed, but not hidden. It marks a date that was typed by mistake, and the report leaves those changes out of every number. Its type shows **Not counted**.
+**Correction** can be renamed, but not hidden. It marks a date that was typed by mistake. The reports don't count those changes as moves, so its type shows **Not counted**.
 
 ## The list a new space starts with
 

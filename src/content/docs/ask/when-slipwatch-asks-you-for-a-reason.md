@@ -18,7 +18,7 @@ When you change or clear a due date in a space that uses **Ask**, a box opens in
 
 2. Under **Reason**, select **Choose a reason**, then the reason that fits. Reasons are grouped by type, such as **Scope**, **Capacity** and **External**.
 
-   Choose **Correction** if the date was typed by mistake and nothing really moved. A Correction is left out of every number in the report.
+   Choose **Correction** if the date was typed by mistake and nothing really moved. A Correction doesn't count as a move. If you moved a date by mistake and then put it right, give both changes this reason.
 
 3. Under **Comment**, add a few words if they help. A comment is optional, unless your space requires one or you chose **Other**.
 4. Select **Save reason**. The box closes, and Jira shows **Reason saved**.
@@ -38,6 +38,8 @@ When you finish a work item after its due date, in a space that uses **Ask** or 
 <img src="/screenshots/reason-box-finish.png" width="271" height="108" alt="The top of the reason box for a late finish: Finished 5 days late, then FLT-12, due 12 Oct, finished 17 Oct.">
 
 A work item that finishes up to 2 days late counts as on the date, so Slipwatch doesn't ask. A space admin can change those 2 days. See [What the reports count](/settings/what-the-reports-count/).
+
+If several work items finish late at once, Slipwatch asks about one of them only. After it, Jira shows a notice, for example **3 late work items finished at once**. Add the other reasons in the **Delivery** report.
 
 ## Good to know
 

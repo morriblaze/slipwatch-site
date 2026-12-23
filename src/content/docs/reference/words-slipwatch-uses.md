@@ -11,13 +11,13 @@ title: "Words Slipwatch uses"
 
 **Ask**: the setting where Slipwatch asks people why they changed a due date. It never stops anyone. See [Turn on Ask](/ask/turn-on-ask/).
 
-**Correction**: the reason for a date typed by mistake. A change marked Correction is left out of every number. See [Edit the reason list](/settings/edit-the-reason-list/).
+**Correction**: the reason for a date typed by mistake. A change marked Correction doesn't count as a move. See [Edit the reason list](/settings/edit-the-reason-list/).
 
 **Due-date change**: any change to a work item's **Due date** field in Jira. Slipwatch records who made it, when, the old and new date, and the reason once someone gives one.
 
 **End date**: the latest date in the work: the latest due date of the open work items, or the day the last one finished. See [Trend](/watch/trend/).
 
-**Enforce**: the setting where due dates are locked, so they change only through Slipwatch, with a reason. See [Set up Enforce](/enforce/set-up-enforce/).
+**Enforce**: the setting where due dates are locked, so people can change them only through Slipwatch, with a reason. See [Set up Enforce](/enforce/set-up-enforce/).
 
 **First due date**: the first date a work item gets. Nothing moved, so it adds no days. See the [FAQ](/help/faq/#why-does-a-first-due-date-count-as-a-change-but-add-no-days).
 
@@ -33,9 +33,9 @@ title: "Words Slipwatch uses"
 
 **Late**: finished after its date, by more days than still count as **On the date**. The question at the finish measures from the due date the work item has on that day. The **Delivery** report measures from its first planned date. See [Delivery](/watch/delivery/#when-the-reason-is-a-dash).
 
-**Left out**: what the report shows beside a change marked **Correction**. No number counts it.
+**Left out**: what the report shows beside a change marked **Correction**. It doesn't count as a move.
 
-**Lock**: taking the permission to change due dates away from people in a space, so only Slipwatch can change them. See [Set up Enforce](/enforce/set-up-enforce/#what-the-lock-changes).
+**Lock**: taking the permission to change due dates away from people in a space, so they can change them only through Slipwatch. See [Set up Enforce](/enforce/set-up-enforce/#what-the-lock-changes).
 
 **Move**: a change from one due date to another. A first due date, or a due date taken away, is a change but not a move.
 

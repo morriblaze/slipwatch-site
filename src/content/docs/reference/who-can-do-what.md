@@ -12,6 +12,8 @@ title: "Who can do what"
 
 In Jira, a **Jira admin** looks after the whole site, and a **space admin** looks after one space. Slipwatch follows those roles.
 
+**On Jira's Free plan, everyone may be a space admin.** If your Jira has always been on the Free plan, Jira makes everyone an admin of every space. So everyone can do there what a space admin can do. To limit that, your Jira needs the Standard plan or higher.
+
 <div class="sentences">
 
 | What | Who can do it |

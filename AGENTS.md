@@ -79,6 +79,10 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
   5. Install Slipwatch from the shop on the clean test site and copy the lines of Atlassian's permission screen word for
      word. `help/what-slipwatch-can-see-and-change.md` names only two of them: put each line beside the paragraph that
      explains it. From the real screen, never from memory.
+  6. On the same clean site, once the app is paid for or its trial is over, look at Atlassian's own screens under
+     **Connected apps**: what to select to start Slipwatch again (`get-started/free-trial-and-subscription.md`, "Start
+     again", and the answer on the ended subscription in `help/faq.md` stop at **Connected apps**), and the two choices
+     when a paid app is removed (`get-started/remove-slipwatch.md`, "Remove it", takes them from Atlassian's page).
 - **The price answers two questions a first reader had** (22 Dec 2026). Free for a month or for good? "Forever": on
   the first screen, under the price's headline, beside the big "Free", on the trial's day 30 and in the questions. Why
   do 11 users cost $16.50? Under the bill: "$1.50 for each of your 11 users." Keep both answers when the words change,

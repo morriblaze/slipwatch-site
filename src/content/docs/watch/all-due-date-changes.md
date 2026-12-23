@@ -9,7 +9,7 @@ title: "All due-date changes"
 # 23 Dec 2026 (the help read once more): the columns that team-level data hides.
 ---
 
-All due-date changes lists every change to a due date in the space, one per row, newest first.
+All due-date changes lists the due-date changes of the work items the space counts, one per row, newest first. At first, an epic's own date changes are left out. A space admin chooses what counts: see [Count as work items](/settings/what-the-reports-count/#count-as-work-items).
 
 **The big number** is the share of work items whose due date is now later than first planned, for example **49%**, **later than first planned** and **33 of 68 work items**.
 

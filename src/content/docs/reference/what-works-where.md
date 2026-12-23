@@ -25,13 +25,13 @@ title: "What works where"
 ## What Slipwatch watches
 
 - **Jira's Due date field only.** Other dates, such as a start date, sprint dates or your own date fields, are not watched.
-- **Every space of these kinds**, from the day Slipwatch is installed, spaces made later too, unless a space is paused. A space made later may need its Slipwatch tab added: see the [FAQ](/help/faq/#why-dont-i-see-a-slipwatch-tab).
+- **Every software, business and service space**, from the day Slipwatch is installed, spaces made later too, unless a space is paused. A space made later may need its Slipwatch tab added: see the [FAQ](/help/faq/#why-dont-i-see-a-slipwatch-tab).
 - **Changes from before the install**, read from Jira's history. See [How Slipwatch reads a space's history](/watch/how-slipwatch-reads-history/).
 
 ## Work items
 
 - **Epics and the work items under them** count as **Count as work items** says. See [What the reports count](/settings/what-the-reports-count/#count-as-work-items).
-- **Subtasks** never count as work items of their own. A subtask's date changes count as its parent's, under the parent's epic.
+- **Subtasks** never count as work items of their own. A subtask's date changes count as its parent's, under the parent's epic. In a space that counts **Epics** only, they are left out.
 - **Levels above epics**, such as initiatives on Jira's top plans, are never counted.
 - **A deleted work item** is deleted from Slipwatch too, with its changes and reasons.
 

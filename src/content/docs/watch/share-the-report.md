@@ -17,7 +17,7 @@ You can download the report's tables as CSV files. A CSV file opens in Excel, Go
 
    <img src="/screenshots/report-block-menu-download.png" width="244" height="182" alt="A report's ⋯ menu: Filter this report, Download CSV (outlined) and Hide this report.">
 
-The file holds the report's table, with the filters you set. The rows under each arrow are in the file too, whether you opened them on screen or not.
+The file holds the report's table, with the filters you set. The rows under each arrow are in the file too, whether you opened them on screen or not, and so are the columns you hid. The Trend's file always lists the moves of the end date, even with **Split by epic** ticked.
 
 ## Download every report at once
 

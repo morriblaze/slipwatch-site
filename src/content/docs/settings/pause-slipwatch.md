@@ -15,7 +15,7 @@ Slipwatch runs in every space from the day it's installed. You can pause it in o
 **Before you begin:**
 
 - You need to be a space admin of the space, or a Jira admin.
-- If the space uses **Enforce**, unlock its due dates first. Pausing doesn't unlock them, and it doesn't stop **Change due date**: people still change due dates there with a reason, and Slipwatch still records it. See [Unlock due dates](/enforce/unlock-due-dates/).
+- If the space uses **Enforce**, a Jira admin unlocks its due dates first. Pausing doesn't unlock them, and it doesn't stop **Change due date**: people still change due dates there with a reason, and Slipwatch still records it. See [Unlock due dates](/enforce/unlock-due-dates/).
 
 ## Pause a space
 

@@ -9,7 +9,7 @@ title: "Most moved"
 # 23 Dec 2026 (the help read once more): the usual big line, First planned date, and no Epic in a space that counts Epics.
 ---
 
-Most moved shows whose dates moved most. Choose **By**: **Work item**, **Epic** (not offered in a space that [counts epics](/settings/what-the-reports-count/#count-as-work-items)) or **Work type**.
+Most moved shows which work items' dates moved most. Choose **By**: **Work item**, **Epic** (not offered when [**Count as work items**](/settings/what-the-reports-count/#count-as-work-items) is **Epics**) or **Work type**.
 
 **The big line** names the one that moved later most, for example **FLT-48 slipped most: 49 days later in 3 moves**. If it also moved earlier, by as much or more, the line says both, for example **FLT-3 moved later most: 141 days in 13 moves, but 171 days earlier in 6 moves**.
 

@@ -24,7 +24,7 @@ The line at the top of the page says what the numbers count, for example **Count
 
 These hold for every report:
 
-- A change marked **Correction** (a date typed by mistake) is left out of every number.
+- A change marked **Correction** (a date typed by mistake) doesn't count as a move. If you moved a date by mistake and put it right, mark both changes. The first planned date stays the first one the work item had, even if that was the mistake: **Delivery** and **Against first plan** still measure from it.
 - If the space counts changes only from a set day, the filter row shows **Counting from** and that day. Changes before it are left out.
 - **Typical** means the middle one: line them all up, and half are bigger, half are smaller. One very late work item doesn't pull it off course.
 

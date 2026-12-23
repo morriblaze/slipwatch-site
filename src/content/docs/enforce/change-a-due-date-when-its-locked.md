@@ -11,6 +11,7 @@ title: "Change a due date when it's locked"
 next:
   link: /watch/find-who-moved-a-deadline/
   label: Find who moved a deadline
+# The same day, after a strict check: sprints and new work items, both tried in a real Jira.
 ---
 
 In a space that uses **Enforce**, due dates are locked. You can't change a due date in the usual places: the work item, the list, the timeline, bulk edit. Dates stay visible. You change the date in Slipwatch instead, with a reason.
@@ -31,11 +32,14 @@ Anyone who can edit the work item can do this.
 
 ## What you see in other places
 
-- **On the work item**, the **Due date** field can't be changed. If the work item has no due date yet, Jira hides the field: set the first date from the Slipwatch panel.
+- **On the work item**, the **Due date** field can't be changed. If the work item has no due date yet, Jira hides the field: set the first date from the Slipwatch panel. The same goes for a new work item: create it first, then set its date.
 - **On the timeline**, a bar you drag springs back.
 - **In bulk edit**, **Due date** is greyed out, and Jira says **You don't have permission to bulk edit this field**.
-- **On the Board and Backlog**, you can't drag work items up or down. The same permission controls their order and their due dates. Moving a work item to another column still works.
+- **On the Board and Backlog**, you can't drag work items up or down. Moving a work item to another column still works.
+- **In sprints**, you can't put a work item into a sprint, take one out, or complete a sprint that still has open work items. You can still start a sprint.
 - **In Jira's phone app**, you can't change a locked due date at all, because Slipwatch doesn't show there. Open Jira in a browser on a computer.
+
+The order of work items and sprints are blocked too, because in Jira they need the same permission as due dates.
 
 ## If the date doesn't change
 

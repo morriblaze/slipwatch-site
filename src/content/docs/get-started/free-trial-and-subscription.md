@@ -39,7 +39,7 @@ In the trial's last 7 days, Jira admins and space admins see a line on the repor
 
 - **If you pay for Jira monthly** and want to keep Slipwatch, you don't have to do anything.
 - **If you pay for Jira yearly**, don't wait for this line. Slipwatch doesn't go on your bill by itself: someone has to order it, and that takes time.
-- **If you don't want to keep Slipwatch**, cancel it before the trial ends. See [Atlassian's help on deactivating a subscription](https://support.atlassian.com/subscriptions-and-billing/docs/cancel-a-subscription/).
+- **If you don't want to keep Slipwatch**, cancel it before the trial ends. See [Atlassian's help on deactivating a subscription](https://support.atlassian.com/subscriptions-and-billing/docs/cancel-a-subscription/). First [download the reports](/watch/share-the-report/) you want to keep: once the trial has ended, nobody can open or download them.
 
 ## If the subscription ends
 
@@ -52,7 +52,7 @@ When the trial ends without a subscription, or the subscription stops, every Sli
 While it's paused:
 
 - Nothing new is recorded, and nobody is asked for a reason.
-- The report, the panel on each work item and the settings page show this message instead.
+- The report, the panel on each work item and the settings page show this message instead. So nobody can open or download a report, or delete recorded data, until a subscription starts. To have everything deleted, [remove Slipwatch](/get-started/remove-slipwatch/).
 - Due dates that Slipwatch locked are unlocked within the hour, so people can change them again. The settings page tells admins, for example **Slipwatch has unlocked due dates in FLT, so people there can change them again.**
 - Due dates locked in Jira by hand stay locked: Slipwatch didn't lock them, so it can't unlock them. The settings page names the space and links to its permission scheme, where a Jira admin can give **Schedule issues** back.
 
@@ -60,6 +60,6 @@ While it's paused:
 
 A site admin starts Slipwatch again in Atlassian Administration: select **Apps**, then **Sites**, then your site, then **Connected apps**. If you pay for Jira yearly, someone has to order it instead: see [Order Slipwatch if you pay for Jira yearly](/get-started/order-slipwatch-if-you-pay-yearly/).
 
-Within the hour, Slipwatch reads the history of every space that isn't paused, so the dates that moved meanwhile appear. They come without reasons: nobody was asked. Everything recorded before is still there.
+Within the hour, Slipwatch reads the history of every space that isn't paused, so the dates that moved meanwhile appear. They come without reasons: nobody was asked. Everything recorded before is still there. A space made meanwhile is read when someone first opens its report.
 
 Locks don't come back by themselves. To lock due dates again, a Jira admin selects **Lock due dates**. See [Set up Enforce](/enforce/set-up-enforce/).

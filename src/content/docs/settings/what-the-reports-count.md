@@ -21,9 +21,9 @@ These settings decide what the report counts in one space. Every space has its o
 ## Count changes from
 
 - **All time**: **Every recorded change counts.** This is how a space starts.
-- **From**, then a day: changes before that day are left out. Each work item's first planned date becomes the date it had on that day. The Trend needs 4 weeks of history: if that day is less than 4 weeks ago, the Trend stays empty until the 4 weeks have passed.
+- **From**, then a day that isn't in the future: changes before that day are left out. Each work item's first planned date becomes the date it had on that day. Work that finished before that day still counts in **Delivery**, measured from that date. The Trend needs 4 weeks of history: if that day is less than 4 weeks ago, the Trend stays empty until the 4 weeks have passed.
 
-Use **From** to start counting fresh, for example from the start of a new plan. Nothing is deleted: choose **All time** again to count everything.
+Use **From** when a new plan starts and older changes shouldn't count anymore. Nothing is deleted: choose **All time** again to count everything.
 
 ## Target date
 
@@ -44,6 +44,8 @@ Which work items every report counts:
 | **Epics** | **Epics, and work items with no epic. Their children are left out.** |
 | **Both** | **Epics and work items. One delay can count twice.** |
 
+**Subtasks** never count on their own: a subtask's date changes count as its parent's. With **Epics**, they are left out.
+
 The top of the report page says which one is on, for example **Counting work items except epics**.
 
 ## On the date
@@ -54,6 +56,8 @@ Two things use this, and each measures from a different date:
 
 - The **Delivery** report measures from the work item's first planned date. See [Delivery](/watch/delivery/).
 - The question at the finish measures from the due date the work item has when it finishes. In a space that uses **Ask** or **Enforce**, Slipwatch asks why a work item finished later than this. See [When work finishes late](/ask/when-slipwatch-asks-you-for-a-reason/#when-work-finishes-late).
+
+If you change these numbers, **Delivery** uses the new ones at once, for all finished work. The question at the finish uses them only for work that finishes from then on.
 
 ## Changes from before Slipwatch was installed
 

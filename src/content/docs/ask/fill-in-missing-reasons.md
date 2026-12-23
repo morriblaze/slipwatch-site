@@ -29,17 +29,17 @@ If the work item finished late, the panel shows that too, with its own **Add rea
 
 To change a reason that was already given, select **Correct** beside it. The new reason is saved as a new version. The old one stays.
 
-When every change has a reason, the panel says **Every change here has a reason.** When the only changes without one are first due dates, it says **No change here is waiting for a reason.**
+When no change waits for a reason, the panel opens on **All**, and the other button says **No reason yet (0)**.
 
 ## In the report
 
 1. Open the space's **Slipwatch** tab.
 2. To list only the changes that still need a reason, select **Filter**, then **Reason**, then tick **No reason given**.
-3. In **All due-date changes**, select **Add** in a row's **Reason** column. The reason box opens. Save the reason, and **Add** turns into the reason.
+3. In **All due-date changes**, select **Add** in a row's **Reason** column. The reason box opens. Save the reason. The row then leaves this list, because it has a reason now. Without the filter, you see the reason in place of **Add**.
 
    <img src="/screenshots/report-add-reason.png" width="784" height="262" alt="The All due-date changes table, filtered to No reason given: each row has an Add button in its Reason column. The first Add is outlined.">
 
-Late finishes with no reason are in **Delivery**: select **Add reason** in its **Reason** column. If you see a dash there, but the work item missed its due date, add the reason in the **Slipwatch** panel on the work item. Why that happens: [When the reason is a dash](/watch/delivery/#when-the-reason-is-a-dash).
+Late finishes with no reason are in **Delivery**: select **Add reason** in its **Reason** column. If you see a dash there, look in the **Slipwatch** panel on the work item. If it says, for example, **Finished 3 days late**, add the reason there. Why that happens: [When the reason is a dash](/watch/delivery/#when-the-reason-is-a-dash).
 
 **Who sees Add:** with user-level data, you see it on every change that still needs a reason. With team-level data, only on your own changes, and **No reason** on the rest. See [Who can see the reports](/settings/who-can-see-the-reports/).
 
