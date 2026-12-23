@@ -155,6 +155,12 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
   part's own grid (`subgrid`): side by side the three boxes share one row; on a phone each box's row is `1fr`, so all are
   as high as the highest. On a tablet a box stands beside its words, and each has room for five lines. So a long reason
   picked by the visitor makes all three higher, never one. The lines in the Watch and the Ask box stand level.
+- **What the lock promises** (tried in a real Jira, 23 Dec 2026). The lock takes a permission away from people, not from
+  apps. So write "people can change a date there only with a reason", never "a date changes only with a reason" or "no
+  reason, no new date": a Jira automation still moves a locked date, without a reason, and Slipwatch records it. The same
+  permission covers the order of tasks and the sprints: nobody can put a task into a sprint, take one out, or complete a
+  sprint that still has open tasks. The small line under the three levels says so in short, and the answer to "Can we
+  require a reason?" in full.
 - **The free trial** is three steps with one small white card each (`.glimpse`). On a wide window (from 1024 px) they are
   three columns: the steps' rows are the list's own rows (`subgrid`), so the cards start level. The line above them
   (`.track`) is decoration and fills on scrolling. Cards 1 and 2 are real moves of the made-up team, picked in
