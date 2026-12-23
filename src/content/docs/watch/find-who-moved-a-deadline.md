@@ -44,9 +44,9 @@ A tick applies at once: there is no Apply button. Each filter you set shows as a
 | **Work type** | Work items of these types, for example Task or Bug. |
 | **Parent** | Work items under these parents, for example an epic. Type a name or key to find one. |
 | **Changed on** | Changes made in **Last 7 days**, **Last 30 days**, **This month** or **Last month**, or between two days you choose. |
-| **Days moved** | **Later**, **Later by 7 days or more**, **Earlier**, **For someone else** (someone moved the date of another person's work item) or **First due dates** (a work item got its first due date). |
+| **Days moved** | **Later**, **Later by 7 days or more**, **Earlier**, **For someone else** (someone moved the date of another person's work item) or **First due dates** (a work item with no due date got one). |
 | **Reason** | Changes with these reason types. |
-| **Work items** | **All**, **Open** or **Completed** work items. |
+| **Work items** | **All**, **Open** or **Completed** work items. **Completed** means that the status is in Jira's **Done** category. |
 
 Not every report follows every filter. See [Which filters each report follows](/watch/what-the-numbers-mean/#which-filters-each-report-follows).
 

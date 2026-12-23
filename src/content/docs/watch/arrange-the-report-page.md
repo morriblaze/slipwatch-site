@@ -28,8 +28,8 @@ If every report is hidden, the page says **Every report is hidden. Turn them bac
 
 ## Arrange a table
 
-- **Sort**: select a column's heading. Select it again to sort the other way. Or select **▾** beside the heading, then **Sort ascending** or **Sort descending**.
-- **Hide a column**: select **▾** beside its heading, then **Hide column**.
+- **Sort**: select a column's heading. Select it again to sort the other way. Or point at the heading, select the **▾** that appears beside it, then **Sort ascending** or **Sort descending**.
+- **Hide a column**: point at its heading, select **▾**, then **Hide column**.
 - **Add a column**: select **+** at the end of the headings, then the column.
 - **Move a column**: drag its heading.
 - **Make a column wider**: drag the edge of its heading.
@@ -54,6 +54,8 @@ When you change the page after opening a view, a dot shows beside the view's nam
 - **Save** keeps the changes in the view.
 - **Discard changes** goes back to the view as it was saved.
 - **Rename…** and **Delete…** change the view itself. Deleting a view doesn't change what the page shows now.
+
+**Default** can't be changed. After a change to it, the menu offers **Save as new view…** and **Discard changes**.
 
 You can keep up to 20 views in each space.
 

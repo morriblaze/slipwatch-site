@@ -29,9 +29,9 @@ The first 30 days are a free trial. After that:
 
 - **With up to 10 users**, Slipwatch stays free.
 - **If you pay for Jira monthly**, Atlassian adds Slipwatch to your next bill. There's nothing to order.
-- **If you pay for Jira yearly**, someone has to order Slipwatch before the trial ends. See [Order Slipwatch if you pay for Jira yearly](/get-started/order-slipwatch-if-you-pay-yearly/).
+- **If you pay for Jira yearly**, someone has to order Slipwatch before the trial ends. With up to 10 users, ask Atlassian whether you still have to. See [Order Slipwatch if you pay for Jira yearly](/get-started/order-slipwatch-if-you-pay-yearly/).
 
-Atlassian bills for Slipwatch, as for every app in its Marketplace. How it works out the bill: [Understand billing for Marketplace apps](https://support.atlassian.com/subscriptions-and-billing/docs/understand-billing-for-cloud-apps/).
+Atlassian bills for Slipwatch, as for every app in its Marketplace. How it works out the bill: <a href="https://support.atlassian.com/subscriptions-and-billing/docs/understand-billing-for-cloud-apps/" target="_blank" rel="noopener" aria-label="Understand billing for Marketplace apps (opens in a new tab)">Understand billing for Marketplace apps</a>.
 
 ## Before the trial ends
 
@@ -39,7 +39,7 @@ In the trial's last 7 days, Jira admins and space admins see a line on the repor
 
 - **If you pay for Jira monthly** and want to keep Slipwatch, you don't have to do anything.
 - **If you pay for Jira yearly**, don't wait for this line. Slipwatch doesn't go on your bill by itself: someone has to order it, and that takes time.
-- **If you don't want to keep Slipwatch**, cancel it before the trial ends. See [Atlassian's help on deactivating a subscription](https://support.atlassian.com/subscriptions-and-billing/docs/cancel-a-subscription/). First [download the reports](/watch/share-the-report/) you want to keep: once the trial has ended, nobody can open or download them.
+- **If you don't want to keep Slipwatch**, cancel it before the trial ends. See <a href="https://support.atlassian.com/subscriptions-and-billing/docs/cancel-a-subscription/" target="_blank" rel="noopener" aria-label="Atlassian's help on deactivating a subscription (opens in a new tab)">Atlassian's help on deactivating a subscription</a>. First [download the reports](/watch/share-the-report/) you want to keep: once the trial has ended, nobody can open or download them.
 
 ## If the subscription ends
 

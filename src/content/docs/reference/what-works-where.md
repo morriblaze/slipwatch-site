@@ -31,7 +31,7 @@ title: "What works where"
 ## Work items
 
 - **Epics and the work items under them** count as **Count as work items** says. See [What the reports count](/settings/what-the-reports-count/#count-as-work-items).
-- **Subtasks** never count as work items of their own. A subtask's date changes count as its parent's, under the parent's epic. In a space that counts **Epics** only, they are left out.
+- **Subtasks** never count as work items of their own. Some reports count a subtask's date changes as its parent's, others leave subtasks out: see [Count as work items](/settings/what-the-reports-count/#count-as-work-items).
 - **Levels above epics**, such as initiatives on Jira's top plans, are never counted.
 - **A deleted work item** is deleted from Slipwatch too, with its changes and reasons.
 

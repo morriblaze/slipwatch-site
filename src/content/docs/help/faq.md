@@ -122,7 +122,13 @@ In a space that uses **Enforce**, Slipwatch writes the new due date for you, so 
 
 ## Why did the space go back to Ask?
 
-Someone gave people the permission to change due dates back in Jira, so due dates aren't locked anymore. Slipwatch checks every hour, and then switches the space back to **Ask** by itself. If Slipwatch is paused in the space, this happens once it's switched back on. The settings page says so, and for 14 days the report does too. To lock due dates again, a Jira admin selects **Lock due dates**.
+Its due dates aren't locked anymore. The settings page says why, and for 14 days the report does too:
+
+- A Jira admin selected **Unlock due dates**.
+- Someone gave people the permission to change due dates back in Jira's own settings. Slipwatch checks every hour, then switches the space back to **Ask** by itself.
+- Slipwatch's subscription ended, so Slipwatch unlocked the due dates.
+
+If Slipwatch is paused in the space, the space goes back to **Ask** once it's switched back on. To lock due dates again, a Jira admin selects **Lock due dates**.
 
 ## Why did the space switch to Enforce by itself?
 

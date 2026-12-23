@@ -10,7 +10,7 @@ title: "Overdue"
 # 23 Dec 2026 (the help read once more): the arrow, the Assignee column, and the columns that team-level data hides.
 ---
 
-Overdue lists the open work items whose due date has passed.
+Overdue lists the open work items whose due date has passed. At first, epics are left out, and subtasks always are. A space admin chooses what counts: see [Count as work items](/settings/what-the-reports-count/#count-as-work-items).
 
 **The big number** is the share of open work items that are overdue, for example **19%**, **overdue** and **11 of 58 open work items**. Beside it, a bar shows how many are overdue, and which one has been overdue longest.
 

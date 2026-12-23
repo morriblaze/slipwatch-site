@@ -34,7 +34,7 @@ In the space, go to **Space settings** > **Apps** > **Slipwatch**. You need to b
 
 ## 3. Repeat in each space that should ask or lock
 
-Every space has its own settings.
+Every space has its own settings, and its own report.
 
 ## What brings you here?
 

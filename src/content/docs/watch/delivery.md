@@ -12,6 +12,8 @@ title: "Delivery"
 
 Delivery shows whether finished work finished early, on the date or late. It measures each work item against its first planned date: the first due date it had. Until a work item with a due date is finished, it says **Nothing to show yet.**
 
+A work item is finished when its status is in Jira's **Done** category, whatever the status is called. Jira shows these statuses in green. So cancelled work counts too, if its status is a green one. At first, epics are left out, and subtasks always are. A space admin chooses what counts: see [Count as work items](/settings/what-the-reports-count/#count-as-work-items).
+
 <img src="/screenshots/report-delivery.png" width="784" height="268" alt="Delivery's top: the typical finish, the verdict with three bars, and Needs attention.">
 
 ## The big number and the verdict
@@ -44,7 +46,7 @@ Three bars under it count **Early**, **On the date** and **Late**.
 
 ## The tiles and the chart
 
-**The three tiles**: **Furthest from its date** (the work item that finished furthest from its first planned date), **On the date** (how many of the finished work items) and **No due date** (finished work items the chart can't see).
+**The three tiles**: **Furthest from its date** (the work item that finished furthest from its first planned date), **On the date** (how many of the finished work items) and **No due date** (finished work items the chart can't see). Small bars under **On the date** show the same share month by month, once two months have finished work. Point at a bar to see its numbers.
 
 **The chart**: each dot is one finished work item. Above the line, it finished late. Below it, early. The line through each month is that month's typical gap. The chart shows the last 12 months at most. The numbers count all finished work.
 

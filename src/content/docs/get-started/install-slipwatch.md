@@ -30,10 +30,10 @@ prev: false
 - Atlassian lets an organization admin or a site admin install apps.
 - Slipwatch works with Jira Cloud only. See [What works where](/reference/what-works-where/).
 
-1. Go to the [Atlassian Marketplace](https://marketplace.atlassian.com/) and search for **Slipwatch**.
+1. Go to the <a href="https://marketplace.atlassian.com/" target="_blank" rel="noopener" aria-label="Atlassian Marketplace (opens in a new tab)">Atlassian Marketplace</a> and search for **Slipwatch**.
 2. On Slipwatch's page, select **Try it free** or **Get it now**, then choose your Jira site.
 3. Atlassian lists the permissions Slipwatch asks for. What Slipwatch does with each one: [What Slipwatch can see and change](/help/what-slipwatch-can-see-and-change/).
-4. Confirm, and Atlassian installs Slipwatch on your site. For Atlassian's own screens, see [Atlassian's help on installing apps](https://support.atlassian.com/organization-administration/docs/installing-and-managing-app-access/).
+4. Confirm, and Atlassian installs Slipwatch on your site. For Atlassian's own screens, see <a href="https://support.atlassian.com/organization-administration/docs/installing-and-managing-app-access/" target="_blank" rel="noopener" aria-label="Atlassian's help on installing apps (opens in a new tab)">Atlassian's help on installing apps</a>.
 
 ## What happens next
 

@@ -11,11 +11,11 @@ title: "Trend"
 
 The Trend shows how the end date of the work has moved since the start. The line under its title says what it is for: **For work with an end date. If new work keeps coming in, the end date moves with it. Delivery is the report for that.**
 
-The Trend needs 4 weeks of history, counted from the space's first due-date change, or from the day in [**Count changes from**](/settings/what-the-reports-count/#count-changes-from) if that is later. Changes read from Jira's history count too. Until then it shows one line, for example **Trend appears once there are 4 weeks of history (on 20 Jan 2027).**
+The Trend needs 4 weeks of history, counted from the space's first due-date change, or from the day in [**Count changes from**](/settings/what-the-reports-count/#count-changes-from) if that is later. Changes read from Jira's history count too. Until then it shows one line, for example **Trend appears once there are 4 weeks of history (on 20 Jan 2027).** With no change recorded yet, it says **Trend appears once there is history.**
 
 Two words first:
 
-- The **end date** is the latest date in the work: the latest due date of the open work items, or the day the last one finished.
+- The **end date** is the latest date in the work: the latest due date of the open work items, or the day the last one finished. At first, an epic's own due date doesn't count, and a subtask's never does: see [Count as work items](/settings/what-the-reports-count/#count-as-work-items).
 - The **first plan** is what the end date was at the start, before the first change Slipwatch counts.
 
 <img src="/screenshots/report-trend.png" width="784" height="273" alt="The Trend's top: how far the end date moved, its state with two bars, and Likely finish.">
@@ -51,7 +51,7 @@ Two bars under it compare the **Last 4 weeks** with the **4 weeks before**.
 **The three tiles** under the chart:
 
 - **Moved later, last 4 weeks**: how many open work items with a date moved later in the last 4 weeks, and by how many days together. These count even when the end date holds.
-- **Finished by the planned date**: of the work items finished in the last 4 weeks, what share finished on or before their first planned date. **was** gives the same for the 4 weeks before.
+- **Finished by the planned date**: of the work items finished in the last 4 weeks, what share finished on or before their first planned date. **was** gives the same for the 4 weeks before. Small bars under the number show the same share month by month, once two months have finished work. Point at a bar to see its numbers.
 - **No due date**: open work items with no due date. The chart can't see them.
 
 ## The table

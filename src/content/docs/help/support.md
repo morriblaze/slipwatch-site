@@ -68,8 +68,8 @@ A site admin can turn this off. In Atlassian Administration, select **Apps**, th
 
 Atlassian bills for every app in its Marketplace, so it answers questions about bills:
 
-- How it works out an app's bill: [Understand billing for Marketplace apps](https://support.atlassian.com/subscriptions-and-billing/docs/understand-billing-for-cloud-apps/).
-- Where your invoices are, and how to read one: [Understand your invoice](https://support.atlassian.com/subscriptions-and-billing/docs/understand-your-invoice/).
+- How it works out an app's bill: <a href="https://support.atlassian.com/subscriptions-and-billing/docs/understand-billing-for-cloud-apps/" target="_blank" rel="noopener" aria-label="Understand billing for Marketplace apps (opens in a new tab)">Understand billing for Marketplace apps</a>.
+- Where your invoices are, and how to read one: <a href="https://support.atlassian.com/subscriptions-and-billing/docs/understand-your-invoice/" target="_blank" rel="noopener" aria-label="Understand your invoice (opens in a new tab)">Understand your invoice</a>.
 
 What Slipwatch costs, and what it does when a trial or a subscription ends: [Free trial and subscription](/get-started/free-trial-and-subscription/).
 

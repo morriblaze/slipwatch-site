@@ -19,6 +19,8 @@ title: "Words Slipwatch uses"
 
 **Enforce**: the setting where due dates are locked, so people can change them only through Slipwatch, with a reason. See [Set up Enforce](/enforce/set-up-enforce/).
 
+**Finished** (in the report also **Completed**): said of a work item whose status is in Jira's **Done** category, whatever the status is called. See [Delivery](/watch/delivery/).
+
 **First due date**: the first date a work item gets. Nothing moved, so it adds no days. See the [FAQ](/help/faq/#why-does-a-first-due-date-count-as-a-change-but-add-no-days).
 
 **First plan**: what the end date was at the start, before the first change Slipwatch counts. See [Trend](/watch/trend/).

@@ -30,7 +30,7 @@ People choose one reason from this list when a due date moves. Reasons are group
 
 Each change saves at once, and Jira shows **Saved**. The reason box shows the new list the next time it opens.
 
-Renaming or hiding never changes a reason already given: it keeps the words it was saved with.
+Renaming or hiding a reason never changes one already given: it keeps the words it was saved with. A type's new name shows on old changes too.
 
 **Correction** can be renamed, but not hidden. It marks a date that was typed by mistake. The reports don't count those changes as moves, so its type shows **Not counted**.
 

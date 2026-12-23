@@ -31,15 +31,15 @@ Do this while your free trial or subscription still runs. Once it has ended, nob
 
 ## Remove it
 
-Go to Atlassian Administration, select **Apps**, then **Sites**, then your site, then **Connected apps**. Beside Slipwatch, select **View app details**, then **Uninstall**. Atlassian's own steps are in [Atlassian's help on managing an installed app](https://support.atlassian.com/organization-administration/docs/managing-an-installed-app/).
+Go to Atlassian Administration, select **Apps**, then **Sites**, then your site, then **Connected apps**. Beside Slipwatch, select **View app details**, then **Uninstall**. Atlassian's own steps are in <a href="https://support.atlassian.com/organization-administration/docs/managing-an-installed-app/" target="_blank" rel="noopener" aria-label="Atlassian's help on managing an installed app (opens in a new tab)">Atlassian's help on managing an installed app</a>.
 
 If you pay for Slipwatch, Atlassian then lets you choose:
 
 - **Uninstall immediately** removes Slipwatch now. You lose the rest of the subscription.
-- **Suspend app** cancels the subscription at the end of the billing period. Atlassian removes Slipwatch 60 days after that.
+- **Suspend app** cancels the subscription at the end of the billing period. Slipwatch then pauses, and Atlassian removes it 60 days later.
 
 ## What stays, and what goes
 
 - Your work items, their due dates and Jira's own history stay as they are.
-- A space that was locked keeps its own copy of the permission scheme, for example **FLT - Slipwatch Enforce**.
-- What Slipwatch recorded stays inside Atlassian's cloud for a while after the removal, then Atlassian deletes it. How long is Atlassian's rule: see [Atlassian's page on app data](https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/).
+- If the lock gave a space its own copy of the permission scheme, for example **FLT - Slipwatch Enforce**, the space keeps it.
+- What Slipwatch recorded stays inside Atlassian's cloud for a while after the removal, then Atlassian deletes it. How long is Atlassian's rule: see <a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/" target="_blank" rel="noopener" aria-label="Atlassian's page on app data (opens in a new tab)">Atlassian's page on app data</a>.

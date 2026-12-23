@@ -23,7 +23,9 @@ Unlocking gives people back the permission to change due dates, so a space leave
 
    <img src="/screenshots/wizard-unlock.png" width="624" height="257" alt="Unlock due dates in FLT: people get the permission back and FLT goes back to Ask, with Cancel and Unlock due dates (outlined).">
 
-People get the permission to change due dates back, exactly as before the lock. The **Due date** field works again everywhere, and the space goes back to **Ask**. The space stays on its own copy of the permission scheme.
+People get the permission to change due dates back, exactly as before the lock. The **Due date** field works again everywhere, and the space goes back to **Ask**. If the lock gave the space its own copy of the permission scheme, the space keeps it.
+
+If another space uses the same permission scheme, its due dates are unlocked too.
 
 If Slipwatch is paused in the space, people get the permission back, but the space goes back to **Ask** only when Slipwatch is switched on again. See [Pause Slipwatch in a space](/settings/pause-slipwatch/#switch-it-back-on).
 

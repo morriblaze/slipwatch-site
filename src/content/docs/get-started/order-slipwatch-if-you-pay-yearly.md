@@ -26,11 +26,11 @@ title: "Order Slipwatch if you pay for Jira yearly"
 - With up to 10 users, Slipwatch is free. Atlassian can tell you whether you still have to order it: ask under **Additional comments** in the form below.
 - The order is placed by a **billing admin**. On Atlassian's older billing pages, it's the billing contact or the technical contact. If that's not you, send this page to the person who pays your Atlassian bill, with your Jira address, your Jira plan and how many users it covers. The form asks for them.
 - Order before the 30-day free trial ends, or Slipwatch [pauses](/get-started/free-trial-and-subscription/#if-the-subscription-ends). Start in the trial's first two weeks: Atlassian first sends a quote (a written price offer), and your company may need time to approve it.
-- To see what a year costs, open [Slipwatch's prices](https://marketplace.atlassian.com/apps/2392903511?tab=pricing), type your number of users, and select **Annually**. If it's under 1,000 US dollars, have a card or PayPal ready: you can't pay it by invoice.
+- To see what a year costs, open <a href="https://marketplace.atlassian.com/apps/2392903511?tab=pricing" target="_blank" rel="noopener" aria-label="Slipwatch's prices (opens in a new tab)">Slipwatch's prices</a>, type your number of users, and select **Annually**. If it's under 1,000 US dollars, have a card or PayPal ready: you can't pay it by invoice.
 
 ## Ask for a quote
 
-1. Open [Atlassian's form](https://www.atlassian.com/company/contact/purchasing-licensing). Select **Continue without logging in**, and type your company email.
+1. Open <a href="https://www.atlassian.com/company/contact/purchasing-licensing" target="_blank" rel="noopener" aria-label="Atlassian's form (opens in a new tab)">Atlassian's form</a>. Select **Continue without logging in**, and type your company email.
 2. Under **How can we help you?**, choose **Quotes and Plan Changes**. Under **Choose a topic**, choose **Create a new quote**. Under **Where is this product hosted?**, choose **Cloud**.
 3. Under **Products/plans or prepaid packs**, choose the Jira plan you have now, for example **Jira Cloud Standard**. The form needs one, even if you only want an app. Under **User count or usage amount**, type how many users the plan covers.
 4. Under **Related URL, SEN or EN**, type your Jira address, like yourcompany.atlassian.net. Under **Which apps do you want to include in your quote**, search for **Slipwatch** and choose it.
@@ -41,16 +41,16 @@ title: "Order Slipwatch if you pay for Jira yearly"
 ## Place the order
 
 1. Check the quote. It should be for Slipwatch only, for the same number of users as your Jira. If Jira is on it too, ask Atlassian to correct it before you order. A quote is valid for 30 days.
-2. Go to [admin.atlassian.com/billing](https://admin.atlassian.com/billing), and select **Quotes**. If the menu has no **Quotes**, see [On Atlassian's older billing pages](#on-atlassians-older-billing-pages).
+2. Go to <a href="https://admin.atlassian.com/billing" target="_blank" rel="noopener" aria-label="admin.atlassian.com/billing (opens in a new tab)">admin.atlassian.com/billing</a>, and select **Quotes**. If the menu has no **Quotes**, see [On Atlassian's older billing pages](#on-atlassians-older-billing-pages).
 3. Select your quote, then **Place order**.
 4. Choose how to pay, check the order, and select **Agree and confirm**. Your order counts from then on.
 5. Atlassian sends you the invoice within 24 hours. If you paid by card or PayPal, it's your receipt. If you chose to pay by invoice, pay the invoice, not the quote.
 
-If a page looks different, see [Atlassian's help on quotes](https://support.atlassian.com/subscriptions-and-billing/docs/manage-quotes/).
+If a page looks different, see <a href="https://support.atlassian.com/subscriptions-and-billing/docs/manage-quotes/" target="_blank" rel="noopener" aria-label="Atlassian's help on quotes (opens in a new tab)">Atlassian's help on quotes</a>.
 
 ### On Atlassian's older billing pages
 
-There, you pay the quote itself. Log in to [my.atlassian.com](https://my.atlassian.com/) as the billing or technical contact named on the quote, and select **Orders**, then **Pay quote**. Your order counts once the payment has gone through. A bank transfer can take 7 to 14 working days: if the trial ends sooner, pay by card.
+There, you pay the quote itself. Log in to <a href="https://my.atlassian.com/" target="_blank" rel="noopener" aria-label="my.atlassian.com (opens in a new tab)">my.atlassian.com</a> as the billing or technical contact named on the quote, and select **Orders**, then **Pay quote**. Your order counts once the payment has gone through. A bank transfer can take 7 to 14 working days: if the trial ends sooner, pay by card.
 
 ## If Slipwatch is already paused
 

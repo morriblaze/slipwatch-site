@@ -27,6 +27,8 @@ page on 2026-10-12. A page that breaks any rule here goes back before she sees i
 10. **A link opens the thing it names.** "Support" and "Contact support" open the support portal
     itself, in a new tab, never the help page about it (Joanna, 2026-12-22). A link to that page is
     called "How support works", or by the name of the part it leads to, for example "Logs".
+    A link that leaves slipwatch.app opens in a new tab too, so the page stays open behind it, and says
+    so in its `aria-label`: `<a href="..." target="_blank" rel="noopener" aria-label="... (opens in a new tab)">`.
 
 ## How it is written
 

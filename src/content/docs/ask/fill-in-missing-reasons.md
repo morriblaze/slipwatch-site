@@ -33,14 +33,19 @@ When no change waits for a reason, the panel opens on **All**, and the other but
 
 ## In the report
 
+At first, only space admins and Jira admins can open the report: see [Who can see the reports](/settings/who-can-see-the-reports/). If you can't open it, add the reason on the work item.
+
 1. Open the space's **Slipwatch** tab.
 2. To list only the changes that still need a reason, select **Filter**, then **Reason**, then tick **No reason given**.
 3. In **All due-date changes**, select **Add** in a row's **Reason** column. The reason box opens. Save the reason. The row then leaves this list, because it has a reason now. Without the filter, you see the reason in place of **Add**.
 
    <img src="/screenshots/report-add-reason.png" width="784" height="262" alt="The All due-date changes table, filtered to No reason given: each row has an Add button in its Reason column. The first Add is outlined.">
 
-Late finishes with no reason are in **Delivery**: select **Add reason** in its **Reason** column. If you see a dash there, look in the **Slipwatch** panel on the work item. If it says, for example, **Finished 3 days late**, add the reason there. Why that happens: [When the reason is a dash](/watch/delivery/#when-the-reason-is-a-dash).
+Late finishes with no reason are in **Delivery**: select **Add reason** in its **Reason** column. For two kinds, add the reason in the **Slipwatch** panel on the work item instead:
 
-**Who sees Add:** with user-level data, you see it on every change that still needs a reason. With team-level data, only on your own changes, and **No reason** on the rest. See [Who can see the reports](/settings/who-can-see-the-reports/).
+- **Subtasks and epics.** Delivery never lists a subtask, and at first no epic: see [Count as work items](/settings/what-the-reports-count/#count-as-work-items).
+- **A row with a dash.** If the panel says, for example, **Finished 3 days late**, add the reason there. Why that happens: [When the reason is a dash](/watch/delivery/#when-the-reason-is-a-dash).
+
+**Who sees Add:** with user-level data, you see it on every change that still needs a reason. With team-level data, only on your own changes, and **No reason** on the rest. See [The two levels](/settings/who-can-see-the-reports/#the-two-levels).
 
 **Next:** [Find who moved a deadline](/watch/find-who-moved-a-deadline/)

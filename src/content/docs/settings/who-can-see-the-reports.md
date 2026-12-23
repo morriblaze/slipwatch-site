@@ -50,7 +50,7 @@ If someone is in more than one row, for example as a person and in a group, they
 
 ## See what team-level data shows
 
-In the **Who can see the reports?** box, select **Preview team-level data**. The report opens the way people with team-level data see it. A bar at the top says so. Nothing you change there is saved. Select **Exit preview** to go back.
+In the **Who can see the reports?** box, select **Preview team-level data**. The report opens in a new tab, the way people with team-level data see it. A bar at the top says so. Nothing you change there is saved. Select **Exit preview** to see your own report again.
 
 ## What people without access see
 

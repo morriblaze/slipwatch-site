@@ -12,6 +12,8 @@ title: "Get your first report"
 
 **Before you begin:** at first, only space admins and Jira admins can open the report. To let others in, see [Who can see the reports](/settings/who-can-see-the-reports/).
 
+Every space has its own report. There is no report over several spaces.
+
 1. Open your space and select the **Slipwatch** tab. With many tabs, it sits under **More**. The first time after the install, the page can take up to a minute to load.
 
    <img src="/screenshots/project-tab-slipwatch.png" width="749" height="116" alt="A Jira space's tabs, with the Slipwatch tab outlined.">
@@ -30,7 +32,7 @@ title: "Get your first report"
 
    - [**Trend**](/watch/trend/): where the end date of the work stands against the first plan.
    - [**Delivery**](/watch/delivery/): whether finished work finished early, on the date or late.
-   - [**All due-date changes**](/watch/all-due-date-changes/): due-date changes, one per row.
+   - [**All due-date changes**](/watch/all-due-date-changes/): who changed each date, when and why, one change per row.
    - [**Overdue**](/watch/overdue/): open work items past their due date.
    - [**Changes by reason**](/watch/changes-by-reason/): why dates moved.
    - [**Most moved**](/watch/most-moved/): the work items, epics or work types whose dates moved most.
@@ -57,11 +59,11 @@ Each row is one due-date change, newest first.
 | **When** | The day of the change, in your own time zone and date format. |
 | **Old date** | The due date before the change. A dash means it had none. |
 | **New date** | The due date after the change. A dash means it was cleared. |
-| **Days moved** | How far the date moved: a plus is later, a minus is earlier. **First due date set** means the work item got its first due date. **Due date cleared** means the date was removed. |
+| **Days moved** | How far the date moved: a plus is later, a minus is earlier. **First due date set** means the work item had no due date and got one: its first, or a new one after the old one was removed. **Due date cleared** means the date was removed. |
 | **Reason** | The reason type and the reason given. **Add** means nobody has given one yet: select it to add one. A first due date never waits for a reason: with none given, its cell is empty. With team-level data, you see **Add** only on your own changes, and **No reason** on the rest. **Left out** marks a Correction, which doesn't count as a move. |
 
 With [team-level data](/settings/who-can-see-the-reports/#the-two-levels), the **Changed by** and **Assignee** columns aren't there.
 
-More columns are a click away: select **+** at the end of the headings to add **Work type**, **Epic**, **Time**, **For someone else** or **Comment**. To arrange the page your way, see [Arrange the report page](/watch/arrange-the-report-page/).
+To add more columns, select **+** at the end of the headings: **Work type**, **Epic**, **Time**, **For someone else** or **Comment**. To arrange the page your way, see [Arrange the report page](/watch/arrange-the-report-page/).
 
 **Next:** [How Slipwatch reads a space's history](/watch/how-slipwatch-reads-history/)

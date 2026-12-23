@@ -8,6 +8,8 @@ title: "When Slipwatch asks you for a reason"
 # 8 Dec 2026: no box at a first due date (R5.1).
 # 23 Dec 2026 (the help read once more): every place where the box opens, a cleared date, the notice for several spaces, and in
 # which spaces the question at the finish is asked.
+# The same day, after a second strict check, tried in a real Jira: two browser tabs, and the box opened in both. Not everybody can
+# open the report, so the panel comes first.
 ---
 
 When you change or clear a due date in a space that uses **Ask**, a box opens in the middle of the screen a moment later. It opens on the work item, and in the space's list, board, backlog, timeline and calendar, but not in Jira's phone app. Giving a work item its first due date moves nothing, so no box opens then.
@@ -18,7 +20,7 @@ When you change or clear a due date in a space that uses **Ask**, a box opens in
 
 2. Under **Reason**, select **Choose a reason**, then the reason that fits. Reasons are grouped by type, such as **Scope**, **Capacity** and **External**.
 
-   Choose **Correction** if the date was typed by mistake and nothing really moved. A Correction doesn't count as a move. If you moved a date by mistake and then put it right, give both changes this reason.
+   If the date was typed by mistake and nothing really moved, choose a reason under **Correction**, for example **Data entry error**. A Correction doesn't count as a move. If you moved a date by mistake and then put it right, give both changes this reason.
 
 3. Under **Comment**, add a few words if they help. A comment is optional, unless your space requires one or you chose **Other**.
 4. Select **Save reason**. The box closes, and Jira shows **Reason saved**.
@@ -29,7 +31,10 @@ Not the right moment? Select **Not now**. The change waits in the work item's Sl
 
 If you change several dates one after another, the boxes wait in a queue and open one at a time. The top of the box says where you are, for example **1 of 3**. The number grows if more come while the box is open.
 
-If you change many due dates at once (with Jira's bulk change), Slipwatch asks about one of them only. After it, Jira shows a notice, for example **3 due dates changed at once**. Select **Open the report** to add the other reasons there. If the work items are in several spaces, the notice has no button: add the reasons in each space's Slipwatch report.
+If you change many due dates at once (with Jira's bulk change), Slipwatch asks about one of them only. After it, Jira shows a notice, for example **3 due dates changed at once**. Add the other reasons in one of two places:
+
+- in the **Slipwatch** panel on each work item
+- in the space's Slipwatch report, if you can open it (see [Who can see the reports](/settings/who-can-see-the-reports/)): select **Open the report** in the notice. If the work items are in several spaces, the notice has no button, so open each space's report.
 
 ## When work finishes late
 
@@ -39,11 +44,12 @@ When you finish a work item after its due date, in a space that uses **Ask** or 
 
 A work item that finishes up to 2 days late counts as on the date, so Slipwatch doesn't ask. A space admin can change those 2 days. See [What the reports count](/settings/what-the-reports-count/).
 
-If several work items finish late at once, Slipwatch asks about one of them only. After it, Jira shows a notice, for example **3 late work items finished at once**. Add the other reasons in the **Delivery** report.
+If several work items finish late at once, Slipwatch asks about one of them only. After it, Jira shows a notice, for example **3 late work items finished at once**. Add the other reasons in the **Slipwatch** panel on each work item.
 
 ## Good to know
 
 - A reason is never overwritten. If you give a new one later, the box keeps the old one under **Earlier reason**.
 - Slipwatch never stops you from changing a date in Ask. It only asks.
+- If Jira is open in several browser tabs, the box opens in each of them. Save the reason in one, and select **Not now** in the others.
 
 **Next:** [Fill in missing reasons](/ask/fill-in-missing-reasons/)

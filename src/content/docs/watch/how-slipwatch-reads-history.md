@@ -38,7 +38,7 @@ You can leave the page: reading carries on without you. When it's done, the mess
 
 ## If it stops
 
-If reading makes no progress for 15 minutes, the message says, for example, **Stopped after 50 work items. Select "Read again" in Space settings > Apps > Slipwatch to try again.** A space admin selects **Read again** there. It's safe: nothing is counted twice.
+If reading makes no progress for 15 minutes, it has stopped. The report doesn't say so: the blue message goes, although not everything was read. The settings do say so: under **Reports**, **Changes from before Slipwatch was installed** says, for example, **Stopped after 50 work items. Select "Read again" in Space settings > Apps > Slipwatch to try again.** A space admin selects **Read again** there. It's safe: nothing is counted twice.
 
 ## Count from a set day
 

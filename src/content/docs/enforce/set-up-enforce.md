@@ -12,6 +12,9 @@ title: "Set up Enforce"
 # The same day, after a strict check, tried in a real Jira with the released version: a locked space with sprints (into a
 # sprint, out of it, up and down, and completing a sprint with open work are refused; making or starting a sprint and moving
 # to another column work); an automation still changes a locked date, one that runs as a person doesn't.
+# The same day, after a second strict check, tried in a real Jira: with Due date required, a locked space refuses every new work item
+# ("Due date is required."), with a date and without one; a locked service space still shows Due date on its request form, and
+# refuses a request that has one. A work item can't be made straight in a sprint either.
 ---
 
 Enforce locks due dates in a space. After the lock, people can change a due date only through Slipwatch, and only with a reason.
@@ -22,21 +25,26 @@ Enforce locks due dates in a space. After the lock, people can change a due date
 - Your Jira needs the Standard plan or higher. On the Free plan, Jira doesn't let anyone change permissions, so due dates can't be locked. **Watch** and **Ask** work on every plan.
 - Enforce is not available in team-managed spaces: they have no permissions to lock. **Watch** and **Ask** work as usual there.
 - Slipwatch must be running in the space. If it's paused, nobody can change a due date there after the lock. See [Pause Slipwatch in a space](/settings/pause-slipwatch/#switch-it-back-on).
-- Does your team plan in sprints? While dates are locked, nobody can put a work item into a sprint or take one out, so **Ask** may fit your team better. See [What the lock changes](#what-the-lock-changes).
 
 If your plan or your kind of space stops you, the **Enforce** card says **Not available** and tells you why.
+
+**Check your space too.** The lock affects more than changes to a due date:
+
+- **Sprints.** While dates are locked, nobody can put a work item into a sprint or take one out, so **Ask** may fit your team better. See [What the lock changes](#what-the-lock-changes).
+- **A required due date.** If **Due date** is a required field in the space, make it optional first. While dates are locked, Jira doesn't show the field when someone creates a work item, so nobody could create one.
+- **Request forms.** In a service space, take **Due date** off the request forms first. While dates are locked, Jira refuses a customer's request that has a due date.
 
 ## What the lock changes
 
 The lock changes the space's permissions (Jira's list of who may do what) in two ways:
 
 1. **The space gets its own copy of the permission scheme.** If the space shares its permission scheme with other spaces, or uses Jira's default one, Slipwatch makes a copy for this space only, for example **FLT - Slipwatch Enforce**, and moves the space to it. The other spaces keep the original. If the space already has a scheme of its own, Slipwatch uses that.
-2. **People lose the permission to change due dates.** Jira calls this permission **Schedule issues**. Slipwatch removes it from everyone who has it.
+2. **People lose the permission to change due dates.** Jira calls this permission **Schedule issues**. Slipwatch removes it from everyone who has it. That goes for the first date too: people create a work item without a due date, then set it in the **Slipwatch** panel.
 
 The same permission also controls the order of work items, and sprints. So while dates are locked, nobody can:
 
 - drag a work item up or down on the **Board** or the **Backlog**
-- put a work item into a sprint, or take one out
+- put a work item into a sprint, take one out, or create one in a sprint
 - complete a sprint that still has open work items
 
 Starting a sprint still works, and so does moving a work item to another column on the board.
@@ -56,7 +64,7 @@ Starting a sprint still works, and so does moving a work item to another column 
 
    <img src="/screenshots/wizard-review.png" width="624" height="672" alt="Lock due dates in FLT: what the lock changes, in two parts, with Cancel and Lock due dates (outlined).">
 
-4. Select **Lock due dates**. Jira may ask you once to allow Slipwatch to act on your behalf. Choose **Allow**.
+4. Select **Lock due dates**. Jira may ask you once to let Slipwatch act on your behalf. If it does, allow it.
 5. Keep the page open. Each step gets a tick as it finishes. It takes a few seconds.
 6. Wait until the box says, for example, **Due dates in FLT are locked.** Then copy the message under **Tell your team**, and send it to your team. Neither Jira nor Slipwatch tells them.
 

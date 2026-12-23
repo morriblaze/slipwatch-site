@@ -11,6 +11,7 @@ title: "Turn on Ask"
 next:
   link: /settings/edit-the-reason-list/
   label: Edit the reason list
+# The same day, after a second strict check, tried in a real Jira: an automation that runs as a person brings that person the box.
 ---
 
 **Before you begin:** you need to be a space admin of the space, or a Jira admin.
@@ -37,11 +38,11 @@ The reason box opens when someone changes or clears a due date on the work item,
 It doesn't always open:
 
 - When a work item gets its first due date, nothing moved, so there is nothing to ask.
-- When an automation changes a date, there is nobody to ask.
+- When an automation changes a date, there is nobody to ask. If it's set to run as a person, Slipwatch asks that person.
 - Jira's phone app doesn't show Slipwatch, so no box opens there.
-- When many due dates change at once, Slipwatch asks about one of them, then Jira shows a notice, for example **3 due dates changed at once**. Its **Open the report** button leads to the others. If they are in several spaces, there is no button: open the report in each space.
+- When many due dates change at once, Slipwatch asks about one of them only. The others wait for a reason: see [When several dates change](/ask/when-slipwatch-asks-you-for-a-reason/#when-several-dates-change).
 
-People can skip the box with **Not now**. A change with no reason waits. Anyone who can see the work item can add the reason later, in the Slipwatch panel on the work item. See [Fill in missing reasons](/ask/fill-in-missing-reasons/).
+People can skip the box with **Not now**. A change with no reason waits. Anyone who can see the work item can add the reason later, in the **Slipwatch** panel on the work item. In the report, only people who can open it can: at first, space admins and Jira admins. See [Fill in missing reasons](/ask/fill-in-missing-reasons/) and [Who can see the reports](/settings/who-can-see-the-reports/).
 
 **Good to know:** while **Enforce** is on, **Watch** and **Ask** can't be chosen. To leave Enforce, unlock due dates first. See [Unlock due dates](/enforce/unlock-due-dates/).
 
