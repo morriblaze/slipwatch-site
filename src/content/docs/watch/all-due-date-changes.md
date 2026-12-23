@@ -19,7 +19,7 @@ Beside it, a bar splits the work items: **Earlier**, **On their first date**, **
 
 **The table** shows who changed each date, when, from which date to which, and the reason. Each column is explained in [Get your first report](/watch/get-your-first-report/#what-each-column-shows-in-all-due-date-changes). To add more columns, select **+** at the end of the headings. With [team-level data](/settings/who-can-see-the-reports/#the-two-levels), the table doesn't say who: **Changed by** and **Assignee** aren't there.
 
-A change that still needs a reason shows **Add** in its **Reason** column: select it to give the reason. A first due date needs none, so its cell is empty. With team-level data, you see **Add** only on your own changes. See [Fill in missing reasons](/ask/fill-in-missing-reasons/#in-the-report).
+A change that still needs a reason shows **Add** in its **Reason** column: select it to give the reason. A first due date needs none: if nobody gave one, its cell is empty. With team-level data, you see **Add** only on your own changes. See [Fill in missing reasons](/ask/fill-in-missing-reasons/#in-the-report).
 
 This report follows every filter you set. For example, **Days moved**, then **Later**, keeps only the moves that made a date later. See [Find who moved a deadline](/watch/find-who-moved-a-deadline/#what-each-filter-keeps).
 
