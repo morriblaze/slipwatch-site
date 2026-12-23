@@ -25,7 +25,7 @@ The line at the top of the page says what the numbers count, for example **Count
 These hold for every report:
 
 - Days are calendar days: weekends and holidays count too.
-- A change marked **Correction** (a date typed by mistake) doesn't count as a move. If you moved a date by mistake and put it right, give both changes this reason: see [Fill in missing reasons](/ask/fill-in-missing-reasons/). The first planned date stays the first one the work item had, even if that was the mistake. Every number that measures from it still does, for example **Delivery** and **Against first plan**.
+- A change marked **Correction** (a date typed by mistake) doesn't count as a move. If you moved a date by mistake and put it right, give both changes this reason: see [Fill in missing reasons](/ask/fill-in-missing-reasons/). The first planned date stays the first one the work item had, even if that was the mistake. The numbers that measure from it, such as **Delivery** and **Against first plan**, still use it.
 - If the space counts changes only from a set day, the filter row shows **Counting from** and that day. Changes before it are left out.
 - **Typical** means the middle one: line them all up, and half are bigger, half are smaller. One very late work item doesn't pull it off course.
 

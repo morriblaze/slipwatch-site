@@ -11,7 +11,7 @@ title: "Words Slipwatch uses"
 
 **Ask**: the setting where Slipwatch asks people why they changed a due date. It never stops anyone. See [Turn on Ask](/ask/turn-on-ask/).
 
-**Correction**: the reason for a date typed by mistake. A change marked Correction doesn't count as a move. See [Edit the reason list](/settings/edit-the-reason-list/).
+**Correction**: the reason type for a date typed by mistake. A change marked Correction doesn't count as a move. See [Edit the reason list](/settings/edit-the-reason-list/).
 
 **Due-date change**: any change to a work item's **Due date** field in Jira. Slipwatch records who made it, when, the old and new date, and the reason once someone gives one.
 
