@@ -22,6 +22,9 @@ title: "Get an email when a due date moves"
 # In British English, Jira says "Send customised email".
 # Plain text on purpose: Jira's rich text box turns the pasted parts in double brackets into code, and they break.
 # The pictures are Jira's own panel, from a draft flow in our test space.
+# 23 Dec 2026: the condition in step 5, tried twice that day in company-managed test spaces. A first due date runs nothing and uses
+# no steps; a moved date and a cleared one run the flow. A new or changed flow does nothing for up to a minute: nothing after 13 and 26
+# seconds, an email after 34 and 47.
 ---
 
 **Before you begin:**
@@ -40,36 +43,44 @@ title: "Get an email when a due date moves"
 
    <img src="/screenshots/jira-automation-trigger.png" width="451" height="367" alt="Jira's panel Field value changed. Two parts are outlined: Fields to monitor for changes, with Due date, and For, with Edit work item and Transition work item.">
 
-5. Select **Next**, then **Action**. Search for **email** and choose **Send customized email**.
-6. Under **Email name**, type **Due date moved**. The people who get the email don't see this name.
-7. Under **Recipient(s)**, choose who gets the email: type an address and press Enter, or choose from the list, for example **Reporter**.
-8. Leave **From** as it is. Under **Subject**, paste this:
+5. Select **Add condition**, then **{{smart values}} condition**, so a first due date doesn't send an email. Under **First value**, paste this:
+
+   ```text wrap
+   {{fieldChange.from}}
+   ```
+
+   Under **Condition**, choose **does not equal**. Leave **Second value** empty.
+
+6. Select **Next**, then **Action**. Search for **email** and choose **Send customized email**.
+7. Under **Email name**, type **Due date moved**. The people who get the email don't see this name.
+8. Under **Recipient(s)**, choose who gets the email: type an address and press Enter, or choose from the list, for example **Reporter**.
+9. Leave **From** as it is. Under **Subject**, paste this:
 
    ```text wrap
    Due date moved: {{issue.key}} {{issue.summary}}
    ```
 
-9. Scroll back up and select the **Content** tab. Under **Content format**, choose **Plain text**. Under **Content**, paste this:
+10. Scroll back up and select the **Content** tab. Under **Content format**, choose **Plain text**. Under **Content**, paste this:
 
-   ```text wrap
-   {{initiator.displayName}} moved the due date of {{issue.key}} {{issue.summary}}.
+    ```text wrap
+    {{initiator.displayName}} moved the due date of {{issue.key}} {{issue.summary}}.
 
-   Old date: {{fieldChange.from.toDate.mediumDate|"none"}}
-   New date: {{issue.duedate.mediumDate|"none"}}
-   Days moved: {{fieldChange.from.toDate.diff(issue.duedate).days|"-"}}
+    Old date: {{fieldChange.from.toDate.mediumDate|"none"}}
+    New date: {{issue.duedate.mediumDate|"none"}}
+    Days moved: {{fieldChange.from.toDate.diff(issue.duedate).days|"-"}}
 
-   See or add the reason in the Slipwatch panel:
-   {{issue.url}}
-   ```
+    See or add the reason in the Slipwatch panel:
+    {{issue.url}}
+    ```
 
-   Jira fills in every part in double brackets, for example the name and the dates.
+    Jira fills in every part in double brackets, for example the name and the dates.
 
-   <img src="/screenshots/jira-automation-email.png" width="451" height="411" alt="The Content tab of Jira's email settings: Content format, outlined, is set to Plain text, and the pasted text stands under Content.">
+    <img src="/screenshots/jira-automation-email.png" width="451" height="411" alt="The Content tab of Jira's email settings: Content format, outlined, is set to Plain text, and the pasted text stands under Content.">
 
-10. At the top, select the name that starts with **Untitled flow**, type a name you'll recognize, and select **✓**.
-11. Select **Enable**. Jira says **Flow added and running**.
+11. At the top, select the name that starts with **Untitled flow**, type a name you'll recognize, and select **✓**.
+12. Select **Enable**. Jira says **Flow added and running**.
 
-To try it, move a work item's due date. The people you chose usually get the email within a minute, from an address that starts with **jira@**. If it doesn't come, look in the spam folder. Then open **Automation** > **Audit log**: it lists each time the flow ran, and says what went wrong.
+To try it, wait a minute, then move the due date of a work item that already has one. The people you chose usually get the email within a minute, from an address that starts with **jira@**. If it doesn't come, look in the spam folder. Then open **Automation** > **Audit log**: it lists each time the flow ran, and says what went wrong.
 
 ## What the email says
 
@@ -87,13 +98,13 @@ For example:
 > <span>https:</span>//yourcompany.atlassian.net/browse/APP-12
 
 - A minus sign means the date moved earlier, for example **-3**.
-- **none** means there was no date: someone set the first due date, or cleared the old one. **Days moved** then shows only **-**.
+- **none** as the new date means someone cleared the due date. **Days moved** then shows only **-**.
 
 ## Good to know
 
-- **To see why a date moved**, open the link in the email. On the right, open the **Slipwatch** panel: it shows the reason, or lets you add it. A first due date never waits for a reason, so the panel may show none.
+- **To see why a date moved**, open the link in the email. On the right, open the **Slipwatch** panel: it shows the reason, or lets you add it.
 - **If someone moves many dates at once**, Jira sends one email for each work item.
 - **In a space that uses Enforce**, the email names Slipwatch, because Slipwatch writes the new date for you. The panel shows who moved it.
 - **A date moved by another flow** sends no email. To get those too, open your flow and select **Edit**. Go to **⋯** > **Settings**, choose **Allow other automations and user actions to trigger this flow**, and select **Update flow**. Those emails usually say that **Automation for Jira** moved the date.
-- **One flow for several spaces:** on the **Automation** page, a Jira admin selects **Global administration** and follows steps 2 to 10 there. Before step 11, go to **⋯** > **Settings**, choose **Multiple spaces** under **Scope**, and pick them under **Spaces**. Otherwise the flow runs in every space.
+- **One flow for several spaces:** on the **Automation** page, a Jira admin selects **Global administration** and follows steps 2 to 11 there. Before step 12, go to **⋯** > **Settings**, choose **Multiple spaces** under **Scope**, and pick them under **Spaces**. Otherwise the flow runs in every space.
 - **To stop the emails**, go to **Space settings** > **Automation** and switch the flow off under **Enabled**.
