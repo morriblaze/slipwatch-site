@@ -152,7 +152,7 @@ export default defineConfig({
 				{ tag: 'meta', attrs: { property: 'og:image', content: 'https://slipwatch.app/link-preview.png' } },
 				{ tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
 				{ tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
-				{ tag: 'meta', attrs: { property: 'og:image:alt', content: 'Slipwatch: Who moved my deadline?' } },
+				{ tag: 'meta', attrs: { property: 'og:image:alt', content: 'Slipwatch: Who moved the deadline?' } },
 			],
 			// The search box (8 Dec 2026, the complete help): the menu no longer shows every page at a glance, the
 			// moment the help brainstorm of 11 Oct 2026 named. Pagefind builds its index with the site, and the
