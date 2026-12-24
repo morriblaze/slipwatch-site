@@ -558,12 +558,12 @@ const runPage = `(() => {
 					<div class="film" id="film">
 						<div class="screen">
 							<video class="silent" muted playsinline preload="none" width="1152" height="648" tabindex="-1" aria-hidden="true" hidden></video>
-							<video class="whole" preload="none" playsinline width="1920" height="1080" aria-label="The film, 47 seconds: Tom moves a due date in Jira, Slipwatch asks him why, and the report adds up the whole team’s reasons." hidden>
+							<video class="whole" preload="none" playsinline width="1920" height="1080" aria-label="The film, 47 seconds: Tom moves a due date in Jira, Slipwatch asks him why, and the report adds up the whole team’s reasons." aria-describedby="film-voice" hidden>
 								<source src="/front/film.mp4" type="video/mp4" />
 								<track kind="captions" src="/front/film.vtt" srclang="en" label="English" />
 							</video>
 							<noscript>
-								<video class="whole" controls preload="metadata" playsinline poster="/front/film-asks.webp" width="1920" height="1080" aria-label="The film, 47 seconds: Tom moves a due date in Jira, Slipwatch asks him why, and the report adds up the whole team’s reasons.">
+								<video class="whole" controls preload="metadata" playsinline poster="/front/film-asks.webp" width="1920" height="1080" aria-label="The film, 47 seconds: Tom moves a due date in Jira, Slipwatch asks him why, and the report adds up the whole team’s reasons." aria-describedby="film-voice">
 									<source src="/front/film.mp4" type="video/mp4" />
 									<track kind="captions" src="/front/film.vtt" srclang="en" label="English" />
 								</video>
@@ -582,6 +582,7 @@ const runPage = `(() => {
 						<button type="button" class="shut" aria-label="Close the film">
 							<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 1.5l11 11M12.5 1.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg>
 						</button>
+						<p class="voice" id="film-voice"><span>The voice is made with AI.</span> <span>No human performer is depicted.</span></p>
 					</div>
 				</div>
 			</section>
