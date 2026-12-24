@@ -61,7 +61,7 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
 ## How the front page works
 
 - The page is `src/pages/index.astro`, with its own look in `src/front/front.css`. The help pages keep Starlight's.
-- **The parts, in order**: the first screen (`.hero`), the problem (`.problem`), how it works with the calendar card
+- **The parts, in order**: the first screen (`.hero`, with the film, `#film`), the problem (`.problem`), how it works with the calendar card
   (`#how-it-works`), the seven reports (`#reports`), the first date (`.hide`), the three levels (`#levels`), the free
   trial (`#trial`), the price (`#price`), questions and answers (`#questions`), the ending (`.close`). The bar's links
   and the links inside the page use these names.
@@ -83,7 +83,8 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
      per user."; the line "Every user above 100 costs less."), "Day 30" in the trial, the answer "What happens after the
      30 days?" ("$1.50 per user a month, with volume discounts") and the email to the Jira admin (`note`, "at most
      $1.50"). The help says the price too, in the same words: `get-started/free-trial-and-subscription.md` (its first
-     line) and `help/faq.md` ("What does Slipwatch cost, and how long is the free trial?").
+     line) and `help/faq.md` ("What does Slipwatch cost, and how long is the free trial?"). The film's last picture says
+     "Free forever for up to 10 users. Bigger teams: 30-day free trial.": if that changes, the film is made again.
   4. Open the help page `order-slipwatch-if-you-pay-yearly.md`, and try its two links that need the listing: "Slipwatch's
      prices" must open the listing's Pricing tab, with **Annually** on it, and Atlassian's form must find Slipwatch under
      "Which apps do you want to include in your quote" (look only, send nothing).
@@ -114,17 +115,34 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
   updated" line.
 - **Words.** The page calls a work item a "task". Inside the seven reports the words are the app's own ("work items").
   "Slipwatch™" carries the mark only in the first sentence under the headline.
-- **The first screen** fits a laptop window of 1366 by 650, a small one of 1280 by 600 and a phone of 390 by 844, all
-  three cards included: the headline's size follows the window's height (`vh`) as well as its width. On a phone, cards 1 and 2 are their title line
-  only. The cards' movement is CSS only, once, under five seconds. It runs only where the first script has set
-  `data-story="play"` on the page: not for a visitor who comes back. With scripts off or less movement asked for, the
-  cards show their last state. Every word can be read from the first moment.
-- **The first screen's three cards** (22 Dec 2026). A visitor whose dates keep moving needs one thing most: what keeps
-  making the work late, added up in days. So card 3 is "You know what to fix first." with the three causes that cost the
-  most days. The line above them says the days are added up: without it, 71 days look like the lateness of one task. `liveBars()` draws them when the site is built; like the two dates in card 1, they stay the story's own when
-  the visitor moves a date. The three reasons in card 2 are of the same three kinds as the bars, so the cards tell one
-  story. The lock stays off the first screen: it needs Jira's Standard plan or higher and a company-managed space, and
-  the free price stands beside the cards.
+- **The first screen** is the headline, one sentence, two links, the free line and the film, all in one window: a laptop's of
+  1366 by 650 or 1280 by 600, 1024 by 768, and a phone of 390 by 844. The headline's size follows the window's height (`vh`)
+  as well as its width (`--h1`), and so does the film's width. From 960 px the film stands on the right, under the
+  headline's first line and beside "And why?" (that second line is never wider than two fifths of the page). Below 960 px it
+  stands under the words. The lock stays off the first screen: it needs Jira's Standard plan or higher and a company-managed
+  space, and the free price stands there.
+- **The film** (`#film`, on the first screen since 24 Dec 2026). It took the place of three cards ("Tom moves a due date.",
+  "Slipwatch asks why.", "You know what to fix first."), because it tells the same three steps with the app's real screens.
+  - **Before the press** a silent cut of it moves, once, for 15 seconds: from "Tom moves the date." to "That is what you fix
+    first.", where it rests. It moves only while it is in the window, and a small button in the corner stops it. The first
+    script sets `data-film="moves"` unless the visitor asked for less movement or to save data; then, and in a browser that
+    lets nothing move by itself (an iPhone that saves its battery), one still picture stands there: the box that asks why.
+  - **The press.** The whole picture is the button; "See how it works" does the same. The words "Play with sound 0:47" hang on
+    the picture's lower edge and hide no words of it at any size (`cqw`). The button is white, not peach: peach is for trying the
+    app. Until the film's first picture has come, everything stands as it was and the button's triangle beats. Then the whole
+    film plays from its beginning, with its voice, and the browser's own controls take over: stop, sound, captions, the full
+    screen. Sound never starts by itself.
+  - **From 960 px on the film takes the whole first screen** (`.hero.on`), so its own title stands in place of the page's
+    headline and not beside it. The words keep their room, unseen. The cross, Escape and the film's end give the page back. On a
+    narrower window it plays where it stands, right under the bar. After the cross or Escape the silent cut goes on; after the
+    film's own end it rests on its last picture, so nothing moves beside the trial's button.
+  - **With scripts off** the whole film stands there with its controls from the start: the copy inside `<noscript>`.
+  - **The files** in `public/front`: `film.mp4` (1920 by 1080, with its voice) and `film.vtt` (the captions) are fetched only
+    after the press; `film-quiet.mp4`, for a phone `film-quiet-small.mp4` (the silent cut), only after the page has loaded;
+    `film-first.webp` (the silent cut's first picture) and `film-asks.webp` (the box): a visitor gets one of the two. All of
+    it comes from our own website, not from YouTube, which would set cookies.
+  - **A new film**: the vault's `Claude Operations/Website front page/README.md`, "The film", makes all six files. Then change
+    "0:47" and "47 seconds" in the button and in the `aria-label`s, if its length changed.
 - **Two scripts, each run twice.** `src/front/demo.js` is the card with the calendar. `src/front/live.js` draws the
   seven reports and counts their numbers. `index.astro` runs both when the site is built, so the page is complete with
   scripts off, and puts the same code into the page, so the dates follow the visitor's month and never get old. In both
@@ -134,14 +152,13 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
   (40 work items, the table `LIVE_WORK`) around it, and APP-12 is the last date of its plan, so the report Trend follows
   it. Every date and number about this team comes from the two files: `demoEcho()` for the task's dates and words,
   `liveNumbers()` for the numbers beside the seven questions, `liveEcho()` for the sentence under the first report and the
-  two numbers in the Watch card, `liveBars()` for the bars on the first screen's third card and on the trial's. Type none by hand. Two places hold the story's fixed words: the first screen's cards and
+  two numbers in the Watch card, `liveBars()` for the bars on the trial's third card. Type none by hand. Two places hold the story's fixed words: the film and
   `share.mjs` ("Tom", "14 days later", "Waiting on another team"). The build stops if the card's first day and the report
   Trend's "since" are different days.
 - **The visitor's move goes through the whole page.** A new due date in the card calls `show(s)` in `index.astro`, which
   draws again: the seven reports, the lines "Before your move" beside the seven questions (`data-was`), the button under
   Trend (`data-dare`; the buttons `data-demo="back"` and `data-demo="again"` are handled in `demoRun`), every word marked
-  `data-echo`, the two bars (`data-rail`) and the trial's third card (`data-bars`). The first screen's two dates are marked `data-echo` too, but stay the
-  story's own. After a saved reason, the card's line ends in the link "See it", which opens the report Changes by reason
+  `data-echo`, the two bars (`data-rail`) and the trial's third card (`data-bars`). After a saved reason, the card's line ends in the link "See it", which opens the report Changes by reason
   (`data-go`, handled in the page's last script).
 - **Coming back.** A visitor who opens a help page and comes back, or reloads, finds their moves and the reports they
   had open. `demoKeep()` and the page's last script write them into this tab's history entry (`history.state.slipwatch`:
@@ -180,7 +197,7 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
   and the build stops if `LIVE_WORK` no longer holds such a move. Card 3 is drawn by `liveBars()` and follows the
   visitor's move.
 - **One answer to "Why do our dates move?"** The number beside the first question, the sentence under its report and the
-  bars on the first screen and in the trial all start from `liveCostly()` in `live.js`, and their names from
+  bars in the trial all start from `liveCostly()` in `live.js`, and their names from
   `LIVE_CAUSES`.
 - **The reports are written by hand**, from what the help says and its pictures show. `live.js` and `live.css` hold
   none of the app's code, and none may be copied into them. Each carries the tag "Example data". The page must not say

@@ -140,9 +140,9 @@ const first = `(() => {
 	const dark = kept ? kept === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
 	root.dataset.theme = dark ? 'dark' : 'light';
 	root.dataset.js = 'on';
-	let back = null;
-	try { back = history.state && history.state.slipwatch; } catch {}
-	if (!back) root.dataset.story = 'play';
+	// A silent piece of the film moves on the first screen, unless the visitor asked for less movement or to save data.
+	const still = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+	if (!still) root.dataset.film = 'moves';
 })()`;
 const runDemo = `(() => {
 ${pageScript}
@@ -198,6 +198,123 @@ ${pageScript}
 	document.addEventListener('DOMContentLoaded', () => show(last ?? demoStory(new Date())));
 })()`;
 const runPage = `(() => {
+	// The film on the first screen. Before the press, a short silent cut of it plays once (15 seconds) while it is in the
+	// window, and a small button stops it. The press starts the whole film from its beginning, with its voice, and the
+	// browser's own controls take over: stop, sound, captions, the full screen. On a wide window it takes the whole first
+	// screen, and gives it back when it ends or is closed; on a narrow one it plays where it stands.
+	// With scripts off the whole film stands there with its controls from the start: the copy inside <noscript>, which a
+	// browser with scripts on never reads, so it fetches one still picture and not two.
+	{
+		const root = document.documentElement;
+		const film = document.querySelector('.film');
+		const hero = film.closest('.hero');
+		const [whole, quiet, play, hold, shut] = ['whole', 'silent', 'play', 'hold', 'shut'].map((name) => film.querySelector('.' + name));
+		const moves = root.dataset.film === 'moves';
+		let pressed = false;
+		let held = false;
+		let over = !moves;
+		let seen = false;
+		let from = null;
+		// Some browsers let nothing move by itself, an iPhone that saves its battery for one: there a still picture stands.
+		const refused = (e) => {
+			if (e.name === 'AbortError' || pressed) return;
+			over = quiet.hidden = hold.hidden = true;
+			delete root.dataset.film;
+		};
+		const turn = () => {
+			if (over || quiet.hidden || quiet.ended) return;
+			seen && !held && !pressed ? quiet.play().catch(refused) : quiet.pause();
+		};
+		const begin = () => {
+			// Pressed before the page had loaded: the whole film comes first.
+			if (pressed || over || !quiet.hidden) return;
+			// A phone gets a smaller file.
+			quiet.src = '/front/film-quiet' + (matchMedia('(max-width: 43.99rem)').matches ? '-small' : '') + '.mp4';
+			quiet.hidden = hold.hidden = false;
+			new IntersectionObserver(([e]) => { seen = e.isIntersecting; turn(); }, { threshold: 0.6 }).observe(film);
+		};
+		// The headline is read first: the film's first picture stands still for a second.
+		addEventListener('load', () => setTimeout(begin, 1000));
+		quiet.addEventListener('ended', () => { over = hold.hidden = true; });
+		hold.addEventListener('click', () => {
+			held = !held;
+			hold.setAttribute('aria-pressed', held);
+			turn();
+		});
+		const large = matchMedia('(min-width: 60rem)');
+		// All of it under the bar: on a narrow window at once below it, so the page's headline makes room for the film's own.
+		const look = (behavior) => film.scrollIntoView({ block: large.matches ? 'nearest' : 'start', behavior });
+		const stage = (on) => {
+			const was = film.getBoundingClientRect();
+			const low = hero.offsetHeight;
+			hero.classList.toggle('on', on);
+			if (on) look(moves && !large.matches ? 'smooth' : 'instant');
+			if (!moves || !large.matches) return;
+			// It grows from where it stood, and the first screen's lower edge moves with it.
+			const to = film.getBoundingClientRect();
+			const pace = { duration: 420, easing: 'cubic-bezier(0.3, 0, 0.1, 1)' };
+			film.animate([{ transformOrigin: '0 0', transform: 'translate(' + (was.x - to.x) + 'px, ' + (was.y - to.y) + 'px) scale(' + was.width / to.width + ')' }, { transformOrigin: '0 0', transform: 'none' }], pace);
+			hero.animate([{ height: low + 'px' }, { height: hero.offsetHeight + 'px' }], pace);
+		};
+		// The picture that stood there stays until the film's own first picture has come. Then they change places.
+		const arrive = () => {
+			if (!pressed) return;
+			play.removeAttribute('aria-busy');
+			play.hidden = true;
+			whole.controls = true;
+			stage(true);
+			whole.focus({ preventScroll: true });
+		};
+		const start = (e) => {
+			if (pressed) return;
+			pressed = hold.hidden = true;
+			// Started from the keyboard (the frame of its place shows), it gives that place back when it closes.
+			from = CSS.supports('selector(:focus-visible)') && e.currentTarget.matches(':focus-visible') ? e.currentTarget : null;
+			play.setAttribute('aria-busy', 'true');
+			whole.hidden = false;
+			turn();
+			whole.readyState > 1 ? arrive() : whole.addEventListener('loadeddata', arrive, { once: true });
+			whole.play().catch((e) => { if (e.name !== 'AbortError') close(); });
+		};
+		const close = () => {
+			if (!pressed) return;
+			const inside = film.contains(document.activeElement);
+			pressed = false;
+			play.removeAttribute('aria-busy');
+			whole.pause();
+			whole.currentTime = 0;
+			whole.controls = false;
+			whole.hidden = true;
+			play.hidden = false;
+			stage(false);
+			if (inside) from ? from.focus({ preventScroll: true }) : document.activeElement.blur();
+			hold.hidden = over;
+			begin();
+			turn();
+		};
+		play.hidden = false;
+		play.addEventListener('click', start);
+		hero.querySelector('[href="#film"]').addEventListener('click', (e) => { e.preventDefault(); start(e); });
+		shut.addEventListener('click', close);
+		// The film could not be fetched: everything is as before the press, and the next press tries again.
+		whole.querySelector('source').addEventListener('error', () => { close(); whole.load(); });
+		addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+		// A tablet turned while the film plays.
+		large.addEventListener('change', () => { if (hero.classList.contains('on')) look('instant'); });
+		// The whole story is told: the small picture goes to its own end, so nothing moves beside the trial's button afterwards.
+		whole.addEventListener('timeupdate', () => {
+			if (over || !(whole.duration - whole.currentTime < 2)) return;
+			over = true;
+			if (quiet.readyState) quiet.currentTime = quiet.duration;
+			else { quiet.hidden = true; delete root.dataset.film; }
+		});
+		whole.addEventListener('ended', async () => {
+			if (document.fullscreenElement) await document.exitFullscreen();
+			else if (whole.webkitDisplayingFullscreen) whole.webkitExitFullscreen();
+			close();
+		});
+	}
+
 	// The reports: on a wide window the questions stand on the left and one report is open beside them, and the part is as
 	// high as that report. On a phone they stand one under the other, and any number of them can be open.
 	const tour = document.querySelector('.tour');
@@ -434,38 +551,38 @@ const runPage = `(() => {
 						</p>
 						<p class="buttons">
 							<a class="button" {...SHOP} aria-label="Try it free for 30 days (opens in a new tab)">Try it free for 30 days</a>
-							<a class="plain" href="#how-it-works">See how it works</a>
+							<a class="plain" href="#film">See how it works</a>
 						</p>
 						<p class="small"><a href="#price"><b>FREE forever</b> for up to 10 users</a></p>
 					</div>
-					<ol class="picture">
-						<li class="card one">
-							<p class="name"><i aria-hidden="true">1</i> <span>Tom moves a due date.</span></p>
-							<div class="inside">
-								<p class="task">Fix login timeout</p>
-								<p class="dates"><del data-echo="planned">{echo.planned}</del> <ins data-echo="moved">{echo.moved}</ins></p>
-								<p class="how-far">14 days later</p>
-							</div>
-						</li>
-						<li class="card two-of-three">
-							<p class="name"><i aria-hidden="true">2</i> <span>Slipwatch asks why.</span></p>
-							<div class="inside">
-								<ul>
-									<li>Scope changed</li>
-									<li class="picked">Waiting on another team<span class="sr"> (Tom’s answer)</span></li>
-									<li>Technical issue</li>
-								</ul>
-							</div>
-						</li>
-						<li class="card three">
-							<p class="name"><i aria-hidden="true">3</i> <span>You know what to fix first.</span></p>
-							<div class="inside">
-								<p class="example">Example, days added up:</p>
-								<ul class="causes" set:html={demo.liveBars(story)} />
-							</div>
-						</li>
-						<li class="light" aria-hidden="true"></li>
-					</ol>
+					<div class="film" id="film">
+						<div class="screen">
+							<video class="silent" muted playsinline preload="none" width="1152" height="648" tabindex="-1" aria-hidden="true" hidden></video>
+							<video class="whole" preload="none" playsinline width="1920" height="1080" aria-label="The film, 47 seconds: Tom moves a due date in Jira, Slipwatch asks him why, and the report adds up the whole team’s reasons." hidden>
+								<source src="/front/film.mp4" type="video/mp4" />
+								<track kind="captions" src="/front/film.vtt" srclang="en" label="English" />
+							</video>
+							<noscript>
+								<video class="whole" controls preload="metadata" playsinline poster="/front/film-asks.webp" width="1920" height="1080" aria-label="The film, 47 seconds: Tom moves a due date in Jira, Slipwatch asks him why, and the report adds up the whole team’s reasons.">
+									<source src="/front/film.mp4" type="video/mp4" />
+									<track kind="captions" src="/front/film.vtt" srclang="en" label="English" />
+								</video>
+							</noscript>
+						</div>
+						<button type="button" class="play" aria-label="Play with sound: the film, 47 seconds" hidden>
+							<span>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8a1 1 0 0 0 1.53.85l11.6-7.4a1 1 0 0 0 0-1.7L8.53 3.75A1 1 0 0 0 7 4.6Z" fill="currentColor"></path></svg>
+								Play with sound <i>0:47</i>
+							</span>
+						</button>
+						<button type="button" class="hold" aria-label="Stop the moving picture" aria-pressed="false" hidden>
+							<svg class="stop" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z" fill="currentColor"></path></svg>
+							<svg class="go" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1L3.92.7A.6.6 0 0 0 3 1.2Z" fill="currentColor"></path></svg>
+						</button>
+						<button type="button" class="shut" aria-label="Close the film">
+							<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 1.5l11 11M12.5 1.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg>
+						</button>
+					</div>
 				</div>
 			</section>
 

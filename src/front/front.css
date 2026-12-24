@@ -288,9 +288,10 @@ header.bar nav a:not(.button):hover {
 }
 
 
-/* The first screen: the two questions, one sentence, and three cards that tell what happens. On a low window the
+/* The first screen: the two questions, one sentence, and the film that shows what happens. On a low window the
    headline gets smaller first, so that all of it fits. */
 .hero {
+	--h1: min(calc(2 * var(--half) / 10.65), max(4rem, 14.2vh));
 	position: relative;
 	isolation: isolate;
 	overflow: hidden;
@@ -306,7 +307,7 @@ header.bar nav a:not(.button):hover {
 }
 h1 {
 	margin-block: clamp(0.5rem, 1.6vh, 1rem) clamp(1.25rem, 4vh, 2.75rem);
-	font-size: min(calc(2 * var(--half) / 10.65), max(4rem, 14.2vh));
+	font-size: var(--h1);
 	line-height: 0.98;
 	letter-spacing: -0.03em;
 	white-space: nowrap;
@@ -335,261 +336,216 @@ h1 .moved {
 	color: #ffffff;
 }
 
-.picture {
+/* The film stands where the three cards stood: it tells the same three steps, with the app's real screens. Its still
+   picture is the ground of its frame, so one picture is fetched: the box that asks why, or, where a silent piece of the
+   film will move (the first script says so), that piece's first picture. */
+.hero .film {
 	position: relative;
 	isolation: isolate;
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr) minmax(0, 1.42fr);
-	gap: var(--gap);
-	align-items: stretch;
-	margin: 0;
-	padding: 0;
-	list-style: none;
+	container-type: inline-size;
+	scroll-margin-top: 0.75rem;
+	margin-bottom: 3rem;
 }
-.card {
-	position: relative;
-	padding: 1.125rem 1rem 1.25rem;
-	border: 1px solid rgb(255 255 255 / 0.2);
-	border-radius: 0.875rem;
-	background: rgb(255 255 255 / 0.09);
-	color: #ffffff;
-	font-size: 1rem;
-	line-height: 1.35;
-}
-.card .name {
-	display: grid;
-	grid-template-columns: auto minmax(0, 1fr);
-	gap: 0.625rem;
-	align-items: start;
-	font: 700 1.25rem/1.1 var(--big);
-	letter-spacing: -0.01em;
-}
-.card .name span {
-	padding-top: 0.2em;
-	text-wrap: balance;
-}
-.card .name i {
-	display: grid;
-	place-items: center;
-	width: 1.625rem;
-	height: 1.625rem;
-	border-radius: 50%;
-	background: rgb(255 255 255 / 0.18);
-	font-size: 1rem;
-	font-style: normal;
-	line-height: 1;
-	padding-top: 0.16em;
-}
-.card .inside {
-	margin-top: 1.25rem;
-}
-.card .task {
-	font-weight: 600;
-}
-.card .dates {
-	margin-top: 0.875rem;
-	padding-top: 0.75rem;
-	border-top: 1px solid rgb(255 255 255 / 0.2);
-}
-.card .dates > * {
-	display: block;
-	width: fit-content;
-	white-space: nowrap;
-}
-.card del {
-	margin-top: 0.125rem;
-	color: #e6dbec;
-	font-size: 1.0625rem;
-	text-decoration: none;
-	background: linear-gradient(var(--later), var(--later)) 0 55% / 100% 2px no-repeat;
-}
-.card ins {
-	margin-top: 0.25rem;
-	font: 700 1.5rem/1.2 var(--big);
-	letter-spacing: -0.015em;
-	text-decoration: none;
-}
-.card .how-far {
-	margin-top: 0.375rem;
-	color: #ff9d8f;
-	font-size: 1.0625rem;
-	font-weight: 600;
-}
-.card ul {
-	display: grid;
-	gap: 0.25rem;
-	margin: 0.625rem -0.375rem 0;
-	list-style: none;
-}
-.card ul li {
-	padding: 0.4rem 0.375rem;
-	border-radius: 0.375rem;
-	color: #d9c8e2;
-	font-size: 0.9375rem;
-	line-height: 1.3;
-}
-.card .picked {
-	background: var(--peach);
-	color: var(--plum-deep);
-	font-weight: 600;
-}
-/* The answer: the biggest and brightest card. The causes, added up; the one that costs the most days stands out. */
-.card.three {
-	margin-block: -0.75rem;
-	padding: 1.75rem 1.5rem 1.5rem;
-	border-color: transparent;
-	background: #ffffff;
-	color: #35263f;
-	box-shadow: 0 0 3.5rem rgb(255 177 153 / 0.5);
-}
-.three .name {
-	color: var(--plum);
-	font-size: 1.4375rem;
-}
-.three .name i {
-	width: 1.875rem;
-	height: 1.875rem;
-	background: #efe8f3;
-	font-size: 1.125rem;
-}
-.three .inside {
-	margin-top: 1rem;
-}
-.three .example {
-	color: #62566b;
-	line-height: 1.3;
-}
-.three .causes {
-	gap: 0.75rem;
-	margin: 0.625rem 0 0;
-}
-.three .causes li {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto;
-	gap: 0.3125rem 0.75rem;
-	padding: 0;
-	color: var(--plum);
-	font-size: 1rem;
-	line-height: 1.2;
-}
-.three .causes b {
-	font-weight: 650;
-	white-space: nowrap;
-}
-.three .causes li > i {
-	grid-column: 1 / -1;
-	height: 0.5rem;
-}
-.three .causes i i {
-	display: block;
-	height: 100%;
-	border-radius: 0.25rem;
-	background: #d9cbe1;
-}
-.three .causes li:first-child {
-	color: #d63a44;
-	font: 700 1.25rem/1.15 var(--big);
-}
-.three .causes li:first-child b {
-	font-weight: 700;
-}
-.three .causes li:first-child > i {
-	height: 0.625rem;
-}
-.three .causes li:first-child i i {
-	background: #f2545b;
-}
-/* A small arrow from card to card. */
-.card + .card::before {
+.hero .film::before {
 	content: '';
 	position: absolute;
-	top: 50%;
-	right: calc(100% + var(--gap) / 2 - 0.5625rem);
-	width: 1.125rem;
-	height: 0.875rem;
-	margin-top: -0.4375rem;
-	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14' fill='none' stroke='%23ffb199' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 7h14M10 1.5 15.5 7 10 12.5'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-/* The soft light: it ends its walk on the answer, and stands there from the start where nothing moves. */
-.light {
-	--one: 14%;
-	--two: 45%;
-	--three: 80%;
-	position: absolute;
 	z-index: -1;
-	top: 50%;
-	left: var(--three);
-	width: 25rem;
-	height: 25rem;
-	margin: -12.5rem;
-	border-radius: 50%;
-	background: radial-gradient(closest-side, rgb(255 177 153 / 0.62), rgb(255 127 115 / 0.26) 55%, transparent);
+	inset: -8% -10% -14%;
+	background: radial-gradient(closest-side, rgb(255 177 153 / 0.5), rgb(255 127 115 / 0.2) 55%, transparent);
 	pointer-events: none;
 }
-[data-story='play'] .light {
-	animation: walk 4.4s ease-in-out backwards;
+.film .screen {
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: 16 / 9;
+	border-radius: 0.875rem;
+	background: #3b1f4a url('/front/film-asks.webp') center / cover no-repeat;
+	box-shadow:
+		0 0 0 1px rgb(255 255 255 / 0.22),
+		0 1.25rem 2.5rem -0.75rem rgb(20 8 28 / 0.7);
 }
-[data-story='play'] .card.three {
-	animation: answer 0.8s 3.4s ease-out backwards;
+[data-film='moves'] .film .screen {
+	background-image: url('/front/film-first.webp');
 }
-[data-story='play'] .card del {
-	animation: give-way 0.6s 0.8s ease-in-out backwards;
+/* One pixel over its frame on every side: at some widths a hair of the ground showed beside it. */
+.film video {
+	position: absolute;
+	inset: -1px;
+	display: block;
+	width: calc(100% + 2px);
+	height: calc(100% + 2px);
 }
-[data-story='play'] .card ins {
-	animation: take-over 0.7s 1s var(--spring) backwards;
+/* Asked for, but its first picture isn't here yet: what stood there before still shows. */
+.film .whole:not([controls]) {
+	opacity: 0;
 }
-[data-story='play'] .card .picked {
-	animation: pick 0.45s 2.5s ease-out backwards;
+.film :is(video, button)[hidden] {
+	display: none;
 }
-@keyframes walk {
-	0%,
-	34% {
-		left: var(--one);
+.film video:focus-visible {
+	outline-offset: -3px;
+	border-radius: 0.875rem;
+}
+/* Before the press the whole picture is the button. Its words hang on the picture's lower edge, so they hide nothing. */
+.film .play {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	border-radius: 0.875rem;
+	background: none;
+	color: var(--plum-deep);
+	font: inherit;
+	cursor: pointer;
+}
+.film .play > span {
+	position: absolute;
+	top: calc(100% - 0.5cqw);
+	left: 50%;
+	display: flex;
+	gap: 0.625rem;
+	align-items: center;
+	min-height: 3.25rem;
+	padding: 0 1.375rem 0 1.125rem;
+	border-radius: 2rem;
+	background: #ffffff;
+	box-shadow:
+		0 0 0 0.25rem #3b1f4a,
+		0 0.625rem 1.75rem rgb(20 8 28 / 0.55);
+	font-size: 1.125rem;
+	font-weight: 700;
+	white-space: nowrap;
+	transform: translateX(-50%);
+	transition: transform 0.2s;
+}
+.film .play[aria-busy] > span > svg {
+	animation: beat 0.5s infinite alternate;
+}
+@keyframes beat {
+	to {
+		opacity: 0.25;
 	}
-	50%,
-	64% {
-		left: var(--two);
-	}
-	84%,
-	100% {
-		left: var(--three);
-	}
 }
-@keyframes answer {
-	from {
-		box-shadow: 0 0 0 rgb(255 177 153 / 0);
-	}
+.film .play:hover > span {
+	transform: translateX(-50%) scale(1.05);
 }
-@keyframes give-way {
-	from {
-		color: #ffffff;
-		background-size: 0 2px;
-	}
+.film .play svg {
+	flex: none;
+	width: 1.375rem;
+	height: 1.375rem;
 }
-@keyframes take-over {
-	from {
-		color: #d9c8e2;
-		transform: translateY(0.35rem) rotateX(65deg);
-	}
+.film .play i {
+	padding-left: 0.625rem;
+	border-left: 1px solid rgb(36 18 46 / 0.35);
+	font-style: normal;
+	font-weight: 600;
 }
-@keyframes pick {
-	from {
-		background: transparent;
-		color: #d9c8e2;
+.film .play:focus-visible {
+	outline-offset: 3px;
+}
+/* Two small round buttons: one in the picture's corner stops the silent piece; one beside the whole film closes it. */
+.film :is(.hold, .shut) {
+	position: absolute;
+	display: grid;
+	place-items: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgb(36 18 46 / 0.78);
+	color: #ffffff;
+	cursor: pointer;
+}
+.film .hold {
+	right: 0.625rem;
+	bottom: 0.625rem;
+}
+.film .shut {
+	top: 0;
+	left: calc(100% + 0.25rem);
+	display: none;
+}
+.film :is(.hold, .shut):hover {
+	background: var(--plum-deep);
+}
+.film .hold:focus-visible {
+	outline: 3px solid #ffffff;
+	outline-offset: 0;
+	box-shadow: 0 0 0 6px var(--plum-deep);
+}
+.film :is(.hold, .shut) svg {
+	width: 0.875rem;
+	height: 0.875rem;
+}
+.film .hold[aria-pressed='true'] .stop,
+.film .hold[aria-pressed='false'] .go {
+	display: none;
+}
+/* Side by side: the film stands on the right, beside "And why?" and the words under it. The headline's second line is
+   never wider than two fifths of the page, so the film's column never reaches it. The film starts under the headline's
+   first line (--h1 is the headline's size), and its size follows the window's height too, so the whole first screen fits
+   a low laptop window. */
+@media (min-width: 60rem) {
+	.hero .wrap {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 55%);
+		grid-template-rows: auto auto 1fr;
+		column-gap: 2.5rem;
+	}
+	.opening .buttons {
+		gap: 0.75rem 1rem;
+	}
+	.opening .button {
+		padding-inline: 1.125rem;
+	}
+	.hero .kind {
+		grid-area: 1 / 1 / 2 / -1;
+	}
+	.hero h1 {
+		grid-area: 2 / 1 / 3 / -1;
+	}
+	.hero .opening {
+		grid-area: 3 / 1;
+	}
+	.hero .film {
+		grid-area: 2 / 2 / 4 / 3;
+		align-self: start;
+		justify-self: end;
+		width: min(100%, max(24rem, (100svh - 24.5vh - 9.75rem) * 16 / 9));
+		margin-top: calc(var(--h1) * 1.08 + 0.5rem);
+	}
+	/* After the press the film takes the whole first screen. The words keep their room, unseen, so nothing below moves. When it
+	   closes they are there at once and only fade in, so the keyboard's place can go back to the link that started it. */
+	.hero :is(.kind, h1, .opening) {
+		transition: opacity 0.25s;
+	}
+	.hero.on :is(.kind, h1, .opening) {
+		visibility: hidden;
+		opacity: 0;
+		transition:
+			opacity 0.25s,
+			visibility 0.25s;
+	}
+	.hero.on .film {
+		z-index: 2;
+		grid-area: 1 / 1 / 4 / -1;
+		place-self: center;
+		width: min(100%, 177.778svh - 11.6rem);
+		margin: 0;
+	}
+	.hero.on .shut {
+		display: grid;
 	}
 }
 @media (min-width: 75rem) {
 	.hero .wrap {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 48.25rem);
-		column-gap: 2.5rem;
-		align-items: center;
-	}
-	.hero :is(.kind, h1) {
-		grid-column: 1 / -1;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 57%);
 	}
 	.opening .lead {
 		font-size: 1.3125rem;
+		text-wrap: pretty;
 	}
 	.opening .buttons {
 		gap: 0.75rem 1.25rem;
@@ -598,45 +554,16 @@ h1 .moved {
 		padding-inline: 1.25rem;
 	}
 }
-/* A small laptop: the words get more of the width, so the whole first screen fits a window of 1280 by 600. */
-@media (min-width: 75rem) and (max-width: 82.49rem) {
-	.hero .wrap {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 45rem);
-		column-gap: 2rem;
-	}
-	.picture {
-		--gap: 1.25rem;
-	}
-	.card.three {
-		padding-inline: 1.25rem;
-	}
-}
-@media (max-width: 74.99rem) {
+@media (max-width: 59.99rem) {
 	.opening {
 		max-width: 42rem;
 	}
-	.picture {
-		margin-top: 2.5rem;
+	.hero .film {
+		width: min(100%, max(20rem, (100svh - 6.5rem) * 16 / 9));
+		margin: 2rem auto 3rem;
 	}
 }
-/* An upright tablet: every cause stays on one line. */
-@media (min-width: 44rem) and (max-width: 54.99rem) {
-	.picture {
-		--gap: 1.25rem;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr) minmax(0, 1.5fr);
-	}
-	.card.three {
-		padding-inline: 1.125rem;
-	}
-	.three .causes li {
-		column-gap: 0.5rem;
-		font-size: 0.9375rem;
-	}
-	.three .causes li:first-child {
-		font-size: 1.125rem;
-	}
-}
-/* A phone: three titles, and the answer in full. */
+/* A phone. */
 @media (max-width: 43.99rem) {
 	.hero .wrap {
 		padding-block: 0.75rem 2.25rem;
@@ -666,65 +593,18 @@ h1 .moved {
 	.opening .button {
 		padding-inline: 0.9375rem;
 	}
-	.picture {
-		--gap: 0.5rem;
-		grid-template-columns: minmax(0, 1fr);
-		margin-top: 1rem;
+	.hero .film {
+		margin-top: 1.25rem;
 	}
-	.card:not(.three) {
-		padding: 0.5rem 0.875rem;
+	.film .play > span {
+		min-height: 3rem;
+		font-size: 1.0625rem;
 	}
-	.card:not(.three) .inside,
-	.card + .card::before {
-		display: none;
-	}
-	.card.three {
-		margin: 0;
-		padding: 0.875rem 0.875rem 1rem;
-	}
-	.card .name,
-	.three .name {
-		font-size: 1.25rem;
-	}
-	.card .name i,
-	.three .name i {
-		width: 1.625rem;
-		height: 1.625rem;
-		font-size: 1rem;
-	}
-	.three .inside {
-		margin-top: 0.5rem;
-	}
-	.three .causes {
-		gap: 0.5625rem;
-		margin-top: 0.4375rem;
-	}
-	.light {
-		--one: 7%;
-		--two: 23%;
-		--three: 66%;
-		top: var(--three);
-		left: 50%;
-		width: 34rem;
-		height: 20rem;
-		margin: -10rem -17rem;
-	}
-	[data-story='play'] .light {
-		animation-name: walk-down;
-	}
-}
-@keyframes walk-down {
-	0%,
-	34% {
-		top: var(--one);
-	}
-	50%,
-	64% {
-		top: var(--two);
-	}
-	84%,
-	100% {
-		top: var(--three);
+	.film .hold {
+		right: 0.375rem;
+		bottom: 0.375rem;
+		width: 1.75rem;
+		height: 1.75rem;
 	}
 }
 
