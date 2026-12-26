@@ -484,22 +484,16 @@ h1 .moved {
 	display: none;
 }
 /* The film's voice is a computer's. The film says so in its own picture; where that picture is small, its line is too small
-   to read, so the same words stand under it. Before the press nothing is heard, so they wait with the film (with scripts off
-   the film, and so its line, is there from the start). Each sentence stays whole: on a phone they stand one above the other. */
+   to read, so the same words stand under it, small and soft at its right edge as in the film. Before the press nothing is
+   heard, so they wait with the film (with scripts off the film, and so its line, is there from the start). */
 .film .voice {
 	position: absolute;
 	top: calc(100% + 0.375rem);
-	left: 50%;
-	width: max-content;
-	max-width: calc(100vw - 2rem);
+	right: 0;
 	margin: 0;
 	color: #b9a6c6;
 	font-size: 0.8125rem;
 	line-height: 1.2;
-	text-align: center;
-	transform: translateX(-50%);
-}
-.film .voice span {
 	white-space: nowrap;
 }
 [data-js] .hero:not(.on) .voice {
@@ -561,14 +555,14 @@ h1 .moved {
 		display: grid;
 	}
 }
-/* Wide enough to read the line in the film's own picture: the one under it isn't needed. In a very low window it is, and the
+/* Big enough to read the line in the film's own picture: the one under it isn't needed. In a smaller window it is, and the
    film leaves room for it. */
-@media (min-width: 60rem) and (min-height: 36rem) {
+@media (min-width: 64rem) and (min-height: 38rem) {
 	.hero.on .voice {
 		display: none;
 	}
 }
-@media (min-width: 60rem) and (max-height: 35.99rem) {
+@media (min-width: 60rem) and (max-height: 37.99rem), (min-width: 60rem) and (max-width: 63.99rem) {
 	.hero.on .film {
 		scroll-margin-bottom: 1.75rem;
 		width: min(100%, 177.778svh - 13rem);

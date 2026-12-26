@@ -137,12 +137,15 @@ Starlight (Astro). The project's brain is Joanna's Obsidian vault, not this fold
     narrower window it plays where it stands, right under the bar. After the cross or Escape the silent cut goes on; after the
     film's own end it rests on its last picture, so nothing moves beside the trial's button.
   - **With scripts off** the whole film stands there with its controls from the start: the copy inside `<noscript>`.
-  - **"The voice is made with AI. No human performer is depicted."** stands in the film's own picture, at the top, from the first
-    second to the last: there no player's button and no caption covers it, and it goes into the full screen too. Where the film
-    is small (a window under 960 px wide or under 576 px high) or scripts are off, that line is too small to read, so the same
-    words stand under the film as well (`.voice`). The voice is a computer's and sounds like a person. California's law on
-    adverts (Business and Professions Code, section 17610, from 1 January 2027) and the European Union's AI Act (Article 50) ask
-    for such words, easy to see and from the start. Every film with such a voice gets the line, in its picture.
+  - **"AI voice. No human performer is depicted."** stands in the film's own picture, small and soft in the upper right corner, for its first
+    five seconds and again at its end, with the app's name: there no player's button and no caption covers it (Safari puts
+    buttons of its own into the very corners, so the line keeps away from the edge), and it goes into the full screen too. Where
+    the film is small (a window under 1024 px wide or under 608 px high) or scripts are off, that line is too small to read, so
+    the same words stand under the film as well, all the time (`.voice`). The voice is a computer's and sounds like a person.
+    California's law on adverts (Business and Professions Code, section 17610, from 1 January 2027) and the European Union's AI
+    Act (Article 50) ask for such words: easy to see, there when the film starts, and once more for people who skip its start.
+    The second sentence is one of California's own two: it stays word for word. Every film with such a voice gets the line, in
+    its picture.
   - **The files** in `public/front`: `film.mp4` (1920 by 1080, with its voice) and `film.vtt` (the captions) are fetched only
     after the press; `film-quiet.mp4`, for a phone `film-quiet-small.mp4` (the silent cut), only after the page has loaded;
     `film-first.webp` (the silent cut's first picture) and `film-asks.webp` (the box): a visitor gets one of the two. All of
